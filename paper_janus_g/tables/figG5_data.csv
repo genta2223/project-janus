@@ -1,0 +1,13 @@
+family,dynamics,N_generated,N_solver_success,N_solver_failure,strong_margin_stable,near_critical_stable,numerically_unresolved,unstable,pct_strong,pct_near_critical,pct_numerically_unresolved,pct_unstable
+independent_random,logit_br,18000,16970,1030,13256,77,0,3637,78.1143,0.4537,0.0,21.4319
+independent_random,entropy_regularized_natural_pg,18000,16970,1030,13925,127,0,2918,82.0566,0.7484,0.0,17.1951
+independent_random,entropy_regularized_softmax_pg,18000,16970,1030,3164,8250,3101,2455,18.6447,48.6152,18.2734,14.4667
+common_payoff,logit_br,18000,17994,6,17991,3,0,0,99.9833,0.0167,0.0,0.0
+common_payoff,entropy_regularized_natural_pg,18000,17994,6,17978,16,0,0,99.9111,0.0889,0.0,0.0
+common_payoff,entropy_regularized_softmax_pg,18000,17994,6,644,10509,6841,0,3.579,58.4028,38.0182,0.0
+potential,logit_br,6000,6000,0,5998,0,0,2,99.9667,0.0,0.0,0.0333
+potential,entropy_regularized_natural_pg,6000,6000,0,5997,1,0,2,99.95,0.0167,0.0,0.0333
+potential,entropy_regularized_softmax_pg,6000,6000,0,429,3798,1771,2,7.15,63.3,29.5167,0.0333
+zero_sum,logit_br,6000,6000,0,3564,36,0,2400,59.4,0.6,0.0,40.0
+zero_sum,entropy_regularized_natural_pg,6000,6000,0,4047,58,0,1895,67.45,0.9667,0.0,31.5833
+zero_sum,entropy_regularized_softmax_pg,6000,6000,0,1617,2463,295,1625,26.95,41.05,4.9167,27.0833

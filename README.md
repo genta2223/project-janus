@@ -18,6 +18,7 @@ All experimental scripts enforce zero `assert` statements (`require()` runtime c
   - `janus_sprint_03/exp_game03s_stageB_population.py` — `GAME-03S Stage B` unfiltered 48,000-game population re-analysis removing $\rho < 0.98$ (4-regime partition via balanced relaxation operator $L_q$, raw 2×2 tables, uncorrected RR & RD).
   - `janus_sprint_03/exp_nac03r_matched_lazy_rich.py` — `NAC-03R` paired same-initialization Full MLP vs. Frozen Initial Linearization continuum ($\alpha \in \{0.1, 0.3, 1.0, 3.0, 10.0, 30.0\}$, full-batch GD $\eta_\alpha = \eta_0 / \alpha^2$, Theorems I8–I10 active transport & directional margin repair).
   - `janus_sprint_03/exp_game03v_solver_bias.py` — `GAME-03V` strong-solver closure (18-start LM-Newton + $\beta$-continuation) on the 288 failed games and 100 control games of `(independent_random, n=4, m=3, beta=18)` with Manski partial-identification bounds.
+  - `janus_sprint_03/exp_game03v_branch_sensitivity.py` — `GAME-03V-BRANCH` equilibrium-branch sensitivity & multi-root population audit across the 100 control games (`372` distinct QRE roots, 6×6 branch-transition tables, exact `Fraction` DP branch-selection intervals).
   - `janus_sprint_03/run_janus_sprint03.py` / `janus_sprint_03/run_janus_sprint03_wave2.py` — Wave 1 & Wave 2 Colab GPU runners.
 - **Raw Result JSONs (`janus_sprint_03/results/`)**:
   - `janus_sprint_03/results/x01_x04_repairability.json`
@@ -32,6 +33,8 @@ All experimental scripts enforce zero `assert` statements (`require()` runtime c
   - `janus_sprint_03/results/nac03r_per_seed_trajectories.json`
   - `janus_sprint_03/results/game03v_solver_bias.json`
   - `janus_sprint_03/results/janus_sprint03_wave2_summary.json`
+  - `janus_sprint_03/results/game03v_branch_sensitivity.json`
+  - `janus_sprint_03/results/game03v_branch_root_records.json`
 - **Preserved Pre-Redesign Diagnostic Snapshot (`janus_sprint_03/failed_searches/`)**:
   - `janus_sprint_03/failed_searches/GAME03A_SELF_AUDIT_FAILURE/error5_diagnosis.json`
   - `janus_sprint_03/failed_searches/GAME03A_SELF_AUDIT_FAILURE/source_after_patch5.py`
@@ -40,3 +43,15 @@ All experimental scripts enforce zero `assert` statements (`require()` runtime c
 - `janus_sprint/` — Sprint 01 frontier exploration (`RIGID-01`, `RANK-01`, `GAME-01`, `NAC-01`) + `results/*.json`.
 - `janus_sprint_02/` — Sprint 02 (`GAME-02` core & scale sweep, `NAC-02` 10,000-bijection sweep & swap curve) + `results/*.json`.
 - `janus_sprint_02_5/` — Sprint 02.5 (`G03` mechanism counterfactuals & 5-method nonlinear control, `I03` exact counterexample & `Rep_D` transport repair) + `results/*.json`.
+
+### 3. Publication Preparation Packages (`paper_janus_g/` & `paper_janus_i/`)
+- **Paper JANUS-G (`paper_janus_g/`)**:
+  - `paper_janus_g/claim_ledger_G.md` — Frozen Claim Ledger (`G-C01`–`G-C20`, audit corrections `G-F01`–`G-F10` & `G-BR-F01`, multi-branch structural discoveries, and negative results).
+  - `paper_janus_g/scripts/generate_figures_G.py` — Deterministic figure & table generator reading directly from saved Sprint 01–03 JSONs (zero hardcoded experimental numbers, zero `assert` statements).
+  - `paper_janus_g/figures/` — `Figures G2–G8` exported simultaneously in `.pdf`, `.svg`, and `300 dpi` `.png`.
+  - `paper_janus_g/tables/` — Backing plot datasets (`figG2_data`–`figG8_data` in `.csv` + `.json`) and manuscript tables `Tables G1–G4` (`.csv` + `.json` + `.tex`).
+- **Paper JANUS-I (`paper_janus_i/`)**:
+  - `paper_janus_i/claim_ledger_I.md` — Frozen Claim Ledger (`I-C01`–`I-C14`, audit corrections `I-F01`–`I-F12`, `Theorem I11`, two-stage `Theorem I8` + `Corollary I8.1`, and falsified hypotheses `H-I2` / `H-I3`).
+  - `paper_janus_i/scripts/generate_figures_I.py` — Deterministic figure & table generator reading directly from saved Sprint 01–03 JSONs (zero hardcoded experimental numbers, zero `assert` statements).
+  - `paper_janus_i/figures/` — `Figures I3–I7` exported simultaneously in `.pdf`, `.svg`, and `300 dpi` `.png`.
+  - `paper_janus_i/tables/` — Backing plot datasets (`figI3_data`–`figI7_data` in `.csv` + `.json`) and manuscript tables `Tables I1–I3` (`.csv` + `.json` + `.tex`).

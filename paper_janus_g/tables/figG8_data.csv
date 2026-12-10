@@ -1,0 +1,10 @@
+game_index,root_index,source_solver,source_start_index,semi_boundary,lbr_stability_regime,lbr_rho,lbr_G100_plus,lbr_anomaly_h100
+511,0,original_solver,0,True,strong_margin_stable,0.643984,12.11343981710556,True
+511,1,method_B_beta_continuation,0,True,unstable,3.405488,2.7965560064882476e+53,True
+511,2,method_A_multistart18,10,True,unstable,4.390116,3.5143779441181223e+64,True
+511,3,method_A_multistart18,12,True,strong_margin_stable,0.504607,1.63229472631215,False
+511,4,method_A_multistart18,16,True,strong_margin_stable,0.530228,0.6344904688276137,False
+801,0,original_solver,0,True,strong_margin_stable,0.50636,0.5338647217099806,False
+801,1,method_B_beta_continuation,0,True,unstable,2.6837,1.4923039482218275e+43,True
+801,2,method_A_multistart18,7,False,unstable,4.485992,1.6305970629243714e+65,True
+801,3,method_A_multistart18,15,True,strong_margin_stable,0.502241,6.92780851061008,True

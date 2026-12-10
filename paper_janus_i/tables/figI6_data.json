@@ -1,0 +1,200 @@
+[
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_A_onehot",
+    "alpha": 0.1,
+    "log10_alpha": -1.0,
+    "full_delta_margin_no_carry": 3.730418,
+    "full_delta_margin_ball_carry": 3.918621,
+    "full_delta_margin_corner_carry": 4.965666,
+    "lin_delta_margin_no_carry": 0.226531,
+    "lin_delta_margin_ball_carry": 0.201087
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_A_onehot",
+    "alpha": 0.3,
+    "log10_alpha": -0.522879,
+    "full_delta_margin_no_carry": 2.989649,
+    "full_delta_margin_ball_carry": 3.173883,
+    "full_delta_margin_corner_carry": 3.877758,
+    "lin_delta_margin_no_carry": 0.226531,
+    "lin_delta_margin_ball_carry": 0.201087
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_A_onehot",
+    "alpha": 1.0,
+    "log10_alpha": 0.0,
+    "full_delta_margin_no_carry": 1.762669,
+    "full_delta_margin_ball_carry": 1.794939,
+    "full_delta_margin_corner_carry": 2.246949,
+    "lin_delta_margin_no_carry": 0.226531,
+    "lin_delta_margin_ball_carry": 0.201087
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_A_onehot",
+    "alpha": 3.0,
+    "log10_alpha": 0.477121,
+    "full_delta_margin_no_carry": 0.71523,
+    "full_delta_margin_ball_carry": 0.631993,
+    "full_delta_margin_corner_carry": 0.901695,
+    "lin_delta_margin_no_carry": 0.226531,
+    "lin_delta_margin_ball_carry": 0.201087
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_A_onehot",
+    "alpha": 10.0,
+    "log10_alpha": 1.0,
+    "full_delta_margin_no_carry": 0.288331,
+    "full_delta_margin_ball_carry": 0.198289,
+    "full_delta_margin_corner_carry": 0.399999,
+    "lin_delta_margin_no_carry": 0.226531,
+    "lin_delta_margin_ball_carry": 0.201087
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_A_onehot",
+    "alpha": 30.0,
+    "log10_alpha": 1.477121,
+    "full_delta_margin_no_carry": 0.235393,
+    "full_delta_margin_ball_carry": 0.168222,
+    "full_delta_margin_corner_carry": 0.353297,
+    "lin_delta_margin_no_carry": 0.226531,
+    "lin_delta_margin_ball_carry": 0.201087
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_C_aligned",
+    "alpha": 0.1,
+    "log10_alpha": -1.0,
+    "full_delta_margin_no_carry": 1.117237,
+    "full_delta_margin_ball_carry": -8.790466,
+    "full_delta_margin_corner_carry": -17.018273,
+    "lin_delta_margin_no_carry": 0.665494,
+    "lin_delta_margin_ball_carry": -2.153452
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_C_aligned",
+    "alpha": 0.3,
+    "log10_alpha": -0.522879,
+    "full_delta_margin_no_carry": 0.937861,
+    "full_delta_margin_ball_carry": -7.038253,
+    "full_delta_margin_corner_carry": -13.161514,
+    "lin_delta_margin_no_carry": 0.665494,
+    "lin_delta_margin_ball_carry": -2.153452
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_C_aligned",
+    "alpha": 1.0,
+    "log10_alpha": 0.0,
+    "full_delta_margin_no_carry": 0.6615,
+    "full_delta_margin_ball_carry": -4.778618,
+    "full_delta_margin_corner_carry": -8.427594,
+    "lin_delta_margin_no_carry": 0.665494,
+    "lin_delta_margin_ball_carry": -2.153452
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_C_aligned",
+    "alpha": 3.0,
+    "log10_alpha": 0.477121,
+    "full_delta_margin_no_carry": 0.579039,
+    "full_delta_margin_ball_carry": -3.054612,
+    "full_delta_margin_corner_carry": -5.0761,
+    "lin_delta_margin_no_carry": 0.665494,
+    "lin_delta_margin_ball_carry": -2.153452
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_C_aligned",
+    "alpha": 10.0,
+    "log10_alpha": 1.0,
+    "full_delta_margin_no_carry": 0.603366,
+    "full_delta_margin_ball_carry": -2.228891,
+    "full_delta_margin_corner_carry": -3.527893,
+    "lin_delta_margin_no_carry": 0.665494,
+    "lin_delta_margin_ball_carry": -2.153452
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_C_aligned",
+    "alpha": 30.0,
+    "log10_alpha": 1.477121,
+    "full_delta_margin_no_carry": 0.642993,
+    "full_delta_margin_ball_carry": -2.140623,
+    "full_delta_margin_corner_carry": -3.269756,
+    "lin_delta_margin_no_carry": 0.665494,
+    "lin_delta_margin_ball_carry": -2.153452
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_D_carry_free",
+    "alpha": 0.1,
+    "log10_alpha": -1.0,
+    "full_delta_margin_no_carry": 4.621812,
+    "full_delta_margin_ball_carry": 3.123184,
+    "full_delta_margin_corner_carry": 4.76128,
+    "lin_delta_margin_no_carry": 0.187885,
+    "lin_delta_margin_ball_carry": 0.296979
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_D_carry_free",
+    "alpha": 0.3,
+    "log10_alpha": -0.522879,
+    "full_delta_margin_no_carry": 3.495107,
+    "full_delta_margin_ball_carry": 2.658338,
+    "full_delta_margin_corner_carry": 3.751863,
+    "lin_delta_margin_no_carry": 0.187885,
+    "lin_delta_margin_ball_carry": 0.296979
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_D_carry_free",
+    "alpha": 1.0,
+    "log10_alpha": 0.0,
+    "full_delta_margin_no_carry": 1.957809,
+    "full_delta_margin_ball_carry": 1.727402,
+    "full_delta_margin_corner_carry": 2.327925,
+    "lin_delta_margin_no_carry": 0.187885,
+    "lin_delta_margin_ball_carry": 0.296979
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_D_carry_free",
+    "alpha": 3.0,
+    "log10_alpha": 0.477121,
+    "full_delta_margin_no_carry": 0.752128,
+    "full_delta_margin_ball_carry": 0.780965,
+    "full_delta_margin_corner_carry": 1.082407,
+    "lin_delta_margin_no_carry": 0.187885,
+    "lin_delta_margin_ball_carry": 0.296979
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_D_carry_free",
+    "alpha": 10.0,
+    "log10_alpha": 1.0,
+    "full_delta_margin_no_carry": 0.283162,
+    "full_delta_margin_ball_carry": 0.370293,
+    "full_delta_margin_corner_carry": 0.523562,
+    "lin_delta_margin_no_carry": 0.187885,
+    "lin_delta_margin_ball_carry": 0.296979
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_D_carry_free",
+    "alpha": 30.0,
+    "log10_alpha": 1.477121,
+    "full_delta_margin_no_carry": 0.238308,
+    "full_delta_margin_ball_carry": 0.317015,
+    "full_delta_margin_corner_carry": 0.439105,
+    "lin_delta_margin_no_carry": 0.187885,
+    "lin_delta_margin_ball_carry": 0.296979
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "q": 1.0,
+    "theoretical_b_eq_q_minus_1": 0.0,
+    "slope_asymp_mean": -2.9e-05,
+    "slope_asymp_std": 6.8e-05,
+    "slope_asymp_max_abs_err": 0.000241,
+    "total_conditions_evaluated": 158,
+    "theorem_G8_normality_verified_conditions": 110,
+    "mpmath_60dps_extreme_checks": 6,
+    "numerical_acceptance_rule": "norm-scaled numerical acceptance tolerance (64 * ||L_q||_2 * eps_mach)"
+  },
+  {
+    "q": 1.25,
+    "theoretical_b_eq_q_minus_1": 0.25,
+    "slope_asymp_mean": 0.25,
+    "slope_asymp_std": 1e-06,
+    "slope_asymp_max_abs_err": 2e-06,
+    "total_conditions_evaluated": 144,
+    "theorem_G8_normality_verified_conditions": 48,
+    "mpmath_60dps_extreme_checks": 6,
+    "numerical_acceptance_rule": "norm-scaled numerical acceptance tolerance (64 * ||L_q||_2 * eps_mach)"
+  },
+  {
+    "q": 1.5,
+    "theoretical_b_eq_q_minus_1": 0.5,
+    "slope_asymp_mean": 0.499999,
+    "slope_asymp_std": 1e-06,
+    "slope_asymp_max_abs_err": 3e-06,
+    "total_conditions_evaluated": 144,
+    "theorem_G8_normality_verified_conditions": 48,
+    "mpmath_60dps_extreme_checks": 6,
+    "numerical_acceptance_rule": "norm-scaled numerical acceptance tolerance (64 * ||L_q||_2 * eps_mach)"
+  },
+  {
+    "q": 1.75,
+    "theoretical_b_eq_q_minus_1": 0.75,
+    "slope_asymp_mean": 0.749999,
+    "slope_asymp_std": 1e-06,
+    "slope_asymp_max_abs_err": 4e-06,
+    "total_conditions_evaluated": 144,
+    "theorem_G8_normality_verified_conditions": 48,
+    "mpmath_60dps_extreme_checks": 6,
+    "numerical_acceptance_rule": "norm-scaled numerical acceptance tolerance (64 * ||L_q||_2 * eps_mach)"
+  },
+  {
+    "q": 2.0,
+    "theoretical_b_eq_q_minus_1": 1.0,
+    "slope_asymp_mean": 0.999998,
+    "slope_asymp_std": 2e-06,
+    "slope_asymp_max_abs_err": 6e-06,
+    "total_conditions_evaluated": 144,
+    "theorem_G8_normality_verified_conditions": 48,
+    "mpmath_60dps_extreme_checks": 6,
+    "numerical_acceptance_rule": "norm-scaled numerical acceptance tolerance (64 * ||L_q||_2 * eps_mach)"
+  }
+]

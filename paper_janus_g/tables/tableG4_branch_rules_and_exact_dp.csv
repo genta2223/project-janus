@@ -1,0 +1,7 @@
+dynamics,criterion,original_rule,min_residual_rule,methodB_standalone_N77,methodB_fallback_orig_N100,exact_dp_min_fraction,exact_dp_max_fraction,exact_dp_interval_float,reachable_AS_states,empty_cohort_S0_possible
+LBR,strong_margin_rho_lt_0p98_h80,12/32 (0.375),6/25 (0.2400),3/4 (0.7500),9/15 (0.6),1/11,9/10,"[0.090909, 0.9]",458,False
+LBR,unfiltered_stable_rho_lt_1_h100,12/32 (0.375),6/25 (0.2400),3/4 (0.7500),9/15 (0.6),1/11,9/10,"[0.090909, 0.9]",458,False
+NPG,strong_margin_rho_lt_0p98_h80,11/35 (0.314286),3/25 (0.1200),2/4 (0.5000),7/16 (0.4375),1/39,5/6,"[0.025641, 0.833333]",524,False
+NPG,unfiltered_stable_rho_lt_1_h100,12/37 (0.324324),3/26 (0.1154),2/4 (0.5000),7/16 (0.4375),1/40,16/19,"[0.025, 0.842105]",563,False
+SPG,strong_margin_rho_lt_0p98_h80,0/0 (NA),NA (0/0),NA (0/0),NA (0/0),NA_EMPTY_COHORT,NA_EMPTY_COHORT,"[NA_EMPTY_COHORT, NA_EMPTY_COHORT]",1,True
+SPG,unfiltered_stable_rho_lt_1_h100,7/10 (0.7),3/8 (0.3750),NA (0/0),2/2 (1.0),0/1,1/1,"[0.0, 1.0]",95,True

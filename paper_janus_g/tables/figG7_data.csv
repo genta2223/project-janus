@@ -1,0 +1,7 @@
+uncertainty_type,dynamics,criterion,interval_low_pct,interval_high_pct,interval_width_pct,before_low_pct,before_high_pct,point_or_rule_rates_pct
+GAME03V_missing_data_manski_bounds_N1000,logit_br,strong_margin_rho_lt_0p98_h80,24.4186,25.5814,1.1628,11.5028,64.9351,solved_point=24.7059
+GAME03V_missing_data_manski_bounds_N1000,entropy_regularized_natural_pg,strong_margin_rho_lt_0p98_h80,21.7544,22.807,1.0526,10.7965,61.7699,solved_point=21.9858
+GAME03V_missing_data_manski_bounds_N1000,entropy_regularized_softmax_pg,unfiltered_stable_rho_lt_1_h100,64.1791,68.6567,4.4776,11.2069,93.9655,solved_point=67.1875
+GAME03V_BRANCH_equilibrium_selection_exact_DP_N100,logit_br,strong_margin_rho_lt_0p98_h80,9.0909,90.0,80.9091,1/11,9/10,min_residual=24.00; original=37.50; methodB_fallback_orig=60.00; methodB_standalone=75.00
+GAME03V_BRANCH_equilibrium_selection_exact_DP_N100,entropy_regularized_natural_pg,strong_margin_rho_lt_0p98_h80,2.5641,83.3333,80.7692,1/39,5/6,min_residual=12.00; original=31.43; methodB_fallback_orig=43.75; methodB_standalone=50.00
+GAME03V_BRANCH_equilibrium_selection_exact_DP_N100,entropy_regularized_softmax_pg,unfiltered_stable_rho_lt_1_h100,0.0,100.0,100.0,0/1,1/1,min_residual=37.50; original=70.00; methodB_fallback_orig=100.00

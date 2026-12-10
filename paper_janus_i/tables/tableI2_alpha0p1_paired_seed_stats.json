@@ -1,0 +1,80 @@
+[
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_A_onehot",
+    "num_seeds": 8,
+    "full_unseen_mean": 0.9125,
+    "lin_unseen_mean": 0.4125,
+    "RAG_0p1_mean": 0.5,
+    "RAG_0p1_sample_sd_ddof1": 0.160357,
+    "RAG_0p1_95pct_t_ci_low": 0.365938,
+    "RAG_0p1_95pct_t_ci_high": 0.634062,
+    "strictly_positive_seeds_out_of_8": 8,
+    "per_seed_RAG_values": "+0.70;+0.30;+0.60;+0.50;+0.30;+0.70;+0.50;+0.40"
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_C_aligned",
+    "num_seeds": 8,
+    "full_unseen_mean": 0.5375,
+    "lin_unseen_mean": 0.35,
+    "RAG_0p1_mean": 0.1875,
+    "RAG_0p1_sample_sd_ddof1": 0.083452,
+    "RAG_0p1_95pct_t_ci_low": 0.117732,
+    "RAG_0p1_95pct_t_ci_high": 0.257268,
+    "strictly_positive_seeds_out_of_8": 8,
+    "per_seed_RAG_values": "+0.20;+0.10;+0.20;+0.20;+0.30;+0.10;+0.30;+0.10"
+  },
+  {
+    "channel": "C7_d2_K10",
+    "representation": "Rep_D_carry_free",
+    "num_seeds": 8,
+    "full_unseen_mean": 0.95,
+    "lin_unseen_mean": 0.45,
+    "RAG_0p1_mean": 0.5,
+    "RAG_0p1_sample_sd_ddof1": 0.119523,
+    "RAG_0p1_95pct_t_ci_low": 0.400076,
+    "RAG_0p1_95pct_t_ci_high": 0.599924,
+    "strictly_positive_seeds_out_of_8": 8,
+    "per_seed_RAG_values": "+0.40;+0.70;+0.50;+0.40;+0.40;+0.60;+0.60;+0.40"
+  },
+  {
+    "channel": "C5_d3_K10",
+    "representation": "Rep_A_onehot",
+    "num_seeds": 8,
+    "full_unseen_mean": 1.0,
+    "lin_unseen_mean": 0.8625,
+    "RAG_0p1_mean": 0.1375,
+    "RAG_0p1_sample_sd_ddof1": 0.140789,
+    "RAG_0p1_95pct_t_ci_low": 0.019798,
+    "RAG_0p1_95pct_t_ci_high": 0.255202,
+    "strictly_positive_seeds_out_of_8": 5,
+    "per_seed_RAG_values": "+0.20;+0.10;+0.00;+0.00;+0.20;+0.40;+0.20;+0.00"
+  },
+  {
+    "channel": "C5_d3_K10",
+    "representation": "Rep_C_aligned",
+    "num_seeds": 8,
+    "full_unseen_mean": 0.625,
+    "lin_unseen_mean": 0.55,
+    "RAG_0p1_mean": 0.075,
+    "RAG_0p1_sample_sd_ddof1": 0.088641,
+    "RAG_0p1_95pct_t_ci_low": 0.000895,
+    "RAG_0p1_95pct_t_ci_high": 0.149105,
+    "strictly_positive_seeds_out_of_8": 4,
+    "per_seed_RAG_values": "+0.20;+0.00;+0.20;+0.00;+0.00;+0.00;+0.10;+0.10"
+  },
+  {
+    "channel": "C5_d3_K10",
+    "representation": "Rep_D_carry_free",
+    "num_seeds": 8,
+    "full_unseen_mean": 1.0,
+    "lin_unseen_mean": 0.8,
+    "RAG_0p1_mean": 0.2,
+    "RAG_0p1_sample_sd_ddof1": 0.160357,
+    "RAG_0p1_95pct_t_ci_low": 0.065938,
+    "RAG_0p1_95pct_t_ci_high": 0.334062,
+    "strictly_positive_seeds_out_of_8": 7,
+    "per_seed_RAG_values": "+0.50;+0.00;+0.20;+0.10;+0.30;+0.10;+0.10;+0.30"
+  }
+]

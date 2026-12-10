@@ -1,0 +1,68 @@
+[
+  {
+    "uncertainty_type": "GAME03V_missing_data_manski_bounds_N1000",
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "interval_low_pct": 24.4186,
+    "interval_high_pct": 25.5814,
+    "interval_width_pct": 1.1628,
+    "before_low_pct": 11.5028,
+    "before_high_pct": 64.9351,
+    "point_or_rule_rates_pct": "solved_point=24.7059"
+  },
+  {
+    "uncertainty_type": "GAME03V_missing_data_manski_bounds_N1000",
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "interval_low_pct": 21.7544,
+    "interval_high_pct": 22.807,
+    "interval_width_pct": 1.0526,
+    "before_low_pct": 10.7965,
+    "before_high_pct": 61.7699,
+    "point_or_rule_rates_pct": "solved_point=21.9858"
+  },
+  {
+    "uncertainty_type": "GAME03V_missing_data_manski_bounds_N1000",
+    "dynamics": "entropy_regularized_softmax_pg",
+    "criterion": "unfiltered_stable_rho_lt_1_h100",
+    "interval_low_pct": 64.1791,
+    "interval_high_pct": 68.6567,
+    "interval_width_pct": 4.4776,
+    "before_low_pct": 11.2069,
+    "before_high_pct": 93.9655,
+    "point_or_rule_rates_pct": "solved_point=67.1875"
+  },
+  {
+    "uncertainty_type": "GAME03V_BRANCH_equilibrium_selection_exact_DP_N100",
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "interval_low_pct": 9.0909,
+    "interval_high_pct": 90.0,
+    "interval_width_pct": 80.9091,
+    "before_low_pct": "1/11",
+    "before_high_pct": "9/10",
+    "point_or_rule_rates_pct": "min_residual=24.00; original=37.50; methodB_fallback_orig=60.00; methodB_standalone=75.00"
+  },
+  {
+    "uncertainty_type": "GAME03V_BRANCH_equilibrium_selection_exact_DP_N100",
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "interval_low_pct": 2.5641,
+    "interval_high_pct": 83.3333,
+    "interval_width_pct": 80.7692,
+    "before_low_pct": "1/39",
+    "before_high_pct": "5/6",
+    "point_or_rule_rates_pct": "min_residual=12.00; original=31.43; methodB_fallback_orig=43.75; methodB_standalone=50.00"
+  },
+  {
+    "uncertainty_type": "GAME03V_BRANCH_equilibrium_selection_exact_DP_N100",
+    "dynamics": "entropy_regularized_softmax_pg",
+    "criterion": "unfiltered_stable_rho_lt_1_h100",
+    "interval_low_pct": 0.0,
+    "interval_high_pct": 100.0,
+    "interval_width_pct": 100.0,
+    "before_low_pct": "0/1",
+    "before_high_pct": "1/1",
+    "point_or_rule_rates_pct": "min_residual=37.50; original=70.00; methodB_fallback_orig=100.00"
+  }
+]

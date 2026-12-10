@@ -1,0 +1,6 @@
+q,theoretical_b_eq_q_minus_1,slope_asymp_mean,slope_asymp_std,slope_asymp_max_abs_err,total_conditions_evaluated,theorem_G8_normality_verified_conditions,mpmath_60dps_extreme_checks,numerical_acceptance_rule
+1.0,0.0,-2.9e-05,6.8e-05,0.000241,158,110,6,norm-scaled numerical acceptance tolerance (64 * ||L_q||_2 * eps_mach)
+1.25,0.25,0.25,1e-06,2e-06,144,48,6,norm-scaled numerical acceptance tolerance (64 * ||L_q||_2 * eps_mach)
+1.5,0.5,0.499999,1e-06,3e-06,144,48,6,norm-scaled numerical acceptance tolerance (64 * ||L_q||_2 * eps_mach)
+1.75,0.75,0.749999,1e-06,4e-06,144,48,6,norm-scaled numerical acceptance tolerance (64 * ||L_q||_2 * eps_mach)
+2.0,1.0,0.999998,2e-06,6e-06,144,48,6,norm-scaled numerical acceptance tolerance (64 * ||L_q||_2 * eps_mach)

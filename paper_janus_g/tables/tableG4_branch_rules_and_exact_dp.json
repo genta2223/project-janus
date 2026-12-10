@@ -1,0 +1,80 @@
+[
+  {
+    "dynamics": "LBR",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_rule": "12/32 (0.375)",
+    "min_residual_rule": "6/25 (0.2400)",
+    "methodB_standalone_N77": "3/4 (0.7500)",
+    "methodB_fallback_orig_N100": "9/15 (0.6)",
+    "exact_dp_min_fraction": "1/11",
+    "exact_dp_max_fraction": "9/10",
+    "exact_dp_interval_float": "[0.090909, 0.9]",
+    "reachable_AS_states": 458,
+    "empty_cohort_S0_possible": false
+  },
+  {
+    "dynamics": "LBR",
+    "criterion": "unfiltered_stable_rho_lt_1_h100",
+    "original_rule": "12/32 (0.375)",
+    "min_residual_rule": "6/25 (0.2400)",
+    "methodB_standalone_N77": "3/4 (0.7500)",
+    "methodB_fallback_orig_N100": "9/15 (0.6)",
+    "exact_dp_min_fraction": "1/11",
+    "exact_dp_max_fraction": "9/10",
+    "exact_dp_interval_float": "[0.090909, 0.9]",
+    "reachable_AS_states": 458,
+    "empty_cohort_S0_possible": false
+  },
+  {
+    "dynamics": "NPG",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_rule": "11/35 (0.314286)",
+    "min_residual_rule": "3/25 (0.1200)",
+    "methodB_standalone_N77": "2/4 (0.5000)",
+    "methodB_fallback_orig_N100": "7/16 (0.4375)",
+    "exact_dp_min_fraction": "1/39",
+    "exact_dp_max_fraction": "5/6",
+    "exact_dp_interval_float": "[0.025641, 0.833333]",
+    "reachable_AS_states": 524,
+    "empty_cohort_S0_possible": false
+  },
+  {
+    "dynamics": "NPG",
+    "criterion": "unfiltered_stable_rho_lt_1_h100",
+    "original_rule": "12/37 (0.324324)",
+    "min_residual_rule": "3/26 (0.1154)",
+    "methodB_standalone_N77": "2/4 (0.5000)",
+    "methodB_fallback_orig_N100": "7/16 (0.4375)",
+    "exact_dp_min_fraction": "1/40",
+    "exact_dp_max_fraction": "16/19",
+    "exact_dp_interval_float": "[0.025, 0.842105]",
+    "reachable_AS_states": 563,
+    "empty_cohort_S0_possible": false
+  },
+  {
+    "dynamics": "SPG",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_rule": "0/0 (NA)",
+    "min_residual_rule": "NA (0/0)",
+    "methodB_standalone_N77": "NA (0/0)",
+    "methodB_fallback_orig_N100": "NA (0/0)",
+    "exact_dp_min_fraction": "NA_EMPTY_COHORT",
+    "exact_dp_max_fraction": "NA_EMPTY_COHORT",
+    "exact_dp_interval_float": "[NA_EMPTY_COHORT, NA_EMPTY_COHORT]",
+    "reachable_AS_states": 1,
+    "empty_cohort_S0_possible": true
+  },
+  {
+    "dynamics": "SPG",
+    "criterion": "unfiltered_stable_rho_lt_1_h100",
+    "original_rule": "7/10 (0.7)",
+    "min_residual_rule": "3/8 (0.3750)",
+    "methodB_standalone_N77": "NA (0/0)",
+    "methodB_fallback_orig_N100": "2/2 (1.0)",
+    "exact_dp_min_fraction": "0/1",
+    "exact_dp_max_fraction": "1/1",
+    "exact_dp_interval_float": "[0.0, 1.0]",
+    "reachable_AS_states": 95,
+    "empty_cohort_S0_possible": true
+  }
+]

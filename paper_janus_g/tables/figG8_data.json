@@ -1,0 +1,101 @@
+[
+  {
+    "game_index": 511,
+    "root_index": 0,
+    "source_solver": "original_solver",
+    "source_start_index": 0,
+    "semi_boundary": true,
+    "lbr_stability_regime": "strong_margin_stable",
+    "lbr_rho": 0.643984,
+    "lbr_G100_plus": 12.11343981710556,
+    "lbr_anomaly_h100": true
+  },
+  {
+    "game_index": 511,
+    "root_index": 1,
+    "source_solver": "method_B_beta_continuation",
+    "source_start_index": 0,
+    "semi_boundary": true,
+    "lbr_stability_regime": "unstable",
+    "lbr_rho": 3.405488,
+    "lbr_G100_plus": 2.7965560064882476e+53,
+    "lbr_anomaly_h100": true
+  },
+  {
+    "game_index": 511,
+    "root_index": 2,
+    "source_solver": "method_A_multistart18",
+    "source_start_index": 10,
+    "semi_boundary": true,
+    "lbr_stability_regime": "unstable",
+    "lbr_rho": 4.390116,
+    "lbr_G100_plus": 3.5143779441181223e+64,
+    "lbr_anomaly_h100": true
+  },
+  {
+    "game_index": 511,
+    "root_index": 3,
+    "source_solver": "method_A_multistart18",
+    "source_start_index": 12,
+    "semi_boundary": true,
+    "lbr_stability_regime": "strong_margin_stable",
+    "lbr_rho": 0.504607,
+    "lbr_G100_plus": 1.63229472631215,
+    "lbr_anomaly_h100": false
+  },
+  {
+    "game_index": 511,
+    "root_index": 4,
+    "source_solver": "method_A_multistart18",
+    "source_start_index": 16,
+    "semi_boundary": true,
+    "lbr_stability_regime": "strong_margin_stable",
+    "lbr_rho": 0.530228,
+    "lbr_G100_plus": 0.6344904688276137,
+    "lbr_anomaly_h100": false
+  },
+  {
+    "game_index": 801,
+    "root_index": 0,
+    "source_solver": "original_solver",
+    "source_start_index": 0,
+    "semi_boundary": true,
+    "lbr_stability_regime": "strong_margin_stable",
+    "lbr_rho": 0.50636,
+    "lbr_G100_plus": 0.5338647217099806,
+    "lbr_anomaly_h100": false
+  },
+  {
+    "game_index": 801,
+    "root_index": 1,
+    "source_solver": "method_B_beta_continuation",
+    "source_start_index": 0,
+    "semi_boundary": true,
+    "lbr_stability_regime": "unstable",
+    "lbr_rho": 2.6837,
+    "lbr_G100_plus": 1.4923039482218275e+43,
+    "lbr_anomaly_h100": true
+  },
+  {
+    "game_index": 801,
+    "root_index": 2,
+    "source_solver": "method_A_multistart18",
+    "source_start_index": 7,
+    "semi_boundary": false,
+    "lbr_stability_regime": "unstable",
+    "lbr_rho": 4.485992,
+    "lbr_G100_plus": 1.6305970629243714e+65,
+    "lbr_anomaly_h100": true
+  },
+  {
+    "game_index": 801,
+    "root_index": 3,
+    "source_solver": "method_A_multistart18",
+    "source_start_index": 15,
+    "semi_boundary": true,
+    "lbr_stability_regime": "strong_margin_stable",
+    "lbr_rho": 0.502241,
+    "lbr_G100_plus": 6.92780851061008,
+    "lbr_anomaly_h100": true
+  }
+]

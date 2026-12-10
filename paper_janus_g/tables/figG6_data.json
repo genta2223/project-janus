@@ -1,0 +1,506 @@
+[
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "outside_target_stability",
+    "count": 47
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "stable_semi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "stable_semi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "outside_target_stability",
+    "count": 9
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "stable_semi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "stable_semi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "outside_target_stability",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "stable_semi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "stable_semi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "outside_target_stability",
+    "count": 14
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "stable_semi_normal",
+    "count": 1
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "stable_semi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "outside_target_stability",
+    "count": 3
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "stable_semi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "stable_semi_anom",
+    "count": 3
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "outside_target_stability",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "stable_semi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "stable_semi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "logit_br",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "outside_target_stability",
+    "count": 45
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "stable_semi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "stable_semi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "outside_target_stability",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "outside_target_stability",
+    "count": 9
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "stable_semi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "stable_semi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_normal",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "outside_target_stability",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "stable_semi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "stable_semi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_nonsemi_anom",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "outside_target_stability",
+    "count": 15
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "stable_semi_normal",
+    "count": 2
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "stable_semi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_normal",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "outside_target_stability",
+    "count": 4
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "stable_semi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "stable_semi_anom",
+    "count": 2
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "stable_semi_anom",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "outside_target_stability",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "stable_nonsemi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "stable_nonsemi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "stable_semi_normal",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "stable_semi_anom",
+    "count": 0
+  },
+  {
+    "dynamics": "entropy_regularized_natural_pg",
+    "criterion": "strong_margin_rho_lt_0p98_h80",
+    "original_state": "numerically_unresolved",
+    "method_B_state": "numerically_unresolved",
+    "count": 0
+  }
+]
