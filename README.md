@@ -1,0 +1,42 @@
+# Project JANUS — Experimental Scripts, Audit Reports, & Raw Result Logs (Sprints 01–03)
+
+This repository archives the raw execution scripts, self-audit reports, preserved failed-search diagnostics, and JSON outputs for **Project JANUS** (`Track G`: Non-Normal Multi-Agent Game Dynamics & Saturation–Stability–Shear Trade-off; `Track I`: Kernel Alignment vs. Unseen-Noise Transport & Lazy–Rich Representation Repair).
+
+All experimental scripts enforce zero `assert` statements (`require()` runtime checks invariant under `python -O`), `parse_known_args()` CLI compatibility, and bitwise SHA-256 verification (`CHECKSUMS.sha256`).
+
+---
+
+## Repository Map
+
+### 1. Sprint 03 (`janus_sprint_03/` — Wave 1 & Wave 2)
+- **Scripts**:
+  - `janus_sprint_03/exp_x01_x04_repairability.py` — `X04` initial-kernel RKHS repairability audit across 6 bijective representations (`C_7^2`, `C_5^3`) & `X01` unified linear toy model (Theorems J1–J5).
+  - `janus_sprint_03/exp_i03_r1_dynamic_ntk.py` — `I03-R1` 8-seed empirical dynamic NTK trajectory $K(t) = J_\theta(t) J_\theta(t)^\top$.
+  - `janus_sprint_03/exp_game03a_normal_form.py` — `GAME-03A` 48,000-game finite normal-form sweep with 4-layer deterministic self-audit + separated Layer-5 QRE solver audit & full denominator accounting.
+  - `janus_sprint_03/exp_sprint03_wave1_audit_addendum.py` — Wave 1 technical-inspection addendum (`s_K`, `D_shape`, `D_rescale`, $t=0$ per-class margins, $S_U$ projection residuals, explicit `X01` feature realization).
+  - `janus_sprint_03/exp_game03s_stageA_exponent.py` — `GAME-03S Stage A` Theorems G8–G10 critical slowing exponent $b = q - 1$ verification on pairwise-additive manufactured QREs (with 60-digit `mpmath` cross-checks).
+  - `janus_sprint_03/exp_game03s_stageB_population.py` — `GAME-03S Stage B` unfiltered 48,000-game population re-analysis removing $\rho < 0.98$ (4-regime partition via balanced relaxation operator $L_q$, raw 2×2 tables, uncorrected RR & RD).
+  - `janus_sprint_03/exp_nac03r_matched_lazy_rich.py` — `NAC-03R` paired same-initialization Full MLP vs. Frozen Initial Linearization continuum ($\alpha \in \{0.1, 0.3, 1.0, 3.0, 10.0, 30.0\}$, full-batch GD $\eta_\alpha = \eta_0 / \alpha^2$, Theorems I8–I10 active transport & directional margin repair).
+  - `janus_sprint_03/exp_game03v_solver_bias.py` — `GAME-03V` strong-solver closure (18-start LM-Newton + $\beta$-continuation) on the 288 failed games and 100 control games of `(independent_random, n=4, m=3, beta=18)` with Manski partial-identification bounds.
+  - `janus_sprint_03/run_janus_sprint03.py` / `janus_sprint_03/run_janus_sprint03_wave2.py` — Wave 1 & Wave 2 Colab GPU runners.
+- **Raw Result JSONs (`janus_sprint_03/results/`)**:
+  - `janus_sprint_03/results/x01_x04_repairability.json`
+  - `janus_sprint_03/results/i03_r1_dynamic_ntk.json`
+  - `janus_sprint_03/results/game03a_self_audit_report.json`
+  - `janus_sprint_03/results/game03a_normal_form.json`
+  - `janus_sprint_03/results/sprint03_wave1_audit_addendum.json`
+  - `janus_sprint_03/results/janus_sprint03_summary.json`
+  - `janus_sprint_03/results/game03s_stageA_exponent.json`
+  - `janus_sprint_03/results/game03s_stageB_population.json`
+  - `janus_sprint_03/results/nac03r_matched_lazy_rich.json`
+  - `janus_sprint_03/results/nac03r_per_seed_trajectories.json`
+  - `janus_sprint_03/results/game03v_solver_bias.json`
+  - `janus_sprint_03/results/janus_sprint03_wave2_summary.json`
+- **Preserved Pre-Redesign Diagnostic Snapshot (`janus_sprint_03/failed_searches/`)**:
+  - `janus_sprint_03/failed_searches/GAME03A_SELF_AUDIT_FAILURE/error5_diagnosis.json`
+  - `janus_sprint_03/failed_searches/GAME03A_SELF_AUDIT_FAILURE/source_after_patch5.py`
+
+### 2. Earlier Sprints (`janus_sprint/`, `janus_sprint_02/`, `janus_sprint_02_5/`)
+- `janus_sprint/` — Sprint 01 frontier exploration (`RIGID-01`, `RANK-01`, `GAME-01`, `NAC-01`) + `results/*.json`.
+- `janus_sprint_02/` — Sprint 02 (`GAME-02` core & scale sweep, `NAC-02` 10,000-bijection sweep & swap curve) + `results/*.json`.
+- `janus_sprint_02_5/` — Sprint 02.5 (`G03` mechanism counterfactuals & 5-method nonlinear control, `I03` exact counterexample & `Rep_D` transport repair) + `results/*.json`.

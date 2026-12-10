@@ -1,0 +1,3296 @@
+{
+  "experiment_id": "GAME_02_CORE",
+  "title": "Directed-Chain Theorem G1, Schur/Lyapunov Anatomy, Preconditioning, and Basin Destruction",
+  "device": "cuda",
+  "seed": 20261210,
+  "total_elapsed_sec": 1170.244,
+  "G02_T_theorem_g1": {
+    "sub_experiment": "G02-T_Theorem_G1_Directed_Chain_Verification",
+    "elapsed_sec": 1.708,
+    "all_16_grid_points_verified": true,
+    "max_fixed_point_error": 4.440892098500626e-16,
+    "max_autograd_jacobian_fro_error": 3.5532345997540466e-14,
+    "records": [
+      {
+        "n_players": 2,
+        "L_coupling": 1.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 2.220446049250313e-16,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 1.213071,
+        "theoretical_lower_bound_L_pow_nm1": 1.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 1,
+        "lyapunov_kappa_2": 4.2925,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 2,
+        "L_coupling": 3.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 8.881784197001252e-16,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 3.083815,
+        "theoretical_lower_bound_L_pow_nm1": 3.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 1,
+        "lyapunov_kappa_2": 27.3675,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 2,
+        "L_coupling": 10.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 0.0,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 10.174566,
+        "theoretical_lower_bound_L_pow_nm1": 10.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 2,
+        "lyapunov_kappa_2": 289.4741,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 2,
+        "L_coupling": 20.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 0.0,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 20.339285,
+        "theoretical_lower_bound_L_pow_nm1": 20.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 2,
+        "lyapunov_kappa_2": 1153.5477,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 3,
+        "L_coupling": 1.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 4.710277376051325e-16,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 1.878536,
+        "theoretical_lower_bound_L_pow_nm1": 1.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 3,
+        "lyapunov_kappa_2": 15.3718,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 3,
+        "L_coupling": 3.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 6.280369834735101e-16,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 14.134482,
+        "theoretical_lower_bound_L_pow_nm1": 9.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 4,
+        "lyapunov_kappa_2": 787.5889,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 3,
+        "L_coupling": 10.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 5.0242958677880805e-15,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 155.260389,
+        "theoretical_lower_bound_L_pow_nm1": 100.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 4,
+        "lyapunov_kappa_2": 92523.7454,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 3,
+        "L_coupling": 20.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 1.0048591735576161e-14,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 620.507471,
+        "theoretical_lower_bound_L_pow_nm1": 400.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 4,
+        "lyapunov_kappa_2": 1475023.5666,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 4,
+        "L_coupling": 1.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 1.538370149106851e-15,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 3.221094,
+        "theoretical_lower_bound_L_pow_nm1": 1.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 5,
+        "lyapunov_kappa_2": 54.6777,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 4,
+        "L_coupling": 3.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 7.691850745534255e-16,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 72.102483,
+        "theoretical_lower_bound_L_pow_nm1": 27.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 6,
+        "lyapunov_kappa_2": 24522.341,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 4,
+        "L_coupling": 10.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 2.220446049250313e-16,
+        "autograd_vs_rI_plus_LN_fro_error": 3.076740298213702e-15,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 2631.948672,
+        "theoretical_lower_bound_L_pow_nm1": 1000.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 6,
+        "lyapunov_kappa_2": 32009823.2125,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 4,
+        "L_coupling": 20.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 4.440892098500626e-16,
+        "autograd_vs_rI_plus_LN_fro_error": 6.153480596427404e-15,
+        "spectral_radius_rho": 0.5084,
+        "G_max_measured": 21032.670783,
+        "theoretical_lower_bound_L_pow_nm1": 8000.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 6,
+        "lyapunov_kappa_2": 2041198174.0,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 5,
+        "L_coupling": 1.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 8.881786194626181e-16,
+        "spectral_radius_rho": 0.50840225,
+        "G_max_measured": 5.782872,
+        "theoretical_lower_bound_L_pow_nm1": 1.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 7,
+        "lyapunov_kappa_2": 198.934,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 5,
+        "L_coupling": 3.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 1.1102230246251565e-16,
+        "autograd_vs_rI_plus_LN_fro_error": 4.441588513256801e-15,
+        "spectral_radius_rho": 0.50840202,
+        "G_max_measured": 385.760324,
+        "theoretical_lower_bound_L_pow_nm1": 81.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 8,
+        "lyapunov_kappa_2": 798487.6707,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 5,
+        "L_coupling": 10.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 1.7766172998770233e-14,
+        "spectral_radius_rho": 0.50840005,
+        "G_max_measured": 46842.282358,
+        "theoretical_lower_bound_L_pow_nm1": 10000.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 8,
+        "lyapunov_kappa_2": 11580592199.6121,
+        "kappa_2_ge_G_max_sq": true
+      },
+      {
+        "n_players": 5,
+        "L_coupling": 20.0,
+        "r_diag": 0.5084,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "damping_alpha": 0.4916,
+        "fixed_point_residual_inf": 0.0,
+        "autograd_vs_rI_plus_LN_fro_error": 3.5532345997540466e-14,
+        "spectral_radius_rho": 0.50840009,
+        "G_max_measured": 748548.178632,
+        "theoretical_lower_bound_L_pow_nm1": 160000.0,
+        "G_max_ge_L_pow_nm1": true,
+        "k_peak": 8,
+        "lyapunov_kappa_2": 2953860228601.547,
+        "kappa_2_ge_G_max_sq": true
+      }
+    ]
+  },
+  "G02_E_top1_schur_lyapunov": {
+    "sub_experiment": "G02-E_Top1_Game_7583_Schur_and_Lyapunov_Anatomy",
+    "game_index": 7583,
+    "gamma": 0.9,
+    "dynamics": "logit_br_beta18_damped05",
+    "unclamped_common_residual_h_inf": 3.9474596431116675e-16,
+    "elapsed_sec": 0.247,
+    "evaluations": {
+      "sprint01_recorded_q_star": {
+        "p_eval": [
+          0.5,
+          0.9999999,
+          0.5
+        ],
+        "fp_residual_inf": 7.312499905598457e-07,
+        "jacobian_3x3": [
+          [
+            0.5,
+            0.225,
+            -22.499999
+          ],
+          [
+            0.0,
+            0.5,
+            0.0
+          ],
+          [
+            -3e-06,
+            -7.3125,
+            0.5
+          ]
+        ],
+        "schur_Q_3x3": [
+          [
+            1.0,
+            0.000373,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            -0.000373,
+            1.0,
+            0.0
+          ]
+        ],
+        "schur_T_3x3": [
+          [
+            0.508389,
+            -22.499995,
+            0.227726
+          ],
+          [
+            0.0,
+            0.491611,
+            -7.312415
+          ],
+          [
+            0.0,
+            0.0,
+            0.5
+          ]
+        ],
+        "schur_reconstruction_error_fro": 7.325158632727284e-15,
+        "baseline_G_max": 247.6023,
+        "baseline_k_peak": 3,
+        "theoretical_lyapunov_kappa_lower_bound_Gmax_sq": 61306.9051,
+        "measured_lyapunov_kappa_2_G": 232802.5168,
+        "kappa_2_exceeds_Gmax_sq": true,
+        "lyapunov_solver_residual_fro": 1.8223793671963476e-12,
+        "schur_zeroing_interventions": [
+          {
+            "intervention": "baseline_full_T",
+            "zeroed_schur_entries": [],
+            "rho": 0.508389,
+            "non_normality_fro": 681.3728,
+            "G_max": 247.6023,
+            "k_peak": 3,
+            "lyapunov_kappa_2": 232802.5168
+          },
+          {
+            "intervention": "zero_T01_only",
+            "zeroed_schur_entries": [
+              "T[0,1]"
+            ],
+            "rho": 0.508389,
+            "non_normality_fro": 75.6934,
+            "G_max": 7.3494,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 147.4956
+          },
+          {
+            "intervention": "zero_T02_only",
+            "zeroed_schur_entries": [
+              "T[0,2]"
+            ],
+            "rho": 0.508389,
+            "non_normality_fro": 681.2904,
+            "G_max": 247.4291,
+            "k_peak": 3,
+            "lyapunov_kappa_2": 232533.7881
+          },
+          {
+            "intervention": "zero_T12_only",
+            "zeroed_schur_entries": [
+              "T[1,2]"
+            ],
+            "rho": 0.508389,
+            "non_normality_fro": 716.0189,
+            "G_max": 22.5123,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 1408.1198
+          },
+          {
+            "intervention": "zero_T01_and_T02",
+            "zeroed_schur_entries": [
+              "T[0,1]",
+              "T[0,2]"
+            ],
+            "rho": 0.508389,
+            "non_normality_fro": 75.6201,
+            "G_max": 7.3459,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 147.3488
+          },
+          {
+            "intervention": "zero_T01_and_T12",
+            "zeroed_schur_entries": [
+              "T[0,1]",
+              "T[1,2]"
+            ],
+            "rho": 0.508389,
+            "non_normality_fro": 0.0734,
+            "G_max": 0.6308,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 1.3688
+          },
+          {
+            "intervention": "zero_T02_and_T12",
+            "zeroed_schur_entries": [
+              "T[0,2]",
+              "T[1,2]"
+            ],
+            "rho": 0.508389,
+            "non_normality_fro": 715.9455,
+            "G_max": 22.5111,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 1407.9691
+          },
+          {
+            "intervention": "zero_all_offdiag_normal_T",
+            "zeroed_schur_entries": [
+              "T[0,1]",
+              "T[0,2]",
+              "T[1,2]"
+            ],
+            "rho": 0.508389,
+            "non_normality_fro": 0.0,
+            "G_max": 0.5084,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 1.0226
+          }
+        ]
+      },
+      "unclamped_exact_qre": {
+        "p_eval": [
+          0.5,
+          1.0,
+          0.5
+        ],
+        "fp_residual_inf": 1.1102230246251565e-16,
+        "jacobian_3x3": [
+          [
+            0.5,
+            0.225,
+            -22.5
+          ],
+          [
+            0.0,
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            -7.3125,
+            0.5
+          ]
+        ],
+        "schur_Q_3x3": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "schur_T_3x3": [
+          [
+            0.5,
+            -22.5,
+            0.225
+          ],
+          [
+            0.0,
+            0.5,
+            -7.3125
+          ],
+          [
+            0.0,
+            0.0,
+            0.5
+          ]
+        ],
+        "schur_reconstruction_error_fro": 0.0,
+        "baseline_G_max": 247.6022,
+        "baseline_k_peak": 3,
+        "theoretical_lyapunov_kappa_lower_bound_Gmax_sq": 61306.8487,
+        "measured_lyapunov_kappa_2_G": 232743.4451,
+        "kappa_2_exceeds_Gmax_sq": true,
+        "lyapunov_solver_residual_fro": 2.916086951995994e-11,
+        "schur_zeroing_interventions": [
+          {
+            "intervention": "baseline_full_T",
+            "zeroed_schur_entries": [],
+            "rho": 0.5,
+            "non_normality_fro": 681.3729,
+            "G_max": 247.6022,
+            "k_peak": 3,
+            "lyapunov_kappa_2": 232743.4451
+          },
+          {
+            "intervention": "zero_T01_only",
+            "zeroed_schur_entries": [
+              "T[0,1]"
+            ],
+            "rho": 0.5,
+            "non_normality_fro": 75.6934,
+            "G_max": 7.35,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 150.1125
+          },
+          {
+            "intervention": "zero_T02_only",
+            "zeroed_schur_entries": [
+              "T[0,2]"
+            ],
+            "rho": 0.5,
+            "non_normality_fro": 681.2897,
+            "G_max": 247.4339,
+            "k_peak": 3,
+            "lyapunov_kappa_2": 232483.3334
+          },
+          {
+            "intervention": "zero_T12_only",
+            "zeroed_schur_entries": [
+              "T[1,2]"
+            ],
+            "rho": 0.5,
+            "non_normality_fro": 716.0172,
+            "G_max": 22.5122,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 1407.828
+          },
+          {
+            "intervention": "zero_T01_and_T02",
+            "zeroed_schur_entries": [
+              "T[0,1]",
+              "T[0,2]"
+            ],
+            "rho": 0.5,
+            "non_normality_fro": 75.6218,
+            "G_max": 7.3465,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 149.9718
+          },
+          {
+            "intervention": "zero_T01_and_T12",
+            "zeroed_schur_entries": [
+              "T[0,1]",
+              "T[1,2]"
+            ],
+            "rho": 0.5,
+            "non_normality_fro": 0.0716,
+            "G_max": 0.625,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 1.3576
+          },
+          {
+            "intervention": "zero_T02_and_T12",
+            "zeroed_schur_entries": [
+              "T[0,2]",
+              "T[1,2]"
+            ],
+            "rho": 0.5,
+            "non_normality_fro": 715.9456,
+            "G_max": 22.5111,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 1407.6874
+          },
+          {
+            "intervention": "zero_all_offdiag_normal_T",
+            "zeroed_schur_entries": [
+              "T[0,1]",
+              "T[0,2]",
+              "T[1,2]"
+            ],
+            "rho": 0.5,
+            "non_normality_fro": 0.0,
+            "G_max": 0.5,
+            "k_peak": 1,
+            "lyapunov_kappa_2": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "G02_C_preconditioned_interventions": {
+    "sub_experiment": "G02-C_Common_Residual_Preconditioned_Interventions",
+    "num_equilibria_tested": 20,
+    "elapsed_sec": 93.005,
+    "summary_by_method": {
+      "1_logit_br": {
+        "mean_linear_G_max": 130.6963,
+        "max_linear_G_max": 247.6022,
+        "mean_steps_to_1e7": 181.5,
+        "median_steps_to_1e7": 300.0,
+        "convergence_rate_within_300_steps": 0.4
+      },
+      "2_residual_gradient": {
+        "mean_linear_G_max": 1.0,
+        "max_linear_G_max": 1.0,
+        "mean_steps_to_1e7": 166.4,
+        "median_steps_to_1e7": 234.5,
+        "convergence_rate_within_300_steps": 0.55
+      },
+      "3_extragradient": {
+        "mean_linear_G_max": 37.6815,
+        "max_linear_G_max": 121.81,
+        "mean_steps_to_1e7": 91.75,
+        "median_steps_to_1e7": 2.5,
+        "convergence_rate_within_300_steps": 0.7
+      },
+      "4_optimistic_gradient": {
+        "mean_linear_G_max": 27.1328,
+        "max_linear_G_max": 76.8342,
+        "mean_steps_to_1e7": 92.4,
+        "median_steps_to_1e7": 3.5,
+        "convergence_rate_within_300_steps": 0.7
+      },
+      "5_schur_newton_precond": {
+        "mean_linear_G_max": 0.15,
+        "max_linear_G_max": 0.15,
+        "mean_steps_to_1e7": 180.5,
+        "median_steps_to_1e7": 300.0,
+        "convergence_rate_within_300_steps": 0.4
+      }
+    },
+    "per_game_results": [
+      {
+        "rank": 1,
+        "game_index": 7583,
+        "gamma": 0.9,
+        "beta": 18.0,
+        "common_h_residual_inf": 3.9474596431116675e-16,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.5,
+            "linear_G_max": 247.6022,
+            "nl_max_gain": 22.5086,
+            "steps_to_1e7": 16,
+            "converged": true
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "3_extragradient": {
+            "rho": 0.990105,
+            "linear_G_max": 121.81,
+            "nl_max_gain": 16.4754,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.993381,
+            "linear_G_max": 76.8342,
+            "nl_max_gain": 16.5053,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 3,
+            "converged": true
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "game_index": 12989,
+        "gamma": 0.99,
+        "beta": 18.0,
+        "common_h_residual_inf": 7.208804054323789,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.636436,
+            "linear_G_max": 148.5706,
+            "nl_max_gain": 270.693,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "3_extragradient": {
+            "rho": 0.99875,
+            "linear_G_max": 38.7541,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 2,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.999166,
+            "linear_G_max": 27.176,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 3,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 270.693,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "game_index": 12185,
+        "gamma": 0.99,
+        "beta": 10.0,
+        "common_h_residual_inf": 4.093925989528649,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.325655,
+            "linear_G_max": 136.4579,
+            "nl_max_gain": 140.354,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 199,
+            "converged": true
+          },
+          "3_extragradient": {
+            "rho": 0.997781,
+            "linear_G_max": 34.095,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 2,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.99852,
+            "linear_G_max": 24.9482,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 3,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 140.354,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "game_index": 12286,
+        "gamma": 0.99,
+        "beta": 18.0,
+        "common_h_residual_inf": 12.030201978597397,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.636438,
+            "linear_G_max": 134.7074,
+            "nl_max_gain": 259.2929,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "3_extragradient": {
+            "rho": 0.998622,
+            "linear_G_max": 38.1616,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 2,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.999081,
+            "linear_G_max": 26.898,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 3,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 259.2929,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 5,
+        "game_index": 9617,
+        "gamma": 0.99,
+        "beta": 10.0,
+        "common_h_residual_inf": 5.53960396039604,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.0,
+            "linear_G_max": 132.1806,
+            "nl_max_gain": 132.1767,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "3_extragradient": {
+            "rho": 0.996607,
+            "linear_G_max": 31.939,
+            "nl_max_gain": 1.0922,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.997736,
+            "linear_G_max": 23.8867,
+            "nl_max_gain": 1.0418,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "game_index": 12989,
+        "gamma": 0.99,
+        "beta": 10.0,
+        "common_h_residual_inf": 4.977214681130327,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.120593,
+            "linear_G_max": 132.1166,
+            "nl_max_gain": 65.9916,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "3_extragradient": {
+            "rho": 0.997014,
+            "linear_G_max": 32.6033,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.998007,
+            "linear_G_max": 24.2168,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 65.9916,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 7,
+        "game_index": 6329,
+        "gamma": 0.99,
+        "beta": 18.0,
+        "common_h_residual_inf": 5.362517843671894,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.636387,
+            "linear_G_max": 131.8259,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "3_extragradient": {
+            "rho": 0.998591,
+            "linear_G_max": 38.024,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.999061,
+            "linear_G_max": 26.8333,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 8,
+        "game_index": 4702,
+        "gamma": 0.99,
+        "beta": 10.0,
+        "common_h_residual_inf": 1.4603768946426101,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.0,
+            "linear_G_max": 126.0682,
+            "nl_max_gain": 1029059.5806,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 55.0293,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "3_extragradient": {
+            "rho": 0.996443,
+            "linear_G_max": 31.4126,
+            "nl_max_gain": 3659.882,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.997626,
+            "linear_G_max": 23.6232,
+            "nl_max_gain": 2448.6625,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 1028934.3023,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 9,
+        "game_index": 9617,
+        "gamma": 0.95,
+        "beta": 10.0,
+        "common_h_residual_inf": 5.69047619047619,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.0,
+            "linear_G_max": 123.9285,
+            "nl_max_gain": 123.9086,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "3_extragradient": {
+            "rho": 0.996382,
+            "linear_G_max": 31.2183,
+            "nl_max_gain": 1.0919,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.997585,
+            "linear_G_max": 23.5256,
+            "nl_max_gain": 1.0417,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          }
+        }
+      },
+      {
+        "rank": 10,
+        "game_index": 12375,
+        "gamma": 0.99,
+        "beta": 10.0,
+        "common_h_residual_inf": 3.970335536936662,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.013929,
+            "linear_G_max": 122.2858,
+            "nl_max_gain": 78.7589,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "3_extragradient": {
+            "rho": 0.996334,
+            "linear_G_max": 31.0649,
+            "nl_max_gain": 27.6187,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.997553,
+            "linear_G_max": 23.4484,
+            "nl_max_gain": 26.861,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 5.1402,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 11,
+        "game_index": 12286,
+        "gamma": 0.99,
+        "beta": 10.0,
+        "common_h_residual_inf": 9.357970275952628,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.12059,
+            "linear_G_max": 119.7833,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 151,
+            "converged": true
+          },
+          "3_extragradient": {
+            "rho": 0.996707,
+            "linear_G_max": 31.5396,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 3,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.997802,
+            "linear_G_max": 23.6865,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 4,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          }
+        }
+      },
+      {
+        "rank": 12,
+        "game_index": 11201,
+        "gamma": 0.99,
+        "beta": 18.0,
+        "common_h_residual_inf": 1.3175698210462856,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.636403,
+            "linear_G_max": 119.0587,
+            "nl_max_gain": 70.7791,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "3_extragradient": {
+            "rho": 0.998441,
+            "linear_G_max": 37.3425,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 7,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.99896,
+            "linear_G_max": 26.5114,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 10,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 70.7791,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 13,
+        "game_index": 1611,
+        "gamma": 0.99,
+        "beta": 10.0,
+        "common_h_residual_inf": 1.4210854715202005e-15,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.002439,
+            "linear_G_max": 118.9197,
+            "nl_max_gain": 78.8137,
+            "steps_to_1e7": 2,
+            "converged": true
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "3_extragradient": {
+            "rho": 0.996231,
+            "linear_G_max": 30.7414,
+            "nl_max_gain": 1.0393,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.997484,
+            "linear_G_max": 23.2851,
+            "nl_max_gain": 1.0171,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          }
+        }
+      },
+      {
+        "rank": 14,
+        "game_index": 8540,
+        "gamma": 0.99,
+        "beta": 10.0,
+        "common_h_residual_inf": 3.7340571067007007,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.325639,
+            "linear_G_max": 118.7521,
+            "nl_max_gain": 85.1762,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 270,
+            "converged": true
+          },
+          "3_extragradient": {
+            "rho": 0.997451,
+            "linear_G_max": 32.7152,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 3,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.998299,
+            "linear_G_max": 24.2691,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 5,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 85.1762,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 15,
+        "game_index": 4702,
+        "gamma": 0.95,
+        "beta": 10.0,
+        "common_h_residual_inf": 1.3095054170888205,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.0,
+            "linear_G_max": 118.4706,
+            "nl_max_gain": 947645.7641,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 57.3829,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "3_extragradient": {
+            "rho": 0.996216,
+            "linear_G_max": 30.697,
+            "nl_max_gain": 3585.6207,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.997474,
+            "linear_G_max": 23.2627,
+            "nl_max_gain": 2399.5288,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 947528.0856,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 16,
+        "game_index": 6329,
+        "gamma": 0.99,
+        "beta": 10.0,
+        "common_h_residual_inf": 2.0091994242552373,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.12059,
+            "linear_G_max": 117.2467,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "3_extragradient": {
+            "rho": 0.996636,
+            "linear_G_max": 31.2982,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 9,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.997755,
+            "linear_G_max": 23.5653,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 13,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          }
+        }
+      },
+      {
+        "rank": 17,
+        "game_index": 14154,
+        "gamma": 0.99,
+        "beta": 10.0,
+        "common_h_residual_inf": 2.8504402331623284,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.081179,
+            "linear_G_max": 117.2123,
+            "nl_max_gain": 15.0193,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0009,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "3_extragradient": {
+            "rho": 0.996176,
+            "linear_G_max": 30.0968,
+            "nl_max_gain": 1.0536,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.997447,
+            "linear_G_max": 22.9579,
+            "nl_max_gain": 1.0359,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 13.9645,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 18,
+        "game_index": 12086,
+        "gamma": 0.99,
+        "beta": 18.0,
+        "common_h_residual_inf": 1.1701456017558753,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.636388,
+            "linear_G_max": 117.0906,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 4,
+            "converged": true
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "3_extragradient": {
+            "rho": 0.998415,
+            "linear_G_max": 37.2255,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.998942,
+            "linear_G_max": 26.4559,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          }
+        }
+      },
+      {
+        "rank": 19,
+        "game_index": 12375,
+        "gamma": 0.95,
+        "beta": 10.0,
+        "common_h_residual_inf": 3.8571622060946837,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.007745,
+            "linear_G_max": 116.5614,
+            "nl_max_gain": 69.4104,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          },
+          "3_extragradient": {
+            "rho": 0.996155,
+            "linear_G_max": 30.5052,
+            "nl_max_gain": 23.0056,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.997433,
+            "linear_G_max": 23.1656,
+            "nl_max_gain": 22.851,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 10.3444,
+            "steps_to_1e7": 300,
+            "converged": false
+          }
+        }
+      },
+      {
+        "rank": 20,
+        "game_index": 2778,
+        "gamma": 0.99,
+        "beta": 10.0,
+        "common_h_residual_inf": 6.994405055138487e-16,
+        "methods": {
+          "1_logit_br": {
+            "rho": 0.32521,
+            "linear_G_max": 115.0878,
+            "nl_max_gain": 7.6288,
+            "steps_to_1e7": 4,
+            "converged": true
+          },
+          "2_residual_gradient": {
+            "rho": 1.0,
+            "linear_G_max": 1.0,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "3_extragradient": {
+            "rho": 0.997369,
+            "linear_G_max": 32.3851,
+            "nl_max_gain": 3.6787,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "4_optimistic_gradient": {
+            "rho": 0.998244,
+            "linear_G_max": 24.1052,
+            "nl_max_gain": 3.5505,
+            "steps_to_1e7": 300,
+            "converged": false
+          },
+          "5_schur_newton_precond": {
+            "rho": 0.15,
+            "linear_G_max": 0.15,
+            "nl_max_gain": 1.0,
+            "steps_to_1e7": 1,
+            "converged": true
+          }
+        }
+      }
+    ]
+  },
+  "G02_D_basin_destruction": {
+    "sub_experiment": "G02-D_Nonlinear_Basin_Destruction_and_Inverse_Law",
+    "eps_grid_tested": [
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.03,
+      0.1
+    ],
+    "elapsed_sec": 1075.28,
+    "outcome_classification_totals": {
+      "RETURN_ORIGINAL": 840
+    },
+    "median_r_basin_vstar_times_G_max": 12.103438,
+    "mean_r_basin_vstar_times_G_max": 13.06919,
+    "records": [
+      {
+        "rank": 1,
+        "game_index": 7583,
+        "gamma": 0.9,
+        "dynamics": "logit_br_beta18_damped05",
+        "rho": 0.5,
+        "G_max_at_q_ref": 247.6022,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 24.76022,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "game_index": 12989,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta18_damped05",
+        "rho": 0.636388,
+        "G_max_at_q_ref": 148.5395,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 14.853954,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "game_index": 12185,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.325602,
+        "G_max_at_q_ref": 136.4475,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 13.644751,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "game_index": 12286,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta18_damped05",
+        "rho": 0.636388,
+        "G_max_at_q_ref": 134.6776,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 13.467762,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 5,
+        "game_index": 9617,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.0,
+        "G_max_at_q_ref": 132.1806,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 13.218063,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "game_index": 12989,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.12059,
+        "G_max_at_q_ref": 132.1149,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 13.21149,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 7,
+        "game_index": 6329,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta18_damped05",
+        "rho": 0.636388,
+        "G_max_at_q_ref": 131.826,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 13.182596,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 8,
+        "game_index": 4702,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.0,
+        "G_max_at_q_ref": 126.0678,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 12.606784,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 9,
+        "game_index": 9617,
+        "gamma": 0.95,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.0,
+        "G_max_at_q_ref": 123.9285,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 12.392851,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 10,
+        "game_index": 12375,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.013929,
+        "G_max_at_q_ref": 122.2855,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 12.228545,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 11,
+        "game_index": 12286,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.12059,
+        "G_max_at_q_ref": 119.7833,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 11.97833,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 12,
+        "game_index": 11201,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta18_damped05",
+        "rho": 0.636388,
+        "G_max_at_q_ref": 119.0506,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 11.905056,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 13,
+        "game_index": 1611,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.002439,
+        "G_max_at_q_ref": 118.9197,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 11.891967,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 14,
+        "game_index": 8540,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.325602,
+        "G_max_at_q_ref": 118.7458,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 11.874576,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 15,
+        "game_index": 4702,
+        "gamma": 0.95,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.0,
+        "G_max_at_q_ref": 118.4703,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 11.847027,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 16,
+        "game_index": 6329,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.12059,
+        "G_max_at_q_ref": 117.2467,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 11.724666,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 17,
+        "game_index": 14154,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.081179,
+        "G_max_at_q_ref": 117.2121,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 11.721214,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 18,
+        "game_index": 12086,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta18_damped05",
+        "rho": 0.636388,
+        "G_max_at_q_ref": 117.0906,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 11.70906,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 19,
+        "game_index": 12375,
+        "gamma": 0.95,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.007745,
+        "G_max_at_q_ref": 116.5611,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 11.65611,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      },
+      {
+        "rank": 20,
+        "game_index": 2778,
+        "gamma": 0.99,
+        "dynamics": "logit_br_beta10_undamped",
+        "rho": 0.32521,
+        "G_max_at_q_ref": 115.0878,
+        "r_basin_min_vstar": 0.1,
+        "r_basin_min_veig": 0.1,
+        "r_basin_mean_rand": 0.1,
+        "product_r_basin_vstar_times_G_max": 11.508778,
+        "directional_details": {
+          "+v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_star": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "+v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "-v_eig": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_1": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          },
+          "rand_2": {
+            "r_basin": 0.1,
+            "grid_fates": {
+              "1e-06": "RETURN_ORIGINAL",
+              "1e-05": "RETURN_ORIGINAL",
+              "0.0001": "RETURN_ORIGINAL",
+              "0.001": "RETURN_ORIGINAL",
+              "0.01": "RETURN_ORIGINAL",
+              "0.03": "RETURN_ORIGINAL",
+              "0.1": "RETURN_ORIGINAL"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "highlights": {
+    "theorem_g1_all_16_passed": true,
+    "theorem_g1_max_jacobian_error": 3.5532345997540466e-14,
+    "top1_7583_G_max": 247.6023,
+    "top1_7583_lyapunov_kappa_2": 232802.5168,
+    "top1_7583_kappa_lb_Gmax_sq": 61306.9051,
+    "g02_c_mean_Gmax_logit_br_vs_resgrad_vs_newton": [
+      130.6963,
+      1.0,
+      0.15
+    ],
+    "g02_d_outcome_totals": {
+      "RETURN_ORIGINAL": 840
+    },
+    "g02_d_median_r_basin_times_Gmax": 12.103438
+  }
+}

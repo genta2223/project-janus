@@ -1,0 +1,290 @@
+{
+  "suite_id": "PROJECT_JANUS_SPRINT_03_WAVE_1",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "t4_cusolver_cpu_fallback_installed": true,
+  "seed": 20261210,
+  "all_gpu_tasks_succeeded": false,
+  "failed_tasks": [
+    "GAME03A_NORMAL_FORM"
+  ],
+  "total_elapsed_sec": 18.186,
+  "part_a_x01_x04_cpu_reference": {
+    "present_in_out_dir": true,
+    "einstein_hypothesis_c7_comparison": {
+      "Rep_C_aligned_ntk_vs_mlp": [
+        0.5,
+        0.409375
+      ],
+      "Rep_D_carry_free_ntk_vs_mlp": [
+        0.2,
+        0.95625
+      ],
+      "Rep_C_TRI_centered_vs_onehot": [
+        27.575514,
+        24.817965
+      ],
+      "Rep_D_carry_free_TRI_centered_vs_onehot": [
+        26.162442,
+        23.5462
+      ],
+      "Rep_C_repair_cost_centered_vs_onehot": [
+        9.723171,
+        9.723172
+      ],
+      "Rep_D_carry_free_repair_cost_centered_vs_onehot": [
+        9.28431,
+        9.28431
+      ]
+    },
+    "x01_all_theorems_verified": true
+  },
+  "gpu_tasks": {
+    "I03_R1_DYNAMIC_NTK": {
+      "status": "SUCCESS",
+      "output_file": "/content/drive/MyDrive/project_janus/sprint_03/results/i03_r1_dynamic_ntk.json",
+      "elapsed_sec": 17.554,
+      "highlights": {
+        "C7_d2_K10": {
+          "Rep_A_onehot": {
+            "t0_held_out_acc_mean": 0.1125,
+            "final_held_out_acc_mean": 0.95,
+            "final_held_out_acc_std": 0.070711,
+            "t0_ntk_held_out_acc_mean": 0.3375,
+            "final_ntk_held_out_acc_mean": 0.8375,
+            "first_step_reaching_80pct_held_out_acc": 16,
+            "final_kernel_drift_rel_fro_mean": 69.324128,
+            "final_kernel_cosine_dist_mean": 0.01874,
+            "t0_to_final_ckta": [
+              0.480985,
+              0.621966
+            ],
+            "t0_to_final_gte_centered": [
+              0.911582,
+              0.655055
+            ],
+            "t0_to_final_kcg": [
+              0.291874,
+              0.098898
+            ],
+            "t0_to_final_tri_centered": [
+              3.135,
+              6.677685
+            ],
+            "t0_to_final_repair_cost": [
+              0.519592,
+              0.099018
+            ],
+            "t0_to_final_max_mis_transport_M_ab": [
+              0.531146,
+              0.497197
+            ],
+            "t0_to_final_mean_margin": [
+              -0.257171,
+              6.232534
+            ]
+          },
+          "Rep_C_aligned": {
+            "t0_held_out_acc_mean": 0.15,
+            "final_held_out_acc_mean": 0.375,
+            "final_held_out_acc_std": 0.108972,
+            "t0_ntk_held_out_acc_mean": 0.4375,
+            "final_ntk_held_out_acc_mean": 0.575,
+            "first_step_reaching_80pct_held_out_acc": null,
+            "final_kernel_drift_rel_fro_mean": 67.563868,
+            "final_kernel_cosine_dist_mean": 0.018712,
+            "t0_to_final_ckta": [
+              0.517943,
+              0.589345
+            ],
+            "t0_to_final_gte_centered": [
+              0.972803,
+              0.873529
+            ],
+            "t0_to_final_kcg": [
+              0.282507,
+              0.088053
+            ],
+            "t0_to_final_tri_centered": [
+              3.462385,
+              9.939738
+            ],
+            "t0_to_final_repair_cost": [
+              0.554818,
+              0.124789
+            ],
+            "t0_to_final_max_mis_transport_M_ab": [
+              0.687648,
+              0.806869
+            ],
+            "t0_to_final_mean_margin": [
+              -0.274038,
+              -4.94659
+            ]
+          },
+          "Rep_D_carry_free": {
+            "t0_held_out_acc_mean": 0.1125,
+            "final_held_out_acc_mean": 0.9625,
+            "final_held_out_acc_std": 0.048412,
+            "t0_ntk_held_out_acc_mean": 0.3,
+            "final_ntk_held_out_acc_mean": 0.6875,
+            "first_step_reaching_80pct_held_out_acc": 16,
+            "final_kernel_drift_rel_fro_mean": 72.366238,
+            "final_kernel_cosine_dist_mean": 0.018933,
+            "t0_to_final_ckta": [
+              0.481258,
+              0.621684
+            ],
+            "t0_to_final_gte_centered": [
+              0.931062,
+              0.69244
+            ],
+            "t0_to_final_kcg": [
+              0.28704,
+              0.097041
+            ],
+            "t0_to_final_tri_centered": [
+              3.254456,
+              7.262101
+            ],
+            "t0_to_final_repair_cost": [
+              0.526372,
+              0.100669
+            ],
+            "t0_to_final_max_mis_transport_M_ab": [
+              0.486409,
+              0.487098
+            ],
+            "t0_to_final_mean_margin": [
+              -0.280853,
+              5.258136
+            ]
+          }
+        },
+        "C5_d3_K10": {
+          "Rep_A_onehot": {
+            "t0_held_out_acc_mean": 0.1375,
+            "final_held_out_acc_mean": 1.0,
+            "final_held_out_acc_std": 0.0,
+            "t0_ntk_held_out_acc_mean": 0.8125,
+            "final_ntk_held_out_acc_mean": 1.0,
+            "first_step_reaching_80pct_held_out_acc": 8,
+            "final_kernel_drift_rel_fro_mean": 86.612875,
+            "final_kernel_cosine_dist_mean": 0.018827,
+            "t0_to_final_ckta": [
+              0.428312,
+              0.588281
+            ],
+            "t0_to_final_gte_centered": [
+              0.596467,
+              0.208155
+            ],
+            "t0_to_final_kcg": [
+              0.172781,
+              0.041221
+            ],
+            "t0_to_final_tri_centered": [
+              3.466805,
+              5.061128
+            ],
+            "t0_to_final_repair_cost": [
+              0.464148,
+              0.066071
+            ],
+            "t0_to_final_max_mis_transport_M_ab": [
+              0.472195,
+              0.330286
+            ],
+            "t0_to_final_mean_margin": [
+              -0.337116,
+              11.558251
+            ]
+          },
+          "Rep_C_aligned": {
+            "t0_held_out_acc_mean": 0.0625,
+            "final_held_out_acc_mean": 0.55,
+            "final_held_out_acc_std": 0.111803,
+            "t0_ntk_held_out_acc_mean": 0.475,
+            "final_ntk_held_out_acc_mean": 0.4625,
+            "first_step_reaching_80pct_held_out_acc": null,
+            "final_kernel_drift_rel_fro_mean": 73.098021,
+            "final_kernel_cosine_dist_mean": 0.019779,
+            "t0_to_final_ckta": [
+              0.44409,
+              0.586707
+            ],
+            "t0_to_final_gte_centered": [
+              0.870999,
+              0.748958
+            ],
+            "t0_to_final_kcg": [
+              0.166661,
+              0.056329
+            ],
+            "t0_to_final_tri_centered": [
+              5.258927,
+              13.796941
+            ],
+            "t0_to_final_repair_cost": [
+              0.568738,
+              0.118262
+            ],
+            "t0_to_final_max_mis_transport_M_ab": [
+              0.803648,
+              0.869714
+            ],
+            "t0_to_final_mean_margin": [
+              -0.337223,
+              -0.907197
+            ]
+          },
+          "Rep_D_carry_free": {
+            "t0_held_out_acc_mean": 0.1,
+            "final_held_out_acc_mean": 0.9875,
+            "final_held_out_acc_std": 0.033072,
+            "t0_ntk_held_out_acc_mean": 0.75,
+            "final_ntk_held_out_acc_mean": 1.0,
+            "first_step_reaching_80pct_held_out_acc": 8,
+            "final_kernel_drift_rel_fro_mean": 89.437522,
+            "final_kernel_cosine_dist_mean": 0.018551,
+            "t0_to_final_ckta": [
+              0.428708,
+              0.574192
+            ],
+            "t0_to_final_gte_centered": [
+              0.62205,
+              0.330221
+            ],
+            "t0_to_final_kcg": [
+              0.17502,
+              0.047483
+            ],
+            "t0_to_final_tri_centered": [
+              3.586042,
+              7.179758
+            ],
+            "t0_to_final_repair_cost": [
+              0.470928,
+              0.078356
+            ],
+            "t0_to_final_max_mis_transport_M_ab": [
+              0.531956,
+              0.483303
+            ],
+            "t0_to_final_mean_margin": [
+              -0.332918,
+              9.930808
+            ]
+          }
+        }
+      }
+    },
+    "GAME03A_NORMAL_FORM": {
+      "status": "FAILED",
+      "output_file": "/content/drive/MyDrive/project_janus/sprint_03/results/game03a_normal_form.json",
+      "elapsed_sec": 0.016,
+      "error": "view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/drive/MyDrive/project_janus/sprint_03/run_janus_sprint03.py\", line 97, in run_suite\n    res = fn()\n  File \"/content/drive/MyDrive/project_janus/sprint_03/run_janus_sprint03.py\", line 86, in <lambda>\n    lambda: exp_game03a_normal_form.run_experiment(out_dir=str(out_path), seed=seed),\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/drive/MyDrive/project_janus/sprint_03/exp_game03a_normal_form.py\", line 568, in run_experiment\n    audit_checks = verify_normal_form_engine_self_audit(device=device)\n  File \"/content/drive/MyDrive/project_janus/sprint_03/exp_game03a_normal_form.py\", line 375, in verify_normal_form_engine_self_audit\n    U_m, Q_delta = build_block_tangent_basis(n=n, m=m, device=device)\n                   ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/drive/MyDrive/project_janus/sprint_03/exp_game03a_normal_form.py\", line 89, in build_block_tangent_basis\n    Q_delta = torch.kron(torch.eye(n, dtype=torch.float64, device=device), U_m)  # (n*m, n*(m-1))\nRuntimeError: view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.\n"
+    }
+  }
+}

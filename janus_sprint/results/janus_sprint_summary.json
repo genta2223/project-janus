@@ -1,0 +1,153 @@
+{
+  "sprint_id": "PROJECT_JANUS_SPRINT_01",
+  "timestamp_utc": "2026-12-10T11:07:27.634784+00:00",
+  "status": "ALL_SUCCEEDED",
+  "environment": {
+    "python_version": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "pytorch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "device_name": "Tesla T4",
+    "device_count": 1,
+    "vram_gb": 14.56
+  },
+  "out_dir": "/content/drive/MyDrive/project_janus/sprint_01/results",
+  "seed": 20261210,
+  "succeeded_count": 4,
+  "failed_count": 0,
+  "total_elapsed_sec": 1660.563,
+  "experiments": [
+    {
+      "experiment_id": "B6_RIGID_01",
+      "module": "exp_b6_rigid01",
+      "status": "SUCCESS",
+      "elapsed_sec": 1203.033,
+      "output_file": "/content/drive/MyDrive/project_janus/sprint_01/results/b6_rigid01.json",
+      "highlights": {
+        "c5_sq_alpha5_count": 10,
+        "c5_sq_R5_1_components": 10,
+        "c5_sq_max_barrier_1ex": 1,
+        "c7_sq_alpha10_count": 980,
+        "c7_sq_R10_1_components": 2,
+        "c7_sq_max_barrier_1ex": 1,
+        "c7_cube_a33_harvested": 0,
+        "c7_cube_a33_R1_components": 0,
+        "c7_cube_a33_Rle2_components": 0,
+        "c7_cube_a33_isolated_le2": 0
+      }
+    },
+    {
+      "experiment_id": "A3_RANK_01",
+      "module": "exp_a3_rank01",
+      "status": "SUCCESS",
+      "elapsed_sec": 174.713,
+      "output_file": "/content/drive/MyDrive/project_janus/sprint_01/results/a3_rank01.json",
+      "highlights": {
+        "any_rank_le_11_breakthrough": false,
+        "best_valid_fitting_rank_overall": null,
+        "best_valid_fitting_rank_by_prime": {
+          "2": null,
+          "3": null,
+          "5": null,
+          "7": null,
+          "11": null
+        },
+        "min_violations_at_target_r11_by_prime": {
+          "2": 33,
+          "3": 32,
+          "5": 29,
+          "7": 28,
+          "11": 31
+        },
+        "global_min_violations_at_r11": 28
+      }
+    },
+    {
+      "experiment_id": "B1_NAC_01",
+      "module": "exp_b1_nac01",
+      "status": "SUCCESS",
+      "elapsed_sec": 74.581,
+      "output_file": "/content/drive/MyDrive/project_janus/sprint_01/results/b1_nac01.json",
+      "highlights": {
+        "C5_d2_K5": {
+          "ntk_kta_RepA_vs_RepB_vs_RepC": [
+            0.489797,
+            0.314336,
+            0.456316
+          ],
+          "full_steps_to_99pct_RepA_vs_RepB_vs_RepC": [
+            2.19,
+            6.66,
+            5.94
+          ],
+          "unseen_noise_gen_acc_RepA_vs_RepB_vs_RepC": [
+            0.8875,
+            0.20625,
+            0.53125
+          ]
+        },
+        "C5_d3_K10": {
+          "ntk_kta_RepA_vs_RepB_vs_RepC": [
+            0.405486,
+            0.142679,
+            0.414628
+          ],
+          "full_steps_to_99pct_RepA_vs_RepB_vs_RepC": [
+            5.75,
+            16.19,
+            13.56
+          ],
+          "unseen_noise_gen_acc_RepA_vs_RepB_vs_RepC": [
+            1.0,
+            0.01875,
+            0.525
+          ]
+        },
+        "C7_d2_K10": {
+          "ntk_kta_RepA_vs_RepB_vs_RepC": [
+            0.47407,
+            0.320461,
+            0.502401
+          ],
+          "full_steps_to_99pct_RepA_vs_RepB_vs_RepC": [
+            4.06,
+            10.16,
+            9.66
+          ],
+          "unseen_noise_gen_acc_RepA_vs_RepB_vs_RepC": [
+            0.975,
+            0.04375,
+            0.371875
+          ]
+        }
+      }
+    },
+    {
+      "experiment_id": "B3_GAME_01",
+      "module": "exp_b3_game01",
+      "status": "SUCCESS",
+      "elapsed_sec": 208.077,
+      "output_file": "/content/drive/MyDrive/project_janus/sprint_01/results/b3_game01.json",
+      "highlights": {
+        "total_anomalous_equilibria_detected": 28288,
+        "highest_G_max_in_linearly_stable_regime": 247.6023,
+        "highest_nonlinear_convergence_delay_ratio_in_top20": 4.0,
+        "top_anomaly_summary": {
+          "gamma": 0.9,
+          "dynamics": "logit_br_beta18_damped05",
+          "rho": 0.508395,
+          "G_max": 247.6023,
+          "k_peak": 3,
+          "non_normality_fro": 681.3728,
+          "nonlinear_delay": {
+            "nonlinear_max_amplification_gain": 22.5061,
+            "nonlinear_peak_step": 1,
+            "actual_steps_to_90pct_decay": 13,
+            "normal_matrix_theoretical_steps_to_90pct_decay": 4,
+            "convergence_delay_ratio": 3.25
+          }
+        }
+      }
+    }
+  ]
+}

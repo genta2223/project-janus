@@ -1,0 +1,102 @@
+{
+  "sprint_id": "PROJECT_JANUS_SPRINT_02",
+  "timestamp_utc": "2026-12-10T12:24:16.184742+00:00",
+  "status": "PARTIAL_SUCCESS",
+  "environment": {
+    "python_version": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "pytorch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "device_name": "Tesla T4",
+    "device_count": 1,
+    "vram_gb": 14.56
+  },
+  "out_dir": "/content/drive/MyDrive/project_janus/sprint_02/results",
+  "seed": 20261210,
+  "succeeded_count": 2,
+  "failed_count": 1,
+  "total_elapsed_sec": 1211.24,
+  "suites": [
+    {
+      "suite_id": "GAME_02_CORE",
+      "module": "exp_game02_core",
+      "status": "SUCCESS",
+      "elapsed_sec": 1171.185,
+      "output_file": "/content/drive/MyDrive/project_janus/sprint_02/results/game02_core.json",
+      "highlights": {
+        "theorem_g1_all_16_passed": true,
+        "theorem_g1_max_jacobian_error": 3.5532345997540466e-14,
+        "top1_7583_G_max": 247.6023,
+        "top1_7583_lyapunov_kappa_2": 232802.5168,
+        "top1_7583_kappa_lb_Gmax_sq": 61306.9051,
+        "g02_c_mean_Gmax_logit_br_vs_resgrad_vs_newton": [
+          130.6963,
+          1.0,
+          0.15
+        ],
+        "g02_d_outcome_totals": {
+          "RETURN_ORIGINAL": 840
+        },
+        "g02_d_median_r_basin_times_Gmax": 12.103438
+      }
+    },
+    {
+      "suite_id": "GAME_02_SCALE",
+      "module": "exp_game02_scale",
+      "status": "SUCCESS",
+      "elapsed_sec": 38.988,
+      "output_file": "/content/drive/MyDrive/project_janus/sprint_02/results/game02_scale.json",
+      "highlights": {
+        "anomaly_rates_by_n_and_gamma": {
+          "n2_g0.5": 0.06038,
+          "n2_g0.9": 0.119559,
+          "n2_g0.95": 0.197783,
+          "n2_g0.99": 0.475,
+          "n2_g0.999": 0.598099,
+          "n3_g0.5": 0.100346,
+          "n3_g0.9": 0.172269,
+          "n3_g0.95": 0.2477,
+          "n3_g0.99": 0.465616,
+          "n3_g0.999": 0.546433,
+          "n4_g0.5": 0.136288,
+          "n4_g0.9": 0.190194,
+          "n4_g0.95": 0.226415,
+          "n4_g0.99": 0.378801,
+          "n4_g0.999": 0.422981
+        },
+        "max_G_max_by_n_and_gamma": {
+          "n2_g0.5": 50.0,
+          "n2_g0.9": 71.8182,
+          "n2_g0.95": 75.7143,
+          "n2_g0.99": 104.4817,
+          "n2_g0.999": 94.1011,
+          "n3_g0.5": 59.7448,
+          "n3_g0.9": 86.2308,
+          "n3_g0.95": 90.9664,
+          "n3_g0.99": 139.9218,
+          "n3_g0.999": 129.6306,
+          "n4_g0.5": 65.9966,
+          "n4_g0.9": 130.0222,
+          "n4_g0.95": 141.7425,
+          "n4_g0.99": 151.9846,
+          "n4_g0.999": 154.4053
+        },
+        "semi_boundary_anomaly_share_by_n_at_g099": {
+          "n2": 0.997552,
+          "n3": 1.0,
+          "n4": 1.0
+        }
+      }
+    },
+    {
+      "suite_id": "NAC_02_SUITE",
+      "module": "exp_nac02_suite",
+      "status": "FAILED",
+      "elapsed_sec": 0.935,
+      "output_file": "/content/drive/MyDrive/project_janus/sprint_02/results/nac02_suite.json",
+      "error_type": "AcceleratorError",
+      "error_message": "CUDA error: no kernel image is available for execution on the device\nSearch for `cudaErrorNoKernelImageForDevice' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/drive/MyDrive/project_janus/sprint_02/run_janus_sprint02.py\", line 95, in run_all\n    res = run_fn(out_dir=str(out_path), seed=seed)\n  File \"/content/drive/MyDrive/project_janus/sprint_02/exp_nac02_suite.py\", line 1302, in run_experiment\n    i02_a = run_i02_a_five_rep_dissection(device=device, seed=seed)\n  File \"/content/drive/MyDrive/project_janus/sprint_02/exp_nac02_suite.py\", line 547, in run_i02_a_five_rep_dissection\n    mlp_cmp = evaluate_frozen_rf_and_full_mlp_gpu(\n        X_act=X_act_32,\n    ...<8 lines>...\n        seed=seed + 2000 + 37 * r_i,\n    )\n  File \"/content/drive/MyDrive/project_janus/sprint_02/exp_nac02_suite.py\", line 474, in evaluate_frozen_rf_and_full_mlp_gpu\n    w_readout = torch.linalg.solve(gram_rf, rhs_rf)\ntorch.AcceleratorError: CUDA error: no kernel image is available for execution on the device\nSearch for `cudaErrorNoKernelImageForDevice' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n\n"
+    }
+  ]
+}

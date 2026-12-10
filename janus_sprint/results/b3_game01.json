@@ -1,0 +1,2207 @@
+{
+  "experiment_id": "B3_GAME_01",
+  "title": "Non-Normal Spectral Geometry and Transient Amplification in 3-Player Quitting Games",
+  "device": "cuda",
+  "seed": 20261210,
+  "num_games_batch": 20000,
+  "ensemble_composition": {
+    "iid_uniform_integer_games": 15000,
+    "cyclic_asymmetric_integer_games": 5000,
+    "integer_payoff_range": [
+      -10,
+      10
+    ]
+  },
+  "gammas_tested": [
+    0.9,
+    0.95,
+    0.99
+  ],
+  "anomaly_criterion": "fixed_point_residual < 1e-6 AND spectral_radius_rho < 0.98 AND G_max (1..100) > 5.0",
+  "jacobian_fd_step_invariance_max_diff": 2.109229324531725e-08,
+  "total_elapsed_sec": 207.433,
+  "sweep_summaries": [
+    {
+      "gamma": 0.9,
+      "dynamics_label": "logit_br_beta4_undamped",
+      "dyn_type": "logit_br",
+      "param": 4.0,
+      "damping": 1.0,
+      "elapsed_sec": 21.32,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 12578,
+      "num_linearly_stable_rho_lt_098": 10163,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 2086,
+      "anomaly_rate_over_all_games": 0.1043,
+      "anomaly_rate_among_stable_equilibria": 0.205254,
+      "iid_subpopulation_anomaly_count": 1966,
+      "iid_subpopulation_anomaly_rate_among_stable": 0.196129,
+      "cyclic_subpopulation_anomaly_count": 120,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.863309,
+      "max_G_max_among_stable_rho_lt_098": 47.8946,
+      "mean_non_normality_fro_all": 109.5063
+    },
+    {
+      "gamma": 0.9,
+      "dynamics_label": "logit_br_beta10_undamped",
+      "dyn_type": "logit_br",
+      "param": 10.0,
+      "damping": 1.0,
+      "elapsed_sec": 19.228,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 12111,
+      "num_linearly_stable_rho_lt_098": 11525,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 2348,
+      "anomaly_rate_over_all_games": 0.1174,
+      "anomaly_rate_among_stable_equilibria": 0.203731,
+      "iid_subpopulation_anomaly_count": 1674,
+      "iid_subpopulation_anomaly_rate_among_stable": 0.160884,
+      "cyclic_subpopulation_anomaly_count": 674,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.601786,
+      "max_G_max_among_stable_rho_lt_098": 114.4877,
+      "mean_non_normality_fro_all": 341.4361
+    },
+    {
+      "gamma": 0.9,
+      "dynamics_label": "logit_br_beta18_damped05",
+      "dyn_type": "logit_br",
+      "param": 18.0,
+      "damping": 0.5,
+      "elapsed_sec": 17.652,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 12555,
+      "num_linearly_stable_rho_lt_098": 12176,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 1879,
+      "anomaly_rate_over_all_games": 0.09395,
+      "anomaly_rate_among_stable_equilibria": 0.15432,
+      "iid_subpopulation_anomaly_count": 1394,
+      "iid_subpopulation_anomaly_rate_among_stable": 0.132484,
+      "cyclic_subpopulation_anomaly_count": 485,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.293229,
+      "max_G_max_among_stable_rho_lt_098": 247.6023,
+      "mean_non_normality_fro_all": 238.5325
+    },
+    {
+      "gamma": 0.9,
+      "dynamics_label": "gradient_eta012",
+      "dyn_type": "gradient",
+      "param": 0.12,
+      "damping": 1.0,
+      "elapsed_sec": 11.055,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 16620,
+      "num_linearly_stable_rho_lt_098": 12167,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 18,
+      "anomaly_rate_over_all_games": 0.0009,
+      "anomaly_rate_among_stable_equilibria": 0.001479,
+      "iid_subpopulation_anomaly_count": 1,
+      "iid_subpopulation_anomaly_rate_among_stable": 9.8e-05,
+      "cyclic_subpopulation_anomaly_count": 17,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.008509,
+      "max_G_max_among_stable_rho_lt_098": 10.4531,
+      "mean_non_normality_fro_all": 8.6027
+    },
+    {
+      "gamma": 0.95,
+      "dynamics_label": "logit_br_beta4_undamped",
+      "dyn_type": "logit_br",
+      "param": 4.0,
+      "damping": 1.0,
+      "elapsed_sec": 20.636,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 12388,
+      "num_linearly_stable_rho_lt_098": 9952,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 2889,
+      "anomaly_rate_over_all_games": 0.14445,
+      "anomaly_rate_among_stable_equilibria": 0.290293,
+      "iid_subpopulation_anomaly_count": 2882,
+      "iid_subpopulation_anomaly_rate_among_stable": 0.289969,
+      "cyclic_subpopulation_anomaly_count": 7,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.538462,
+      "max_G_max_among_stable_rho_lt_098": 61.4697,
+      "mean_non_normality_fro_all": 143.9956
+    },
+    {
+      "gamma": 0.95,
+      "dynamics_label": "logit_br_beta10_undamped",
+      "dyn_type": "logit_br",
+      "param": 10.0,
+      "damping": 1.0,
+      "elapsed_sec": 19.474,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 11460,
+      "num_linearly_stable_rho_lt_098": 10786,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 2790,
+      "anomaly_rate_over_all_games": 0.1395,
+      "anomaly_rate_among_stable_equilibria": 0.258669,
+      "iid_subpopulation_anomaly_count": 2334,
+      "iid_subpopulation_anomaly_rate_among_stable": 0.227596,
+      "cyclic_subpopulation_anomaly_count": 456,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.858757,
+      "max_G_max_among_stable_rho_lt_098": 123.9285,
+      "mean_non_normality_fro_all": 565.4516
+    },
+    {
+      "gamma": 0.95,
+      "dynamics_label": "logit_br_beta18_damped05",
+      "dyn_type": "logit_br",
+      "param": 18.0,
+      "damping": 0.5,
+      "elapsed_sec": 17.803,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 11983,
+      "num_linearly_stable_rho_lt_098": 11576,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 2595,
+      "anomaly_rate_over_all_games": 0.12975,
+      "anomaly_rate_among_stable_equilibria": 0.224171,
+      "iid_subpopulation_anomaly_count": 1780,
+      "iid_subpopulation_anomaly_rate_among_stable": 0.170743,
+      "cyclic_subpopulation_anomaly_count": 815,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.70808,
+      "max_G_max_among_stable_rho_lt_098": 111.538,
+      "mean_non_normality_fro_all": 380.8961
+    },
+    {
+      "gamma": 0.95,
+      "dynamics_label": "gradient_eta012",
+      "dyn_type": "gradient",
+      "param": 0.12,
+      "damping": 1.0,
+      "elapsed_sec": 11.176,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 16262,
+      "num_linearly_stable_rho_lt_098": 11995,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 16,
+      "anomaly_rate_over_all_games": 0.0008,
+      "anomaly_rate_among_stable_equilibria": 0.001334,
+      "iid_subpopulation_anomaly_count": 2,
+      "iid_subpopulation_anomaly_rate_among_stable": 0.000199,
+      "cyclic_subpopulation_anomaly_count": 14,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.007246,
+      "max_G_max_among_stable_rho_lt_098": 15.3183,
+      "mean_non_normality_fro_all": 20.6672
+    },
+    {
+      "gamma": 0.99,
+      "dynamics_label": "logit_br_beta4_undamped",
+      "dyn_type": "logit_br",
+      "param": 4.0,
+      "damping": 1.0,
+      "elapsed_sec": 20.68,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 12675,
+      "num_linearly_stable_rho_lt_098": 10149,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 4739,
+      "anomaly_rate_over_all_games": 0.23695,
+      "anomaly_rate_among_stable_equilibria": 0.466943,
+      "iid_subpopulation_anomaly_count": 4739,
+      "iid_subpopulation_anomaly_rate_among_stable": 0.466943,
+      "cyclic_subpopulation_anomaly_count": 0,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.0,
+      "max_G_max_among_stable_rho_lt_098": 56.5331,
+      "mean_non_normality_fro_all": 459.5568
+    },
+    {
+      "gamma": 0.99,
+      "dynamics_label": "logit_br_beta10_undamped",
+      "dyn_type": "logit_br",
+      "param": 10.0,
+      "damping": 1.0,
+      "elapsed_sec": 19.674,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 11057,
+      "num_linearly_stable_rho_lt_098": 10180,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 4586,
+      "anomaly_rate_over_all_games": 0.2293,
+      "anomaly_rate_among_stable_equilibria": 0.450491,
+      "iid_subpopulation_anomaly_count": 4582,
+      "iid_subpopulation_anomaly_rate_among_stable": 0.451117,
+      "cyclic_subpopulation_anomaly_count": 4,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.173913,
+      "max_G_max_among_stable_rho_lt_098": 136.4482,
+      "mean_non_normality_fro_all": 2350.8384
+    },
+    {
+      "gamma": 0.99,
+      "dynamics_label": "logit_br_beta18_damped05",
+      "dyn_type": "logit_br",
+      "param": 18.0,
+      "damping": 0.5,
+      "elapsed_sec": 17.715,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 10911,
+      "num_linearly_stable_rho_lt_098": 10364,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 4303,
+      "anomaly_rate_over_all_games": 0.21515,
+      "anomaly_rate_among_stable_equilibria": 0.415187,
+      "iid_subpopulation_anomaly_count": 4237,
+      "iid_subpopulation_anomaly_rate_among_stable": 0.412923,
+      "cyclic_subpopulation_anomaly_count": 66,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.640777,
+      "max_G_max_among_stable_rho_lt_098": 148.5403,
+      "mean_non_normality_fro_all": 1438.3122
+    },
+    {
+      "gamma": 0.99,
+      "dynamics_label": "gradient_eta012",
+      "dyn_type": "gradient",
+      "param": 0.12,
+      "damping": 1.0,
+      "elapsed_sec": 10.921,
+      "num_games_total": 20000,
+      "num_converged_fixed_points_tol_1e6": 15464,
+      "num_linearly_stable_rho_lt_098": 11677,
+      "num_anomalous_rho_lt_098_and_Gmax_gt_5": 39,
+      "anomaly_rate_over_all_games": 0.00195,
+      "anomaly_rate_among_stable_equilibria": 0.00334,
+      "iid_subpopulation_anomaly_count": 2,
+      "iid_subpopulation_anomaly_rate_among_stable": 0.000206,
+      "cyclic_subpopulation_anomaly_count": 37,
+      "cyclic_subpopulation_anomaly_rate_among_stable": 0.018753,
+      "max_G_max_among_stable_rho_lt_098": 71.9342,
+      "mean_non_normality_fro_all": 235.0088
+    }
+  ],
+  "top_20_anomalous_games": [
+    {
+      "gamma": 0.9,
+      "dynamics": "logit_br_beta18_damped05",
+      "game_index": 7583,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.508395,
+      "G_max_transient_100": 247.6023,
+      "k_peak_linear": 3,
+      "non_normality_commutator_fro": 681.3728,
+      "fixed_point_residual_inf": 7.312e-07,
+      "q_star": [
+        0.5,
+        0.9999999,
+        0.5
+      ],
+      "jacobian_3x3": [
+        [
+          0.5,
+          0.225,
+          -22.499999
+        ],
+        [
+          0.0,
+          0.5,
+          0.0
+        ],
+        [
+          -3e-06,
+          -7.3125,
+          0.5
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.508395,
+          0.0
+        ],
+        [
+          0.491605,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        -8,
+        -6,
+        -6
+      ],
+      "R_abs_7x3_int": [
+        [
+          -1,
+          -9,
+          -2
+        ],
+        [
+          -7,
+          -3,
+          -7
+        ],
+        [
+          -2,
+          2,
+          5
+        ],
+        [
+          -1,
+          -3,
+          6
+        ],
+        [
+          -1,
+          8,
+          -3
+        ],
+        [
+          7,
+          -2,
+          -7
+        ],
+        [
+          2,
+          8,
+          5
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 22.5061,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 13,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 4,
+        "convergence_delay_ratio": 3.25
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta18_damped05",
+      "game_index": 12989,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.636387,
+      "G_max_transient_100": 148.5403,
+      "k_peak_linear": 2,
+      "non_normality_commutator_fro": 24162.7859,
+      "fixed_point_residual_inf": 4.574e-07,
+      "q_star": [
+        0.0,
+        0.38767919,
+        0.0
+      ],
+      "jacobian_3x3": [
+        [
+          0.5,
+          0.0,
+          0.0
+        ],
+        [
+          86.670306,
+          0.636387,
+          97.846403
+        ],
+        [
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.636387,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        -8,
+        10,
+        -3
+      ],
+      "R_abs_7x3_int": [
+        [
+          0,
+          -7,
+          -10
+        ],
+        [
+          2,
+          9,
+          8
+        ],
+        [
+          -10,
+          4,
+          4
+        ],
+        [
+          8,
+          -9,
+          0
+        ],
+        [
+          4,
+          -8,
+          -7
+        ],
+        [
+          1,
+          10,
+          -7
+        ],
+        [
+          -6,
+          8,
+          0
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 147.3612,
+        "nonlinear_peak_step": 2,
+        "actual_steps_to_90pct_decay": 20,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 6,
+        "convergence_delay_ratio": 3.333
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 12185,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.325602,
+      "G_max_transient_100": 136.4482,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 26329.921,
+      "fixed_point_residual_inf": 6.217e-15,
+      "q_star": [
+        0.37025103,
+        0.0,
+        0.0
+      ],
+      "jacobian_3x3": [
+        [
+          0.325602,
+          86.338512,
+          105.658289
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.325602,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        9,
+        2,
+        9
+      ],
+      "R_abs_7x3_int": [
+        [
+          7,
+          1,
+          10
+        ],
+        [
+          -7,
+          -9,
+          0
+        ],
+        [
+          -4,
+          -4,
+          5
+        ],
+        [
+          -10,
+          6,
+          1
+        ],
+        [
+          8,
+          3,
+          -2
+        ],
+        [
+          2,
+          -10,
+          9
+        ],
+        [
+          -5,
+          -9,
+          5
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 137.4062,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 8,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 3,
+        "convergence_delay_ratio": 2.667
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta18_damped05",
+      "game_index": 12286,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.636387,
+      "G_max_transient_100": 134.6782,
+      "k_peak_linear": 2,
+      "non_normality_commutator_fro": 19863.3371,
+      "fixed_point_residual_inf": 4.27e-07,
+      "q_star": [
+        0.0,
+        0.38767911,
+        0.0
+      ],
+      "jacobian_3x3": [
+        [
+          0.5,
+          0.0,
+          0.0
+        ],
+        [
+          80.539749,
+          0.636387,
+          86.941589
+        ],
+        [
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.636387,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        -7,
+        9,
+        2
+      ],
+      "R_abs_7x3_int": [
+        [
+          -7,
+          -7,
+          -1
+        ],
+        [
+          9,
+          8,
+          3
+        ],
+        [
+          -6,
+          -10,
+          -2
+        ],
+        [
+          10,
+          -8,
+          1
+        ],
+        [
+          1,
+          -1,
+          -9
+        ],
+        [
+          -7,
+          8,
+          -4
+        ],
+        [
+          -6,
+          -7,
+          3
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 133.7035,
+        "nonlinear_peak_step": 2,
+        "actual_steps_to_90pct_decay": 20,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 6,
+        "convergence_delay_ratio": 3.333
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 9617,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.0,
+      "G_max_transient_100": 132.1806,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 24708.7332,
+      "fixed_point_residual_inf": 1.11e-16,
+      "q_star": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "jacobian_3x3": [
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -93.762364,
+          -93.168299,
+          0.0
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        9,
+        10,
+        -9
+      ],
+      "R_abs_7x3_int": [
+        [
+          5,
+          6,
+          10
+        ],
+        [
+          -3,
+          -4,
+          10
+        ],
+        [
+          0,
+          0,
+          7
+        ],
+        [
+          5,
+          6,
+          -9
+        ],
+        [
+          -4,
+          -6,
+          -3
+        ],
+        [
+          8,
+          -7,
+          9
+        ],
+        [
+          3,
+          -9,
+          9
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 132.1144,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 2,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 1,
+        "convergence_delay_ratio": 2.0
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 12989,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.12059,
+      "G_max_transient_100": 132.1152,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 24684.2604,
+      "fixed_point_residual_inf": 3.331e-16,
+      "q_star": [
+        0.0,
+        0.44470316,
+        0.0
+      ],
+      "jacobian_3x3": [
+        [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          87.599488,
+          0.12059,
+          98.897575
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.12059,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        -8,
+        10,
+        -3
+      ],
+      "R_abs_7x3_int": [
+        [
+          0,
+          -7,
+          -10
+        ],
+        [
+          2,
+          9,
+          8
+        ],
+        [
+          -10,
+          4,
+          4
+        ],
+        [
+          8,
+          -9,
+          0
+        ],
+        [
+          4,
+          -8,
+          -7
+        ],
+        [
+          1,
+          10,
+          -7
+        ],
+        [
+          -6,
+          8,
+          0
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 132.4457,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 5,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 2,
+        "convergence_delay_ratio": 2.5
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta18_damped05",
+      "game_index": 6329,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.636387,
+      "G_max_transient_100": 131.8266,
+      "k_peak_linear": 2,
+      "non_normality_commutator_fro": 19031.0647,
+      "fixed_point_residual_inf": 4.183e-07,
+      "q_star": [
+        0.0,
+        0.0,
+        0.38767908
+      ],
+      "jacobian_3x3": [
+        [
+          0.5,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0
+        ],
+        [
+          92.20412,
+          70.394501,
+          0.636387
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.636387,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        3,
+        -8,
+        10
+      ],
+      "R_abs_7x3_int": [
+        [
+          -5,
+          -4,
+          -8
+        ],
+        [
+          4,
+          -5,
+          -4
+        ],
+        [
+          -9,
+          2,
+          -7
+        ],
+        [
+          0,
+          9,
+          9
+        ],
+        [
+          -5,
+          8,
+          6
+        ],
+        [
+          6,
+          8,
+          4
+        ],
+        [
+          2,
+          -3,
+          -8
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 130.8994,
+        "nonlinear_peak_step": 2,
+        "actual_steps_to_90pct_decay": 20,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 6,
+        "convergence_delay_ratio": 3.333
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 4702,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.0,
+      "G_max_transient_100": 126.0678,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 22476.2322,
+      "fixed_point_residual_inf": 4.441e-16,
+      "q_star": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "jacobian_3x3": [
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          98.514837,
+          78.663353,
+          0.0
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        7,
+        6,
+        10
+      ],
+      "R_abs_7x3_int": [
+        [
+          4,
+          -3,
+          -10
+        ],
+        [
+          3,
+          9,
+          -6
+        ],
+        [
+          -6,
+          1,
+          -5
+        ],
+        [
+          8,
+          10,
+          10
+        ],
+        [
+          1,
+          7,
+          0
+        ],
+        [
+          -8,
+          -4,
+          -1
+        ],
+        [
+          4,
+          1,
+          -5
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 126.0086,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 2,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 1,
+        "convergence_delay_ratio": 2.0
+      }
+    },
+    {
+      "gamma": 0.95,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 9617,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.0,
+      "G_max_transient_100": 123.9285,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 21719.8765,
+      "fixed_point_residual_inf": 2.776e-15,
+      "q_star": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "jacobian_3x3": [
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -89.047608,
+          -86.19046,
+          -0.0
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        9,
+        10,
+        -9
+      ],
+      "R_abs_7x3_int": [
+        [
+          5,
+          6,
+          10
+        ],
+        [
+          -3,
+          -4,
+          10
+        ],
+        [
+          0,
+          0,
+          7
+        ],
+        [
+          5,
+          6,
+          -9
+        ],
+        [
+          -4,
+          -6,
+          -3
+        ],
+        [
+          8,
+          -7,
+          9
+        ],
+        [
+          3,
+          -9,
+          9
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 123.8714,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 2,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 1,
+        "convergence_delay_ratio": 2.0
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 12375,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.013929,
+      "G_max_transient_100": 122.2854,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 21147.7673,
+      "fixed_point_residual_inf": 5.551e-16,
+      "q_star": [
+        2.5e-07,
+        0.50002105,
+        0.0
+      ],
+      "jacobian_3x3": [
+        [
+          4e-06,
+          -2e-06,
+          -1.7e-05
+        ],
+        [
+          83.907374,
+          -4.1e-05,
+          88.956631
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          -1.9e-05,
+          0.013929
+        ],
+        [
+          -1.9e-05,
+          -0.013929
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        3,
+        9,
+        0
+      ],
+      "R_abs_7x3_int": [
+        [
+          0,
+          -8,
+          -9
+        ],
+        [
+          1,
+          9,
+          3
+        ],
+        [
+          -1,
+          4,
+          3
+        ],
+        [
+          8,
+          -9,
+          -6
+        ],
+        [
+          6,
+          -1,
+          -2
+        ],
+        [
+          0,
+          6,
+          -8
+        ],
+        [
+          -9,
+          9,
+          -9
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 122.234,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 2,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 1,
+        "convergence_delay_ratio": 2.0
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 12286,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.12059,
+      "G_max_transient_100": 119.7835,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 20291.2515,
+      "fixed_point_residual_inf": 1.832e-15,
+      "q_star": [
+        0.0,
+        0.44470316,
+        0.0
+      ],
+      "jacobian_3x3": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          81.401992,
+          0.12059,
+          87.873716
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.12059,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        -7,
+        9,
+        2
+      ],
+      "R_abs_7x3_int": [
+        [
+          -7,
+          -7,
+          -1
+        ],
+        [
+          9,
+          8,
+          3
+        ],
+        [
+          -6,
+          -10,
+          -2
+        ],
+        [
+          10,
+          -8,
+          1
+        ],
+        [
+          1,
+          -1,
+          -9
+        ],
+        [
+          -7,
+          8,
+          -4
+        ],
+        [
+          -6,
+          -7,
+          3
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 120.0456,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 5,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 2,
+        "convergence_delay_ratio": 2.5
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta18_damped05",
+      "game_index": 11201,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.636387,
+      "G_max_transient_100": 119.0513,
+      "k_peak_linear": 2,
+      "non_normality_commutator_fro": 15521.1717,
+      "fixed_point_residual_inf": 3.441e-07,
+      "q_star": [
+        0.0,
+        0.38767888,
+        0.0
+      ],
+      "jacobian_3x3": [
+        [
+          0.5,
+          0.0,
+          0.0
+        ],
+        [
+          102.674983,
+          0.636387,
+          20.807796
+        ],
+        [
+          0.0,
+          0.0,
+          0.5
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.636387,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        -10,
+        10,
+        0
+      ],
+      "R_abs_7x3_int": [
+        [
+          2,
+          -10,
+          -2
+        ],
+        [
+          4,
+          9,
+          8
+        ],
+        [
+          -5,
+          -1,
+          2
+        ],
+        [
+          4,
+          5,
+          4
+        ],
+        [
+          9,
+          -3,
+          -3
+        ],
+        [
+          -6,
+          -10,
+          2
+        ],
+        [
+          -7,
+          -1,
+          2
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 118.2979,
+        "nonlinear_peak_step": 2,
+        "actual_steps_to_90pct_decay": 20,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 6,
+        "convergence_delay_ratio": 3.333
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 1611,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.002439,
+      "G_max_transient_100": 118.9197,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 19999.6459,
+      "fixed_point_residual_inf": 3.442e-15,
+      "q_star": [
+        0.0,
+        0.0,
+        0.49999985
+      ],
+      "jacobian_3x3": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -89.009916,
+          -78.861398,
+          0.0
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.002439
+        ],
+        [
+          0.0,
+          -0.002439
+        ]
+      ],
+      "r_cont_int": [
+        -7,
+        8,
+        -9
+      ],
+      "R_abs_7x3_int": [
+        [
+          -9,
+          6,
+          9
+        ],
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          10,
+          7,
+          -3
+        ],
+        [
+          3,
+          7,
+          -9
+        ],
+        [
+          6,
+          2,
+          -7
+        ],
+        [
+          -1,
+          7,
+          -2
+        ],
+        [
+          -7,
+          0,
+          9
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 118.8697,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 2,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 1,
+        "convergence_delay_ratio": 2.0
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 8540,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.325602,
+      "G_max_transient_100": 118.7464,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 19941.3212,
+      "fixed_point_residual_inf": 7.438e-15,
+      "q_star": [
+        0.0,
+        0.0,
+        0.37025103
+      ],
+      "jacobian_3x3": [
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          55.501273,
+          104.977136,
+          0.325602
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.325602,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        -10,
+        0,
+        10
+      ],
+      "R_abs_7x3_int": [
+        [
+          3,
+          5,
+          -1
+        ],
+        [
+          -3,
+          -1,
+          -9
+        ],
+        [
+          -9,
+          0,
+          -1
+        ],
+        [
+          8,
+          7,
+          8
+        ],
+        [
+          3,
+          10,
+          -1
+        ],
+        [
+          8,
+          -6,
+          -2
+        ],
+        [
+          8,
+          9,
+          5
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 119.4673,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 8,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 3,
+        "convergence_delay_ratio": 2.667
+      }
+    },
+    {
+      "gamma": 0.95,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 4702,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.0,
+      "G_max_transient_100": 118.4702,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 19848.7701,
+      "fixed_point_residual_inf": 4.441e-16,
+      "q_star": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "jacobian_3x3": [
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          92.85713,
+          73.571417,
+          0.0
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        7,
+        6,
+        10
+      ],
+      "R_abs_7x3_int": [
+        [
+          4,
+          -3,
+          -10
+        ],
+        [
+          3,
+          9,
+          -6
+        ],
+        [
+          -6,
+          1,
+          -5
+        ],
+        [
+          8,
+          10,
+          10
+        ],
+        [
+          1,
+          7,
+          0
+        ],
+        [
+          -8,
+          -4,
+          -1
+        ],
+        [
+          4,
+          1,
+          -5
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 118.4189,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 2,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 1,
+        "convergence_delay_ratio": 2.0
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 6329,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.12059,
+      "G_max_transient_100": 117.2469,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 19440.9402,
+      "fixed_point_residual_inf": 3.331e-16,
+      "q_star": [
+        0.0,
+        0.0,
+        0.44470316
+      ],
+      "jacobian_3x3": [
+        [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          93.193685,
+          71.14598,
+          0.12059
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.12059,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        3,
+        -8,
+        10
+      ],
+      "R_abs_7x3_int": [
+        [
+          -5,
+          -4,
+          -8
+        ],
+        [
+          4,
+          -5,
+          -4
+        ],
+        [
+          -9,
+          2,
+          -7
+        ],
+        [
+          0,
+          9,
+          9
+        ],
+        [
+          -5,
+          8,
+          6
+        ],
+        [
+          6,
+          8,
+          4
+        ],
+        [
+          2,
+          -3,
+          -8
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 117.5051,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 5,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 2,
+        "convergence_delay_ratio": 2.5
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 14154,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.081179,
+      "G_max_transient_100": 117.2119,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 19429.3652,
+      "fixed_point_residual_inf": 1.11e-16,
+      "q_star": [
+        0.54533911,
+        0.0,
+        0.0
+      ],
+      "jacobian_3x3": [
+        [
+          -0.081179,
+          84.68736,
+          81.035077
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          -0.081179,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        9,
+        -5,
+        9
+      ],
+      "R_abs_7x3_int": [
+        [
+          10,
+          10,
+          5
+        ],
+        [
+          -9,
+          0,
+          2
+        ],
+        [
+          -10,
+          5,
+          -6
+        ],
+        [
+          -8,
+          -9,
+          0
+        ],
+        [
+          9,
+          10,
+          -7
+        ],
+        [
+          -2,
+          -7,
+          -2
+        ],
+        [
+          1,
+          10,
+          -5
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 116.9112,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 4,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 1,
+        "convergence_delay_ratio": 4.0
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta18_damped05",
+      "game_index": 12086,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.636386,
+      "G_max_transient_100": 117.0906,
+      "k_peak_linear": 2,
+      "non_normality_commutator_fro": 15014.1487,
+      "fixed_point_residual_inf": 8.194e-07,
+      "q_star": [
+        0.0,
+        0.38768019,
+        0.0
+      ],
+      "jacobian_3x3": [
+        [
+          0.5,
+          0.0,
+          0.0
+        ],
+        [
+          70.12306,
+          0.636386,
+          75.494063
+        ],
+        [
+          0.0,
+          -0.0,
+          0.5
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.636386,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        1,
+        8,
+        4
+      ],
+      "R_abs_7x3_int": [
+        [
+          3,
+          -6,
+          -5
+        ],
+        [
+          8,
+          7,
+          4
+        ],
+        [
+          4,
+          -3,
+          -5
+        ],
+        [
+          -8,
+          -7,
+          2
+        ],
+        [
+          -4,
+          -6,
+          -2
+        ],
+        [
+          2,
+          -4,
+          1
+        ],
+        [
+          -3,
+          -6,
+          -10
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 116.346,
+        "nonlinear_peak_step": 2,
+        "actual_steps_to_90pct_decay": 20,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 6,
+        "convergence_delay_ratio": 3.333
+      }
+    },
+    {
+      "gamma": 0.95,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 12375,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.007745,
+      "G_max_transient_100": 116.5611,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 19214.1948,
+      "fixed_point_residual_inf": 2.998e-15,
+      "q_star": [
+        1.2e-07,
+        0.50000941,
+        0.0
+      ],
+      "jacobian_3x3": [
+        [
+          2e-06,
+          -1e-06,
+          -8e-06
+        ],
+        [
+          79.760524,
+          -1.7e-05,
+          84.998507
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          -8e-06,
+          0.007745
+        ],
+        [
+          -8e-06,
+          -0.007745
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        3,
+        9,
+        0
+      ],
+      "R_abs_7x3_int": [
+        [
+          0,
+          -8,
+          -9
+        ],
+        [
+          1,
+          9,
+          3
+        ],
+        [
+          -1,
+          4,
+          3
+        ],
+        [
+          8,
+          -9,
+          -6
+        ],
+        [
+          6,
+          -1,
+          -2
+        ],
+        [
+          0,
+          6,
+          -8
+        ],
+        [
+          -9,
+          9,
+          -9
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 116.5156,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 2,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 1,
+        "convergence_delay_ratio": 2.0
+      }
+    },
+    {
+      "gamma": 0.99,
+      "dynamics": "logit_br_beta10_undamped",
+      "game_index": 2778,
+      "subpopulation": "iid_uniform_int",
+      "spectral_radius_rho": 0.32521,
+      "G_max_transient_100": 115.0884,
+      "k_peak_linear": 1,
+      "non_normality_commutator_fro": 18731.6692,
+      "fixed_point_residual_inf": 8.216e-15,
+      "q_star": [
+        0.37025418,
+        0.0,
+        7e-08
+      ],
+      "jacobian_3x3": [
+        [
+          0.325592,
+          110.73536,
+          31.351515
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -4e-06,
+          1.1e-05,
+          2e-06
+        ]
+      ],
+      "eigenvalues_real_imag": [
+        [
+          0.32521,
+          0.0
+        ],
+        [
+          0.000384,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ]
+      ],
+      "r_cont_int": [
+        10,
+        4,
+        -5
+      ],
+      "R_abs_7x3_int": [
+        [
+          8,
+          10,
+          7
+        ],
+        [
+          -10,
+          5,
+          -5
+        ],
+        [
+          -9,
+          7,
+          -1
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          9,
+          8,
+          2
+        ],
+        [
+          -9,
+          -3,
+          -5
+        ],
+        [
+          3,
+          1,
+          -9
+        ]
+      ],
+      "nonlinear_trajectory_verification": {
+        "nonlinear_max_amplification_gain": 115.7687,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 8,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 3,
+        "convergence_delay_ratio": 2.667
+      }
+    }
+  ],
+  "highlights": {
+    "total_anomalous_equilibria_detected": 28288,
+    "highest_G_max_in_linearly_stable_regime": 247.6023,
+    "highest_nonlinear_convergence_delay_ratio_in_top20": 4.0,
+    "top_anomaly_summary": {
+      "gamma": 0.9,
+      "dynamics": "logit_br_beta18_damped05",
+      "rho": 0.508395,
+      "G_max": 247.6023,
+      "k_peak": 3,
+      "non_normality_fro": 681.3728,
+      "nonlinear_delay": {
+        "nonlinear_max_amplification_gain": 22.5061,
+        "nonlinear_peak_step": 1,
+        "actual_steps_to_90pct_decay": 13,
+        "normal_matrix_theoretical_steps_to_90pct_decay": 4,
+        "convergence_delay_ratio": 3.25
+      }
+    }
+  }
+}
