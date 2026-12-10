@@ -1,0 +1,2111 @@
+{
+  "experiment_id": "GAME03V_BRANCH_SENSITIVITY_AND_EXACT_DP_AUDIT",
+  "device": "cuda",
+  "t4_cusolver_cpu_fallback_installed": true,
+  "root_records_file": "game03v_branch_root_records.json",
+  "dataset_and_root_discovery_summary": {
+    "cond_index": 17,
+    "family": "independent_random",
+    "n": 4,
+    "m": 3,
+    "beta": 18.0,
+    "N_generated_population": 1000,
+    "N_orig_solver_success_population": 712,
+    "N_orig_solver_failure_population": 288,
+    "N_control_games": 100,
+    "control_sample_seed": 20261211,
+    "dedup_linf_threshold": 0.001,
+    "total_distinct_QRE_roots_discovered": 372,
+    "mean_distinct_roots_per_game": 3.72,
+    "min_distinct_roots_per_game": 1,
+    "max_distinct_roots_per_game": 9,
+    "games_with_multiple_distinct_roots": 90,
+    "method_B_converged_count": 77,
+    "method_B_nonconverged_count": 23,
+    "method_B_same_root_as_original_count": 14,
+    "method_B_switched_to_distinct_root_count": 63
+  },
+  "analyses_by_dynamics": {
+    "logit_br": {
+      "strong_margin_rho_lt_0p98_h80": {
+        "original_vs_methodB_all_converged_pairs": {
+          "N_paired_games": 77,
+          "only_branch_switched_subset": false,
+          "C_semi_saturation_agreement": 0.714286,
+          "C_semi_numerator": 55,
+          "C_stable_target_stability_agreement": 0.662338,
+          "C_stable_numerator": 51,
+          "C_regime4_exact_stability_agreement": 0.662338,
+          "C_anom_among_both_target_stable": 1.0,
+          "both_target_stable_count": 4,
+          "both_target_stable_anom_agree_count": 4,
+          "C_anom_among_both_target_stable_and_semi": 1.0,
+          "both_target_stable_and_semi_count": 4,
+          "both_target_stable_and_semi_anom_agree_count": 4,
+          "C_state6_full_classification_agreement": 0.662338,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              47,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 47,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 9,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 14,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 1,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 3,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 3,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            }
+          }
+        },
+        "original_vs_methodB_branch_switched_subset": {
+          "N_paired_games": 63,
+          "only_branch_switched_subset": true,
+          "C_semi_saturation_agreement": 0.650794,
+          "C_semi_numerator": 41,
+          "C_stable_target_stability_agreement": 0.587302,
+          "C_stable_numerator": 37,
+          "C_regime4_exact_stability_agreement": 0.587302,
+          "C_anom_among_both_target_stable": "NA_EMPTY_COHORT",
+          "both_target_stable_count": 0,
+          "both_target_stable_anom_agree_count": 0,
+          "C_anom_among_both_target_stable_and_semi": "NA_EMPTY_COHORT",
+          "both_target_stable_and_semi_count": 0,
+          "both_target_stable_and_semi_anom_agree_count": 0,
+          "C_state6_full_classification_agreement": 0.587302,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              37,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 37,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 9,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 14,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 3,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            }
+          }
+        },
+        "observed_branch_dp_interval_semi_boundary_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 40,
+          "total_reachable_AS_states": 458,
+          "positive_S_reachable_AS_states": 458,
+          "empty_cohort_S_eq_0_selection_possible": false,
+          "reachable_denominator_S_min_max": [
+            5,
+            45
+          ],
+          "R_min_found_fraction": "1/11",
+          "R_max_found_fraction": "9/10",
+          "interval_width_fraction": "89/110",
+          "R_min_found_float": 0.090909,
+          "R_max_found_float": 0.9,
+          "interval_width_float": 0.809091,
+          "R_min_attaining_AS_states": [
+            [
+              3,
+              33
+            ]
+          ],
+          "R_max_attaining_AS_states": [
+            [
+              18,
+              20
+            ]
+          ],
+          "original_branch_AS": [
+            12,
+            32
+          ],
+          "original_branch_rate_fraction": "3/8",
+          "original_branch_rate_float": 0.375,
+          "methodB_or_orig_fallback_AS": [
+            9,
+            15
+          ],
+          "methodB_or_orig_fallback_rate_fraction": "3/5",
+          "methodB_or_orig_fallback_rate_float": 0.6
+        },
+        "observed_branch_dp_interval_all_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 53,
+          "total_reachable_AS_states": 708,
+          "positive_S_reachable_AS_states": 708,
+          "empty_cohort_S_eq_0_selection_possible": false,
+          "reachable_denominator_S_min_max": [
+            7,
+            60
+          ],
+          "R_min_found_fraction": "3/52",
+          "R_max_found_fraction": "9/11",
+          "interval_width_fraction": "435/572",
+          "R_min_found_float": 0.057692,
+          "R_max_found_float": 0.818182,
+          "interval_width_float": 0.76049,
+          "R_min_attaining_AS_states": [
+            [
+              3,
+              52
+            ]
+          ],
+          "R_max_attaining_AS_states": [
+            [
+              18,
+              22
+            ]
+          ],
+          "original_branch_AS": [
+            12,
+            45
+          ],
+          "original_branch_rate_fraction": "4/15",
+          "original_branch_rate_float": 0.266667,
+          "methodB_or_orig_fallback_AS": [
+            9,
+            19
+          ],
+          "methodB_or_orig_fallback_rate_fraction": "9/19",
+          "methodB_or_orig_fallback_rate_float": 0.473684
+        }
+      },
+      "unfiltered_stable_rho_lt_1_h100": {
+        "original_vs_methodB_all_converged_pairs": {
+          "N_paired_games": 77,
+          "only_branch_switched_subset": false,
+          "C_semi_saturation_agreement": 0.714286,
+          "C_semi_numerator": 55,
+          "C_stable_target_stability_agreement": 0.662338,
+          "C_stable_numerator": 51,
+          "C_regime4_exact_stability_agreement": 0.662338,
+          "C_anom_among_both_target_stable": 1.0,
+          "both_target_stable_count": 4,
+          "both_target_stable_anom_agree_count": 4,
+          "C_anom_among_both_target_stable_and_semi": 1.0,
+          "both_target_stable_and_semi_count": 4,
+          "both_target_stable_and_semi_anom_agree_count": 4,
+          "C_state6_full_classification_agreement": 0.662338,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              47,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 47,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 9,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 14,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 1,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 3,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 3,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            }
+          }
+        },
+        "original_vs_methodB_branch_switched_subset": {
+          "N_paired_games": 63,
+          "only_branch_switched_subset": true,
+          "C_semi_saturation_agreement": 0.650794,
+          "C_semi_numerator": 41,
+          "C_stable_target_stability_agreement": 0.587302,
+          "C_stable_numerator": 37,
+          "C_regime4_exact_stability_agreement": 0.587302,
+          "C_anom_among_both_target_stable": "NA_EMPTY_COHORT",
+          "both_target_stable_count": 0,
+          "both_target_stable_anom_agree_count": 0,
+          "C_anom_among_both_target_stable_and_semi": "NA_EMPTY_COHORT",
+          "both_target_stable_and_semi_count": 0,
+          "both_target_stable_and_semi_anom_agree_count": 0,
+          "C_state6_full_classification_agreement": 0.587302,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              37,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 37,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 9,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 14,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 3,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            }
+          }
+        },
+        "observed_branch_dp_interval_semi_boundary_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 40,
+          "total_reachable_AS_states": 458,
+          "positive_S_reachable_AS_states": 458,
+          "empty_cohort_S_eq_0_selection_possible": false,
+          "reachable_denominator_S_min_max": [
+            5,
+            45
+          ],
+          "R_min_found_fraction": "1/11",
+          "R_max_found_fraction": "9/10",
+          "interval_width_fraction": "89/110",
+          "R_min_found_float": 0.090909,
+          "R_max_found_float": 0.9,
+          "interval_width_float": 0.809091,
+          "R_min_attaining_AS_states": [
+            [
+              3,
+              33
+            ]
+          ],
+          "R_max_attaining_AS_states": [
+            [
+              18,
+              20
+            ]
+          ],
+          "original_branch_AS": [
+            12,
+            32
+          ],
+          "original_branch_rate_fraction": "3/8",
+          "original_branch_rate_float": 0.375,
+          "methodB_or_orig_fallback_AS": [
+            9,
+            15
+          ],
+          "methodB_or_orig_fallback_rate_fraction": "3/5",
+          "methodB_or_orig_fallback_rate_float": 0.6
+        },
+        "observed_branch_dp_interval_all_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 53,
+          "total_reachable_AS_states": 708,
+          "positive_S_reachable_AS_states": 708,
+          "empty_cohort_S_eq_0_selection_possible": false,
+          "reachable_denominator_S_min_max": [
+            7,
+            60
+          ],
+          "R_min_found_fraction": "3/52",
+          "R_max_found_fraction": "9/11",
+          "interval_width_fraction": "435/572",
+          "R_min_found_float": 0.057692,
+          "R_max_found_float": 0.818182,
+          "interval_width_float": 0.76049,
+          "R_min_attaining_AS_states": [
+            [
+              3,
+              52
+            ]
+          ],
+          "R_max_attaining_AS_states": [
+            [
+              18,
+              22
+            ]
+          ],
+          "original_branch_AS": [
+            12,
+            45
+          ],
+          "original_branch_rate_fraction": "4/15",
+          "original_branch_rate_float": 0.266667,
+          "methodB_or_orig_fallback_AS": [
+            9,
+            19
+          ],
+          "methodB_or_orig_fallback_rate_fraction": "9/19",
+          "methodB_or_orig_fallback_rate_float": 0.473684
+        }
+      }
+    },
+    "entropy_regularized_softmax_pg": {
+      "strong_margin_rho_lt_0p98_h80": {
+        "original_vs_methodB_all_converged_pairs": {
+          "N_paired_games": 77,
+          "only_branch_switched_subset": false,
+          "C_semi_saturation_agreement": 0.714286,
+          "C_semi_numerator": 55,
+          "C_stable_target_stability_agreement": 1.0,
+          "C_stable_numerator": 77,
+          "C_regime4_exact_stability_agreement": 0.532468,
+          "C_anom_among_both_target_stable": "NA_EMPTY_COHORT",
+          "both_target_stable_count": 0,
+          "both_target_stable_anom_agree_count": 0,
+          "C_anom_among_both_target_stable_and_semi": "NA_EMPTY_COHORT",
+          "both_target_stable_and_semi_count": 0,
+          "both_target_stable_and_semi_anom_agree_count": 0,
+          "C_state6_full_classification_agreement": 0.636364,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              44,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              28,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 44,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 28,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 5
+            }
+          }
+        },
+        "original_vs_methodB_branch_switched_subset": {
+          "N_paired_games": 63,
+          "only_branch_switched_subset": true,
+          "C_semi_saturation_agreement": 0.650794,
+          "C_semi_numerator": 41,
+          "C_stable_target_stability_agreement": 1.0,
+          "C_stable_numerator": 63,
+          "C_regime4_exact_stability_agreement": 0.428571,
+          "C_anom_among_both_target_stable": "NA_EMPTY_COHORT",
+          "both_target_stable_count": 0,
+          "both_target_stable_anom_agree_count": 0,
+          "C_anom_among_both_target_stable_and_semi": "NA_EMPTY_COHORT",
+          "both_target_stable_and_semi_count": 0,
+          "both_target_stable_and_semi_anom_agree_count": 0,
+          "C_state6_full_classification_agreement": 0.555556,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              35,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              28,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 35,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 28,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            }
+          }
+        },
+        "observed_branch_dp_interval_semi_boundary_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 0,
+          "total_reachable_AS_states": 1,
+          "positive_S_reachable_AS_states": 0,
+          "empty_cohort_S_eq_0_selection_possible": true,
+          "R_min_found_fraction": "NA_EMPTY_COHORT",
+          "R_max_found_fraction": "NA_EMPTY_COHORT",
+          "interval_width_fraction": "NA_EMPTY_COHORT",
+          "R_min_found_float": "NA_EMPTY_COHORT",
+          "R_max_found_float": "NA_EMPTY_COHORT",
+          "interval_width_float": "NA_EMPTY_COHORT",
+          "original_branch_AS": [
+            0,
+            0
+          ],
+          "original_branch_rate_fraction": "NA_EMPTY_COHORT"
+        },
+        "observed_branch_dp_interval_all_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 0,
+          "total_reachable_AS_states": 1,
+          "positive_S_reachable_AS_states": 0,
+          "empty_cohort_S_eq_0_selection_possible": true,
+          "R_min_found_fraction": "NA_EMPTY_COHORT",
+          "R_max_found_fraction": "NA_EMPTY_COHORT",
+          "interval_width_fraction": "NA_EMPTY_COHORT",
+          "R_min_found_float": "NA_EMPTY_COHORT",
+          "R_max_found_float": "NA_EMPTY_COHORT",
+          "interval_width_float": "NA_EMPTY_COHORT",
+          "original_branch_AS": [
+            0,
+            0
+          ],
+          "original_branch_rate_fraction": "NA_EMPTY_COHORT"
+        }
+      },
+      "unfiltered_stable_rho_lt_1_h100": {
+        "original_vs_methodB_all_converged_pairs": {
+          "N_paired_games": 77,
+          "only_branch_switched_subset": false,
+          "C_semi_saturation_agreement": 0.714286,
+          "C_semi_numerator": 55,
+          "C_stable_target_stability_agreement": 0.896104,
+          "C_stable_numerator": 69,
+          "C_regime4_exact_stability_agreement": 0.532468,
+          "C_anom_among_both_target_stable": "NA_EMPTY_COHORT",
+          "both_target_stable_count": 0,
+          "both_target_stable_anom_agree_count": 0,
+          "C_anom_among_both_target_stable_and_semi": "NA_EMPTY_COHORT",
+          "both_target_stable_and_semi_count": 0,
+          "both_target_stable_and_semi_anom_agree_count": 0,
+          "C_state6_full_classification_agreement": 0.532468,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              36,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              28,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 36,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 3,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 5,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 28,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 5
+            }
+          }
+        },
+        "original_vs_methodB_branch_switched_subset": {
+          "N_paired_games": 63,
+          "only_branch_switched_subset": true,
+          "C_semi_saturation_agreement": 0.650794,
+          "C_semi_numerator": 41,
+          "C_stable_target_stability_agreement": 0.873016,
+          "C_stable_numerator": 55,
+          "C_regime4_exact_stability_agreement": 0.428571,
+          "C_anom_among_both_target_stable": "NA_EMPTY_COHORT",
+          "both_target_stable_count": 0,
+          "both_target_stable_anom_agree_count": 0,
+          "C_anom_among_both_target_stable_and_semi": "NA_EMPTY_COHORT",
+          "both_target_stable_and_semi_count": 0,
+          "both_target_stable_and_semi_anom_agree_count": 0,
+          "C_state6_full_classification_agreement": 0.428571,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              27,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              28,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 27,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 3,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 5,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 28,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            }
+          }
+        },
+        "observed_branch_dp_interval_semi_boundary_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 17,
+          "total_reachable_AS_states": 95,
+          "positive_S_reachable_AS_states": 94,
+          "empty_cohort_S_eq_0_selection_possible": true,
+          "reachable_denominator_S_min_max": [
+            1,
+            17
+          ],
+          "R_min_found_fraction": "0/1",
+          "R_max_found_fraction": "1/1",
+          "interval_width_fraction": "1/1",
+          "R_min_found_float": 0.0,
+          "R_max_found_float": 1.0,
+          "interval_width_float": 1.0,
+          "R_min_attaining_AS_states": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "R_max_attaining_AS_states": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              11,
+              11
+            ]
+          ],
+          "original_branch_AS": [
+            7,
+            10
+          ],
+          "original_branch_rate_fraction": "7/10",
+          "original_branch_rate_float": 0.7,
+          "methodB_or_orig_fallback_AS": [
+            2,
+            2
+          ],
+          "methodB_or_orig_fallback_rate_fraction": "1/1",
+          "methodB_or_orig_fallback_rate_float": 1.0
+        },
+        "observed_branch_dp_interval_all_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 17,
+          "total_reachable_AS_states": 95,
+          "positive_S_reachable_AS_states": 94,
+          "empty_cohort_S_eq_0_selection_possible": true,
+          "reachable_denominator_S_min_max": [
+            1,
+            17
+          ],
+          "R_min_found_fraction": "0/1",
+          "R_max_found_fraction": "1/1",
+          "interval_width_fraction": "1/1",
+          "R_min_found_float": 0.0,
+          "R_max_found_float": 1.0,
+          "interval_width_float": 1.0,
+          "R_min_attaining_AS_states": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "R_max_attaining_AS_states": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              11,
+              11
+            ]
+          ],
+          "original_branch_AS": [
+            7,
+            10
+          ],
+          "original_branch_rate_fraction": "7/10",
+          "original_branch_rate_float": 0.7,
+          "methodB_or_orig_fallback_AS": [
+            2,
+            2
+          ],
+          "methodB_or_orig_fallback_rate_fraction": "1/1",
+          "methodB_or_orig_fallback_rate_float": 1.0
+        }
+      }
+    },
+    "entropy_regularized_natural_pg": {
+      "strong_margin_rho_lt_0p98_h80": {
+        "original_vs_methodB_all_converged_pairs": {
+          "N_paired_games": 77,
+          "only_branch_switched_subset": false,
+          "C_semi_saturation_agreement": 0.714286,
+          "C_semi_numerator": 55,
+          "C_stable_target_stability_agreement": 0.636364,
+          "C_stable_numerator": 49,
+          "C_regime4_exact_stability_agreement": 0.61039,
+          "C_anom_among_both_target_stable": 1.0,
+          "both_target_stable_count": 4,
+          "both_target_stable_anom_agree_count": 4,
+          "C_anom_among_both_target_stable_and_semi": 1.0,
+          "both_target_stable_and_semi_count": 4,
+          "both_target_stable_and_semi_anom_agree_count": 4,
+          "C_state6_full_classification_agreement": 0.636364,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              45,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              15,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 45,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 9,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 15,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 2,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 4,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 2,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            }
+          }
+        },
+        "original_vs_methodB_branch_switched_subset": {
+          "N_paired_games": 63,
+          "only_branch_switched_subset": true,
+          "C_semi_saturation_agreement": 0.650794,
+          "C_semi_numerator": 41,
+          "C_stable_target_stability_agreement": 0.555556,
+          "C_stable_numerator": 35,
+          "C_regime4_exact_stability_agreement": 0.52381,
+          "C_anom_among_both_target_stable": "NA_EMPTY_COHORT",
+          "both_target_stable_count": 0,
+          "both_target_stable_anom_agree_count": 0,
+          "C_anom_among_both_target_stable_and_semi": "NA_EMPTY_COHORT",
+          "both_target_stable_and_semi_count": 0,
+          "both_target_stable_and_semi_anom_agree_count": 0,
+          "C_state6_full_classification_agreement": 0.555556,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              35,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              15,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 35,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 9,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 15,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 4,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            }
+          }
+        },
+        "observed_branch_dp_interval_semi_boundary_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 44,
+          "total_reachable_AS_states": 524,
+          "positive_S_reachable_AS_states": 524,
+          "empty_cohort_S_eq_0_selection_possible": false,
+          "reachable_denominator_S_min_max": [
+            5,
+            48
+          ],
+          "R_min_found_fraction": "1/39",
+          "R_max_found_fraction": "5/6",
+          "interval_width_fraction": "21/26",
+          "R_min_found_float": 0.025641,
+          "R_max_found_float": 0.833333,
+          "interval_width_float": 0.807692,
+          "R_min_attaining_AS_states": [
+            [
+              1,
+              39
+            ]
+          ],
+          "R_max_attaining_AS_states": [
+            [
+              15,
+              18
+            ]
+          ],
+          "original_branch_AS": [
+            11,
+            35
+          ],
+          "original_branch_rate_fraction": "11/35",
+          "original_branch_rate_float": 0.314286,
+          "methodB_or_orig_fallback_AS": [
+            7,
+            16
+          ],
+          "methodB_or_orig_fallback_rate_fraction": "7/16",
+          "methodB_or_orig_fallback_rate_float": 0.4375
+        },
+        "observed_branch_dp_interval_all_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 56,
+          "total_reachable_AS_states": 728,
+          "positive_S_reachable_AS_states": 728,
+          "empty_cohort_S_eq_0_selection_possible": false,
+          "reachable_denominator_S_min_max": [
+            7,
+            62
+          ],
+          "R_min_found_fraction": "1/56",
+          "R_max_found_fraction": "3/4",
+          "interval_width_fraction": "41/56",
+          "R_min_found_float": 0.017857,
+          "R_max_found_float": 0.75,
+          "interval_width_float": 0.732143,
+          "R_min_attaining_AS_states": [
+            [
+              1,
+              56
+            ]
+          ],
+          "R_max_attaining_AS_states": [
+            [
+              15,
+              20
+            ]
+          ],
+          "original_branch_AS": [
+            11,
+            48
+          ],
+          "original_branch_rate_fraction": "11/48",
+          "original_branch_rate_float": 0.229167,
+          "methodB_or_orig_fallback_AS": [
+            7,
+            20
+          ],
+          "methodB_or_orig_fallback_rate_fraction": "7/20",
+          "methodB_or_orig_fallback_rate_float": 0.35
+        }
+      },
+      "unfiltered_stable_rho_lt_1_h100": {
+        "original_vs_methodB_all_converged_pairs": {
+          "N_paired_games": 77,
+          "only_branch_switched_subset": false,
+          "C_semi_saturation_agreement": 0.714286,
+          "C_semi_numerator": 55,
+          "C_stable_target_stability_agreement": 0.61039,
+          "C_stable_numerator": 47,
+          "C_regime4_exact_stability_agreement": 0.61039,
+          "C_anom_among_both_target_stable": 1.0,
+          "both_target_stable_count": 4,
+          "both_target_stable_anom_agree_count": 4,
+          "C_anom_among_both_target_stable_and_semi": 1.0,
+          "both_target_stable_and_semi_count": 4,
+          "both_target_stable_and_semi_anom_agree_count": 4,
+          "C_state6_full_classification_agreement": 0.61039,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              43,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              16,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 43,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 9,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 16,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 2,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 5,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 2,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            }
+          }
+        },
+        "original_vs_methodB_branch_switched_subset": {
+          "N_paired_games": 63,
+          "only_branch_switched_subset": true,
+          "C_semi_saturation_agreement": 0.650794,
+          "C_semi_numerator": 41,
+          "C_stable_target_stability_agreement": 0.52381,
+          "C_stable_numerator": 33,
+          "C_regime4_exact_stability_agreement": 0.52381,
+          "C_anom_among_both_target_stable": "NA_EMPTY_COHORT",
+          "both_target_stable_count": 0,
+          "both_target_stable_anom_agree_count": 0,
+          "C_anom_among_both_target_stable_and_semi": "NA_EMPTY_COHORT",
+          "both_target_stable_and_semi_count": 0,
+          "both_target_stable_and_semi_anom_agree_count": 0,
+          "C_state6_full_classification_agreement": 0.52381,
+          "states_order": [
+            "unstable",
+            "stable_nonsemi_normal",
+            "stable_nonsemi_anom",
+            "stable_semi_normal",
+            "stable_semi_anom",
+            "numerically_unresolved"
+          ],
+          "transition_matrix_6x6_counts": [
+            [
+              33,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              16,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "transition_table_6x6_labeled_orig_to_methodB": {
+            "unstable": {
+              "unstable": 33,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_normal": {
+              "unstable": 9,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_nonsemi_anom": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_normal": {
+              "unstable": 16,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "stable_semi_anom": {
+              "unstable": 5,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            },
+            "numerically_unresolved": {
+              "unstable": 0,
+              "stable_nonsemi_normal": 0,
+              "stable_nonsemi_anom": 0,
+              "stable_semi_normal": 0,
+              "stable_semi_anom": 0,
+              "numerically_unresolved": 0
+            }
+          }
+        },
+        "observed_branch_dp_interval_semi_boundary_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 44,
+          "total_reachable_AS_states": 563,
+          "positive_S_reachable_AS_states": 563,
+          "empty_cohort_S_eq_0_selection_possible": false,
+          "reachable_denominator_S_min_max": [
+            5,
+            48
+          ],
+          "R_min_found_fraction": "1/40",
+          "R_max_found_fraction": "16/19",
+          "interval_width_fraction": "621/760",
+          "R_min_found_float": 0.025,
+          "R_max_found_float": 0.842105,
+          "interval_width_float": 0.817105,
+          "R_min_attaining_AS_states": [
+            [
+              1,
+              40
+            ]
+          ],
+          "R_max_attaining_AS_states": [
+            [
+              16,
+              19
+            ]
+          ],
+          "original_branch_AS": [
+            12,
+            37
+          ],
+          "original_branch_rate_fraction": "12/37",
+          "original_branch_rate_float": 0.324324,
+          "methodB_or_orig_fallback_AS": [
+            7,
+            16
+          ],
+          "methodB_or_orig_fallback_rate_fraction": "7/16",
+          "methodB_or_orig_fallback_rate_float": 0.4375
+        },
+        "observed_branch_dp_interval_all_stable": {
+          "num_games_in_dp": 100,
+          "games_with_multiple_achievable_as_outcomes": 56,
+          "total_reachable_AS_states": 776,
+          "positive_S_reachable_AS_states": 776,
+          "empty_cohort_S_eq_0_selection_possible": false,
+          "reachable_denominator_S_min_max": [
+            7,
+            62
+          ],
+          "R_min_found_fraction": "1/57",
+          "R_max_found_fraction": "16/21",
+          "interval_width_fraction": "99/133",
+          "R_min_found_float": 0.017544,
+          "R_max_found_float": 0.761905,
+          "interval_width_float": 0.744361,
+          "R_min_attaining_AS_states": [
+            [
+              1,
+              57
+            ]
+          ],
+          "R_max_attaining_AS_states": [
+            [
+              16,
+              21
+            ]
+          ],
+          "original_branch_AS": [
+            12,
+            50
+          ],
+          "original_branch_rate_fraction": "6/25",
+          "original_branch_rate_float": 0.24,
+          "methodB_or_orig_fallback_AS": [
+            7,
+            20
+          ],
+          "methodB_or_orig_fallback_rate_fraction": "7/20",
+          "methodB_or_orig_fallback_rate_float": 0.35
+        }
+      }
+    }
+  },
+  "total_elapsed_sec": 88.95
+}
