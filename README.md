@@ -46,6 +46,7 @@ All experimental scripts enforce zero `assert` statements (`require()` runtime c
 
 ### 3. Publication Preparation Packages (`paper_janus_g/` & `paper_janus_i/`)
 - **Paper JANUS-G (`paper_janus_g/`)**:
+  - `paper_janus_g/manuscript_JANUS_G.md` — Complete Pre-LaTeX Audit English manuscript draft (*Saturation-Induced Shear and Critical Slowing in Strategic Learning Dynamics: A Sensitivity-Power Framework for Non-Normal Equilibrium Accessibility*).
   - `paper_janus_g/claim_ledger_G.md` — Frozen Claim Ledger (`G-C01`–`G-C20`, audit corrections `G-F01`–`G-F10` & `G-BR-F01`, multi-branch structural discoveries, and negative results).
   - `paper_janus_g/scripts/generate_figures_G.py` — Deterministic figure & table generator reading directly from saved Sprint 01–03 JSONs (zero hardcoded experimental numbers, zero `assert` statements).
   - `paper_janus_g/figures/` — `Figures G2–G8` exported simultaneously in `.pdf`, `.svg`, and `300 dpi` `.png`.
