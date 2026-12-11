@@ -62,3 +62,7 @@ All experimental scripts enforce zero `assert` statements (`require()` runtime c
   - `paper_janus_i/scripts/generate_figures_I.py` — Deterministic figure & table generator reading directly from saved Sprint 01–03 JSONs (zero hardcoded experimental numbers, zero `assert` statements).
   - `paper_janus_i/figures/` — `Figures I3–I7` exported simultaneously in `.pdf`, `.svg`, and `300 dpi` `.png`.
   - `paper_janus_i/tables/` — Backing plot datasets (`figI3_data`–`figI7_data` in `.csv` + `.json`) and manuscript tables `Tables I1–I3` (`.csv` + `.json` + `.tex`).
+- **Automated LaTeX Build & arXiv Packaging (`scripts/` & `.github/workflows/`)**:
+  - `.github/workflows/build_preprints.yml` — TeX Live CI workflow compiling `main_JANUS_G.pdf` and `main_JANUS_I.pdf` via `latexmk -pdf -bibtex`, enforcing zero LaTeX errors and zero undefined references/citations, and publishing compiled PDFs, `.log`/`.bbl` files, and flat arXiv `.tar.gz` bundles as GitHub Actions Artifacts.
+  - `scripts/build_latex_projects.py` — Deterministic Markdown-to-LaTeX & BibTeX generator.
+  - `scripts/package_arxiv_bundles.py` — Flat arXiv submission packager outputting `dist/JANUS_G_arxiv.tar.gz` and `dist/JANUS_I_arxiv.tar.gz`.

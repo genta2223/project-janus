@@ -1,0 +1,72 @@
+name: Build JANUS Preprint PDFs & arXiv Bundles
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-preprints:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify 51-file experimental archive SHA-256 integrity
+        run: sha256sum -c CHECKSUMS.sha256
+
+      - name: Compile Paper JANUS-G (latexmk -pdf -bibtex)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main_JANUS_G.tex
+          working_directory: paper_janus_g/latex
+          args: -pdf -bibtex -interaction=nonstopmode -halt-on-error
+
+      - name: Compile Paper JANUS-I (latexmk -pdf -bibtex)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main_JANUS_I.tex
+          working_directory: paper_janus_i/latex
+          args: -pdf -bibtex -interaction=nonstopmode -halt-on-error
+
+      - name: Audit TeX logs for LaTeX Errors and Undefined references/citations
+        run: |
+          set -euo pipefail
+          for base in \
+            "paper_janus_g/latex/main_JANUS_G" \
+            "paper_janus_i/latex/main_JANUS_I"; do
+            echo "=== Auditing ${base}.pdf and ${base}.log ==="
+            test -s "${base}.pdf"
+            test -s "${base}.bbl"
+            if grep -E "^! |LaTeX Error:|Emergency stop|Fatal error occurred" "${base}.log"; then
+              echo "ERROR: LaTeX compilation error detected in ${base}.log"
+              exit 1
+            fi
+            if grep -E "LaTeX Warning: (Reference|Citation).*undefined|There were undefined (references|citations)|Package natbib Warning: Citation.*undefined" "${base}.log"; then
+              echo "ERROR: Undefined reference or citation detected in ${base}.log"
+              exit 1
+            fi
+            grep -E "Output written on" "${base}.log" || true
+          done
+
+      - name: Package flat arXiv .tar.gz bundles (including compiled .bbl)
+        run: python3 scripts/package_arxiv_bundles.py --out-dir dist --require-bbl
+
+      - name: Upload compiled PDFs, build logs, and arXiv bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: janus-preprints-pdfs-and-arxiv-bundles
+          path: |
+            paper_janus_g/latex/main_JANUS_G.pdf
+            paper_janus_g/latex/main_JANUS_G.log
+            paper_janus_g/latex/main_JANUS_G.bbl
+            paper_janus_i/latex/main_JANUS_I.pdf
+            paper_janus_i/latex/main_JANUS_I.log
+            paper_janus_i/latex/main_JANUS_I.bbl
+            dist/JANUS_G_arxiv.tar.gz
+            dist/JANUS_I_arxiv.tar.gz
+          if-no-files-found: error
