@@ -1,0 +1,933 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!70!black
+}
+
+\setlength{\emergencystretch}{1.5em}
+
+% Standard and custom-numbered theorem environments matching Frozen Claim Ledger IDs
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innermanualtheorem}{Theorem}
+\newenvironment{manualtheorem}[1]{\renewcommand\theinnermanualtheorem{#1}\innermanualtheorem}{\endinnermanualtheorem}
+
+\newtheorem{innermanualproposition}{Proposition}
+\newenvironment{manualproposition}[1]{\renewcommand\theinnermanualproposition{#1}\innermanualproposition}{\endinnermanualproposition}
+
+\newtheorem{innermanualcorollary}{Corollary}
+\newenvironment{manualcorollary}[1]{\renewcommand\theinnermanualcorollary{#1}\innermanualcorollary}{\endinnermanualcorollary}
+
+\newtheorem{innermanuallemma}{Lemma}
+\newenvironment{manuallemma}[1]{\renewcommand\theinnermanuallemma{#1}\innermanuallemma}{\endinnermanuallemma}
+
+\theoremstyle{definition}
+\newtheorem{innermanualremark}{Remark}
+\newenvironment{manualremark}[1]{\renewcommand\theinnermanualremark{#1}\innermanualremark}{\endinnermanualremark}
+
+\title{\textbf{Saturation-Induced Shear and Critical Slowing in Strategic Learning Dynamics: A Sensitivity-Power Framework for Non-Normal Equilibrium Accessibility}}
+\author{Genta Sakaguchi\\
+\small Independent Researcher\\
+\small Repository: \url{https://github.com/genta2223/project-janus}}
+\date{Preprint --- Audit Status: \texttt{PRE\_LATEX\_AUDIT\_REVISED\_V2 | CLAIM\_LEDGER\_V2 (claim\_ledger\_G\_v2.md) | SPRINT\_03\_CLOSED (06583e4)}}
+
+\begin{document}
+
+\maketitle
+
+\begin{quote}
+\small \textbf{Central Thesis}: \emph{Equilibrium existence, spectral stability, equilibrium selection, and dynamical accessibility are fundamentally distinct computational properties.}
+\end{quote}
+
+\begin{abstract}
+Multi-agent learning dynamics are routinely evaluated through equilibrium existence and local spectral stability ($\rho(J) < 1$). Yet in strategic environments where entropy-regularized equilibria place one or more players near simplex boundaries while other players remain interior, stable fixed points can exhibit severe non-normal transient amplification or acute critical slowing down. We introduce a unified tangent-space \emph{sensitivity-power framework} that linearizes three canonical learning rules around an identical Quantal Response Equilibrium (QRE) $p^*$ via the operator family
+
+\[
+J_q = I - \alpha S_{\mathrm{tan}}^{q-1} + \alpha\beta S_{\mathrm{tan}}^q B_{\mathrm{tan}}, \qquad q \in [1, 2],
+\]
+
+where $S_{\mathrm{tan}} \succ 0$ is the block-diagonal simplex replicator/Fisher sensitivity metric, $B_{\mathrm{tan}}$ is the off-diagonal strategic payoff-gradient coupling, $q = 1$ captures damped Logit Best-Response (LBR) and entropy-regularized Natural Policy Gradient (NPG), and $q = 2$ captures Euclidean projected Softmax Policy Gradient (SPG). First, we show that heterogeneous boundary saturation induces a \emph{saturation--stability--shear trade-off}: attenuating small sensitivities suppresses destabilizing inter-player feedback loops while preserving one-way active-from-saturated shear, and uniformizing player sensitivities linearly destabilizes $20/20$ ($100.0\%$) of top anomalous normal-form equilibria under LBR and NPG. Second, under inverse-free metric whitening $H_q = S_{\mathrm{tan}}^{-q/2} J_q S_{\mathrm{tan}}^{q/2}$, we prove \textbf{Theorem G8} (Symmetry-Protected Metric Contractivity), establishing exact normality $[H_q, H_q^\top] = 0$ and the transient upper bound $G_H^+(J_q) \le \kappa_2(S_{\mathrm{tan}})^{q/2}\rho(J_q)$ for symmetric couplings across all $q \ge 1$ and skew-symmetric couplings at $q = 1$, while identifying under the standard commutator $[X, Y] := XY - YX$ the explicit obstruction $+2\alpha^2\beta[S_{\mathrm{tan}}^{q-1}, S_{\mathrm{tan}}^{q/2} B_{\mathrm{tan}} S_{\mathrm{tan}}^{q/2}]$ that breaks whitened normality for skew-symmetric couplings when $q > 1$ whenever this commutator is nonzero. Third, we prove \textbf{Theorems G9 and G10} (Saturation-Induced Critical Slowing Law), showing that for $q > 1$, as boundary saturation $\varepsilon \downarrow 0$ at fixed $\beta$ while the active block remains uniformly spectrally stable ($\rho(J_{q, AA}(0)) \le 1 - \mu_A < 1$), the spectral gap obeys the exact asymptotic scaling $1 - \rho(J_q(\varepsilon)) = \alpha \lambda_{\min}(S_Z)^{q-1}\varepsilon^{q-1} + O(\varepsilon^q)$ and $\lim_{\varepsilon \downarrow 0}(1-\rho(J_q))/\lambda_{\min}(S_{\mathrm{tan}})^{q-1} = \alpha$ (contrasting with the uniform $O(1)$ spectral gap at $q = 1$). Fourth, across a 48,000-game normal-form sweep ($46,964$ solved QREs across four game families), we disclose full four-regime denominators---including $12,008$ ($25.57\%$) IEEE-754 \texttt{float64} numerically unresolved SPG boundary equilibria ($|1-\rho| < 10^{-13}$)---confirm that all $13,475$ resolved semi-boundary stable SPG equilibria concentrate tightly around $(1-\rho)/\lambda_{\min}(S_{\mathrm{tan}}) \approx 0.500000$, and demonstrate that $q = 2$ critical slowing coexists with transient amplification up to $G_{100}^+ = 47.34$ inside the near-critical band $0.98 \le \rho < 1$. Finally, in high-multiplicity regimes ($n=4, m=3, \beta=18$), we strictly separate \emph{solver-missingness uncertainty}---narrowed via multi-start and continuation recovery (\texttt{285/288} failed games) to a Manski partial-identification interval of $[24.42\%, 25.58\%]$ (width $1.16\text{ pt}$) for LBR---from \emph{equilibrium-branch selection uncertainty} across $372$ coexisting QRE roots discovered on a 100-game control sample, where exact rational dynamic programming spans $[1/11, 9/10] = [9.09\%, 90.00\%]$, individual games exhibit unavoidable anomalies across all observed roots, and coexisting stable semi-boundary equilibria within the same game reverse between normal and strongly anomalous behavior.
+\end{abstract}
+
+\section{Introduction}
+
+A foundational premise of algorithmic game theory and multi-agent reinforcement learning (MARL) is that local dynamical viability around a strategic equilibrium is governed by two properties: fixed-point existence and asymptotic spectral stability. In discrete-time first-order or best-response dynamics $x_{t+1} = F(x_t)$ linearized at an equilibrium $x^*$ with Jacobian $J = DF(x^*)$, a spectral radius strictly inside the unit disk ($\rho(J) < 1$) guarantees exponential asymptotic decay $\|J^k\|_2 \to 0$ as $k \to \infty$. However, when $J$ is non-normal ($J J^\top \neq J^\top J$), its eigenvalues fail to control finite-horizon operator norms \citep{trefethen2005spectra}. Perturbations aligned with nearly collinear eigenvectors can undergo transient amplification $G_H^+(J) = \max_{1 \le k \le H} \|J^k\|_2 \gg 1$ before asymptotic contraction takes effect, potentially ejecting nonlinear trajectories from local basins or inducing severe finite-time instability. Conversely, even when amplification is bounded, state-dependent preconditioning near the boundary of the probability simplex can drive $\rho(J) \uparrow 1$, creating practical non-accessibility over realistic learning horizons.
+
+In multi-agent strategic learning, boundary proximity is not a pathological edge case; it is the generic consequence of high strategic precision. Under entropy-regularized payoffs---equivalently, logit Quantal Response Equilibria (QRE; \citealp{mckelvey1995quantal,hofbauer2002global})---increasing the inverse temperature (rationality parameter) $\beta > 0$ concentrates probability mass on best-reply actions while maintaining strictly positive probabilities in the interior of the product simplex $\Delta_m^n$. Crucially, strategic asymmetry frequently produces \emph{heterogeneous saturation}: at a single equilibrium $p^*$, some players play nearly deterministic strategies ($\min_a p_{ia}^* = \varepsilon \ll 1$), while other players retain interior mixed strategies with $\Theta(1)$ action variance. Because simplex gradient and logit updates scale each player's local responsiveness by powers of their multinomial covariance (replicator/Fisher) matrix, heterogeneous saturation introduces extreme condition-number disparities directly into the linearized dynamical operator.
+
+\subsection*{Positioning Relative to Existing Literature}
+
+The individual ingredients of simplex preconditioning and policy-gradient convergence rates have rich antecedents in optimization and single-agent reinforcement learning, and it is important to situate our scope precisely relative to established results:
+
+\begin{enumerate}
+  \item \textbf{Policy-Gradient Convergence and Fisher Preconditioning in Single-Agent MDPs}: In single-agent tabular bandits and Markov Decision Processes (MDPs), it is well established that Euclidean Softmax Policy Gradient suffers slow convergence when action probabilities approach zero, whereas Natural Policy Gradient \citep{kakade2001natural} cancels the softmax sensitivity factor via Fisher-information preconditioning. In particular, \citet{mei2020global} characterized sublinear $O(1/t)$ global convergence rates and trajectory-dependent action-probability constants for unregularized softmax PG alongside $p_{\min}$-dependent linear rates under entropy regularization; \citet{agarwal2021theory} analyzed global optimality and distribution-shift preconditioning for PG and NPG; \citet{li2021softmax} proved that softmax PG can require exponential time in the MDP horizon when suboptimal actions saturate along optimization trajectories; and \citet{cen2022fast} established dimension-free linear convergence for entropy-regularized NPG. Slow boundary relaxation of Euclidean softmax updates is therefore a known phenomenon in single-agent optimization. Our novelty lies not in re-observing single-agent softmax slowdown, but in formulating a \emph{local multi-agent sensitivity-power linearization $J_q$ around an identical QRE $p^*$}, proving exact block-saturation critical slowing asymptotics ($1 - \rho(J_q) = \alpha \lambda_{\min}(S_Z)^{q-1}\varepsilon^{q-1} + O(\varepsilon^q)$) in the presence of off-diagonal strategic coupling, demonstrating that $q = 2$ critical slowing \emph{coexists} with severe non-normal inter-player transient amplification ($G_{100}^+ = 47.34$) inside $0.98 \le \rho < 1$, and separating solver missingness from multi-branch equilibrium selection.
+  \item \textbf{Differentiable Game Mechanics, Smooth Game Dynamics, and Non-Normal Linear Systems}: In continuous-action differentiable games, \citet{balduzzi2018mechanics} and \citet{letcher2019differentiable} decomposed ambient Euclidean game Hessians/Jacobians into symmetric (potential) and skew-symmetric (Hamiltonian/rotational) vector fields to design symplectic or consensus gradient adjustments, while smooth best-response and regularized simplex dynamics have been studied via potential functions, zero-sum Kullback--Leibler Lyapunov divergences, and monotone operators \citep{hofbauer2002global,mertikopoulos2016learning}. Crucially, however, multiplying an ambient game coupling $B_{\mathrm{tan}}$ on the simplex by a player-heterogeneous sensitivity metric $S_{\mathrm{tan}}^q$ destroys both symmetry and skew-symmetry in Euclidean coordinates. Our \textbf{Theorem G8} characterizes when normality is recovered \emph{after} inverse-free $S_{\mathrm{tan}}^q$-metric whitening $H_q = S_{\mathrm{tan}}^{-q/2} J_q S_{\mathrm{tan}}^{q/2}$---showing that skew-symmetric couplings remain whitened-normal at $q = 1$ (LBR/NPG) yet generically \emph{lose} whitened normality for $q > 1$ (SPG)---connecting differentiable game mechanics to classical non-normal pseudospectral transient growth \citep{trefethen2005spectra} and spectral perturbation theory \citep{kato1995perturbation}.
+  \item \textbf{Partial Identification, Homotopy Continuation, and Multi-Equilibrium Selection}: In econometrics, worst-case bounds on population parameters under missing outcomes without parametric missingness assumptions follow Manski's partial-identification framework \citep{manski2003partial}. In game theory, the logistic QRE correspondence defines a smooth one-dimensional manifold generically containing a unique \emph{principal branch} emanating from the $\beta = 0$ centroid---traditionally tracked via predictor--corrector arc-length homotopy \citep{mckelvey1995quantal,turocy2005dynamic}---alongside potential fold bifurcations and disconnected branches. Here we explicitly distinguish fixed-schedule discrete $\beta$-continuation from true arc-length homotopy path-following and exhaustive algebraic root enumeration, quantifying how solver-induced branch selection governs observed transient accessibility.
+\end{enumerate}
+
+What remains uncharacterized at the intersection of these areas is how \emph{player-heterogeneous simplex saturation} interacts with \emph{asymmetric inter-player payoff coupling} across competing learning dynamics evaluated on the \emph{exact same multi-agent equilibrium}, and how population-level claims about dynamical accessibility depend on numerical resolution, solver nonconvergence, and equilibrium-branch selection.
+
+\subsection*{Summary of Contributions}
+
+Guided by the central thesis that \emph{equilibrium existence, spectral stability, equilibrium selection, and dynamical accessibility are fundamentally distinct computational properties}, this paper makes four tightly scoped contributions:
+
+\begin{enumerate}
+  \item \textbf{Unified Sensitivity-Power Linearization and the Saturation--Stability--Shear Mechanism (Sections 2--3)}: By projecting multi-agent probability and logit updates onto an orthonormal simplex-tangent basis $Q_\delta$ around a shared QRE $p^*$, we represent LBR ($q=1, \alpha=0.5$), entropy-regularized NPG ($q=1, \alpha=0.25$), and Euclidean SPG ($q=2, \alpha=0.5$) within the common operator family $J_q = I - \alpha S_{\mathrm{tan}}^{q-1} + \alpha\beta S_{\mathrm{tan}}^q B_{\mathrm{tan}}$. We prove arbitrary transient amplification in contractive Directed-Chain Quitting Games (\textbf{Theorem G1}), show how unilateral saturation creates upper block-triangular directed shear while severing destabilizing feedback loops (\textbf{Theorem G2}), recall via an interpretive norm-equivalence lemma how transient gain lower-bounds quadratic Lyapunov metric conditioning $\kappa_2(G) \ge G_{\max}(J)^2$ (\textbf{Proposition G3}), and verify via sensitivity-uniformization counterfactuals that heterogeneous saturation stabilizes otherwise unstable strategic couplings (\textbf{Figure G2}).
+  \item \textbf{Symmetry-Protected Whitened Normality and the $q > 1$ Skew-Symmetric Obstruction (Section 4)}: Using the inverse-free whitened operator $H_q = S_{\mathrm{tan}}^{-q/2} J_q S_{\mathrm{tan}}^{q/2}$, we prove \textbf{Theorem G8}, showing that $H_q$ is normal and $G_H^+(J_q) \le \kappa_2(S_{\mathrm{tan}})^{q/2}\rho(J_q)$ whenever $B_{\mathrm{tan}}$ is symmetric (for any $q \ge 1$) or skew-symmetric at $q = 1$. Crucially, under $[X, Y] := XY - YX$, we derive the exact commutator $[H_q, H_q^\top] = +2\alpha^2\beta [S_{\mathrm{tan}}^{q-1}, S_{\mathrm{tan}}^{q/2} B_{\mathrm{tan}} S_{\mathrm{tan}}^{q/2}]$ for skew-symmetric couplings, revealing why skew-symmetric structure (such as two-player zero-sum games) protects whitened normality under $q=1$ dynamics (LBR/NPG) yet generically breaks whitened normality under $q > 1$ dynamics (SPG). We verify Theorem G8 across all \textbf{302} normality-satisfying test conditions out of 734 evaluated configurations with zero bound violations.
+  \item \textbf{Exact Critical Slowing Asymptotics and 48,000-Game Population Audit (Sections 5--6)}: We prove \textbf{Theorems G9 and G10}, establishing the saturation critical slowing exponent $b = q - 1$ and exact asymptotic prefactor $\lim_{\varepsilon \downarrow 0}(1-\rho(J_q))/\lambda_{\min}(S_{\mathrm{tan}})^{q-1} = \alpha$, and confirm them to six-digit precision across 720 synthetic grid conditions and 30 arbitrary-precision (60-digit \texttt{mpmath}) extreme-saturation checks (\textbf{Figure G3}, \textbf{Table G2}). Extending to 48,000 finite normal-form games across four strategic families (\textbf{Table G1}, \textbf{Figures G4--G5}), we remove ad hoc spectral-margin filters, disclose \textbf{12,008} (\texttt{25.57\%}) IEEE-754 \texttt{float64} numerically unresolved SPG equilibria ($|1-\rho| < 10^{-13}$), verify that all \textbf{13,475} resolved semi-boundary stable SPG equilibria concentrate tightly at $(1-\rho)/\lambda_{\min}(S_{\mathrm{tan}}) \approx 0.500000$, and falsify the hypothesis that $q=2$ suppresses transient anomalies---showing instead that SPG shifts semi-boundary equilibria into the near-critical band $0.98 \le \rho < 1$ where non-normal gains reach $G_{100}^+ = 47.34$.
+  \item \textbf{Separation of Missing-Data Partial Identification from Equilibrium-Branch Selection (Section 7)}: Targeting the high-complexity regime $(n=4, m=3, \beta=18)$ in \texttt{independent\_random}, we recover \texttt{285/288} non-converged games without threshold relaxation, collapsing Manski partial-identification missing-data bounds for LBR to $[24.42\%, 25.58\%]$ (\textbf{Table G3}, \textbf{Figure G7(a)}). On a 100-game control cohort yielding \texttt{372} distinct QRE roots, we prove that discrete $\beta$-continuation switches onto distinct branches in \texttt{63/77} games---all \texttt{63/63} of which are genuinely \emph{linearly unstable QREs} ($\rho > 1$ across all three dynamics, $\min\rho = 1.0783$; \textbf{Figure G6})---compute exact rational dynamic-programming branch-selection intervals ($[1/11, 9/10]$ for LBR; \textbf{Table G4}, \textbf{Figure G7(b)}), identify games with \emph{observed-root unavoidable anomalies} (\textbf{Proposition 7.1}; games \texttt{481, 672, 708}), and demonstrate \emph{within-game anomaly reversals} across coexisting stable semi-boundary equilibria (\textbf{Figure G8}; games \texttt{511, 801}).
+\end{enumerate}
+
+\section{Mathematical Framework}
+
+\subsection{Strategic Environments and Entropy-Regularized Common QRE}
+
+We study two classes of finite multi-agent games:
+
+\begin{enumerate}
+  \item \textbf{General $n$-Player $m$-Action Normal-Form Games}: Each player $i \in \{1, \dots, n\}$ selects a mixed strategy $p_i = (p_{i1}, \dots, p_{im})^\top \in \Delta_m := \{v \in \mathbb{R}_{\ge 0}^m : \mathbf{1}_m^\top v = 1\}$, with joint profile $p = (p_1^\top, \dots, p_n^\top)^\top \in \Delta_m^n \subset \mathbb{R}^{nm}$. Given payoff tensors $U^{(i)} \in \mathbb{R}^{m^n}$, player $i$'s expected payoff vector $g_i(p) = (g_{i1}(p_{-i}), \dots, g_{im}(p_{-i}))^\top \in \mathbb{R}^m$ is multilinear in the opponents' strategies $p_{-i}$ and independent of $p_i$:
+\end{enumerate}
+
+\[
+g_{ia}(p_{-i}) = \sum_{a_{-i} \in \{1,\dots,m\}^{n-1}} U^{(i)}_{a, a_{-i}} \prod_{j \neq i} p_{j, a_j}.
+\]
+
+Consequently, the ambient expected-payoff Jacobian $Dg(p) = \big[\frac{\partial g_{ia}}{\partial p_{jb}}\big] \in \mathbb{R}^{nm \times nm}$ has identically zero diagonal player blocks ($D_{p_i} g_i(p) \equiv 0$). We examine four canonical payoff ensembles: (i) \texttt{independent\_random} (independent standard normal tensor entries $U^{(i)}_{a_1\dots a_n} \sim \mathcal{N}(0, 1)$), (ii) \texttt{common\_payoff} ($U^{(1)} = \dots = U^{(n)} \sim \mathcal{N}(0, 1)$, symmetric potential structure), (iii) two-player exact \texttt{potential} games ($U^{(1)} = \Phi + c^{(1)}, U^{(2)} = \Phi + c^{(2)}$ with unilateral dummy shifts preserving identical best-response potentials), and (iv) two-player \texttt{zero\_sum} games ($U^{(2)} = -U^{(1)}$).
+
+\begin{enumerate}
+  \item \textbf{Discounted Multi-Player Quitting (Stopping) Games}: As a reduced binary-action ($m=2$) Markov stopping benchmark where each player $i \in \{1,\dots,n\}$ chooses quit probability $p_i \in (0, 1)$ at each stage with discount factor $\gamma \in (0, 1)$, continuation occurs only if all players continue, inducing rational expected-payoff differentials $\Delta g_i(p_{-i}; \gamma)$ parametrized by continuation rewards, unilateral/simultaneous stopping payoffs, and directed coupling weights (see Section 3.1).
+\end{enumerate}
+
+Across both settings, we equip each player $i$ with Shannon entropy regularization $-\beta^{-1} \sum_{a=1}^m p_{ia} \log p_{ia}$ at inverse temperature $\beta > 0$. A \textbf{logit Quantal Response Equilibrium (QRE)} $p^* \in \operatorname{int}(\Delta_m^n)$ is a joint fixed point of the Gibbs--Boltzmann map $\sigma_\beta(g(p^*)) = p^*$, where for each player $i$ and action $a \in \{1, \dots, m\}$,
+
+\[
+p_{ia}^* = \sigma_{\beta, a}\big(g_i(p_{-i}^*)\big) := \frac{\exp\big(\beta g_{ia}(p_{-i}^*)\big)}{\sum_{b=1}^m \exp\big(\beta g_{ib}(p_{-i}^*)\big)}.
+\]
+
+Crucially, $p^*$ is a \emph{common stationary point} shared identically by damped Logit Best-Response, entropy-regularized Natural Policy Gradient, and entropy-regularized Euclidean Softmax Policy Gradient. All cross-dynamical comparisons in this work are therefore evaluated at the \emph{exact same equilibrium $p^*$} rather than across shifted fixed points.
+
+\subsection{Simplex-Tangent Coordinates, Sensitivity $S_{\mathrm{tan}}$, and Coupling $B_{\mathrm{tan}}$}
+
+Because $\sum_{a=1}^m p_{ia} = 1$ constrains each player's strategy to an $(m-1)$-dimensional affine subspace, ambient $nm \times nm$ Jacobians carry $n$ trivial zero/unit directions orthogonal to $\Delta_m^n$. Let $U_m \in \mathbb{R}^{m \times (m-1)}$ be a fixed column-orthonormal basis of the zero-sum subspace $\{z \in \mathbb{R}^m : \mathbf{1}_m^\top z = 0\}$ (constructed via deterministic Helmert contrasts so that $U_m^\top U_m = I_{m-1}$ and $U_m^\top \mathbf{1}_m = 0$), and define the block-diagonal joint tangent basis
+
+\[
+Q_\delta := \operatorname{blkdiag}(\underbrace{U_m, \dots, U_m}_{n\text{ blocks}}) \in \mathbb{R}^{nm \times d_{\mathrm{tan}}}, \qquad d_{\mathrm{tan}} := n(m-1),
+\]
+
+satisfying $Q_\delta^\top Q_\delta = I_{d_{\mathrm{tan}}}$.
+
+For each player $i$ at $p_i^* \in \operatorname{int}(\Delta_m)$, the Jacobian of the softmax map $z_i \mapsto \sigma_1(z_i)$ at $z_i^* = \beta g_i(p_{-i}^*)$ is the multinomial covariance (replicator/Fisher) matrix $\Sigma(p_i^*) := \operatorname{diag}(p_i^*) - p_i^* (p_i^*)^\top \in \mathbb{R}^{m \times m}$. To eliminate catastrophic floating-point cancellation when $\max_a p_{ia}^* = 1 - O(\varepsilon)$ is subtracted from $1$ in $p_{ia}^* - (p_{ia}^*)^2$, we evaluate every diagonal entry using the algebraically exact cancellation-free sum
+
+\[
+\Sigma_{i; a, a}(p_i^*) = \sum_{b \neq a} p_{ia}^* p_{ib}^*, \qquad \Sigma_{i; a, b}(p_i^*) = -p_{ia}^* p_{ib}^* \quad (a \neq b).
+\]
+
+Projecting $\Sigma(p^*) = \operatorname{blkdiag}(\Sigma(p_1^*), \dots, \Sigma(p_n^*))$ and $Dg(p^*)$ onto the joint tangent space defines the two fundamental operators of our framework:
+
+\[
+S_{\mathrm{tan}}(p^*) := Q_\delta^\top \Sigma(p^*) Q_\delta = \operatorname{blkdiag}\big(S_1(p_1^*), \dots, S_n(p_n^*)\big) \in \mathbb{R}^{d_{\mathrm{tan}} \times d_{\mathrm{tan}}},
+\]
+
+\[
+B_{\mathrm{tan}}(p^*) := Q_\delta^\top Dg(p^*) Q_\delta \in \mathbb{R}^{d_{\mathrm{tan}} \times d_{\mathrm{tan}}}.
+\]
+
+Since $p^* \in \operatorname{int}(\Delta_m^n)$ and $U_m$ spans $\mathbf{1}_m^\perp$, each $(m-1) \times (m-1)$ player block $S_i(p_i^*) = U_m^\top \Sigma(p_i^*) U_m$ is strictly symmetric positive definite ($S_{\mathrm{tan}} \succ 0$), while $B_{\mathrm{tan}}$ has zero diagonal $(m-1)\times(m-1)$ blocks ($B_{ii} = 0$) and captures pure inter-player strategic interaction. Under game-theoretic symmetries at $p^*$, $B_{\mathrm{tan}}$ inherits exact matrix symmetries: in \texttt{common\_payoff} and exact \texttt{potential} games, $Dg(p^*)$ is the Hessian of the common/potential payoff across distinct players, so $B_{\mathrm{tan}} = B_{\mathrm{tan}}^\top$ is symmetric; in \textbf{two-player} \texttt{zero\_sum} games ($g_1(p_2) = A p_2$, $g_2(p_1) = -A^\top p_1$), $B_{\mathrm{tan}} = -B_{\mathrm{tan}}^\top$ is skew-symmetric (whereas in general $n$-player zero-sum games with $n \ge 3$ and higher-order multilinear interactions, $\sum_i U^{(i)} = 0$ does not by itself force $Dg(p^*)$ to be skew-symmetric unless payoffs are pairwise bilinear zero-sum; accordingly, our analytical results in Section 4 are stated directly in terms of the matrix symmetry $B_{\mathrm{tan}} = B_{\mathrm{tan}}^\top$ or skew-symmetry $B_{\mathrm{tan}} = -B_{\mathrm{tan}}^\top$).
+
+\subsection{The Sensitivity-Power Dynamical Family $J_q$}
+
+Consider three discrete-time strategic learning dynamics with step-size/damping parameter $\alpha \in (0, 1]$:
+
+\begin{enumerate}
+  \item \textbf{Damped Logit Best-Response (\texttt{logit\_br}, LBR)}: In probability coordinates, $p_{t+1} = (1 - \alpha_{\mathrm{lbr}}) p_t + \alpha_{\mathrm{lbr}} \sigma_\beta(g(p_t))$ with $\alpha_{\mathrm{lbr}} = 0.5$. Because $D\sigma_\beta(g(p^*)) = \beta \Sigma(p^*)$ and $\Sigma(p^*) \mathbf{1} = 0$, its exact tangent-space Jacobian at $p^*$ is
+\end{enumerate}
+
+\[
+J_{\mathrm{LBR}} = (1 - \alpha_{\mathrm{lbr}}) I_{d_{\mathrm{tan}}} + \alpha_{\mathrm{lbr}} \beta S_{\mathrm{tan}} B_{\mathrm{tan}}.
+\]
+
+\begin{enumerate}
+  \item \textbf{Entropy-Regularized Natural Policy Gradient (\texttt{entropy\_regularized\_natural\_pg}, NPG)}: Parameterizing strategies in zero-sum tangent logit coordinates $\xi = Q_\delta^\top \log p \in \mathbb{R}^{d_{\mathrm{tan}}}$ (where $p_i(\xi_i) = \sigma_1(U_m \xi_i)$ satisfies $Dp(\xi^*) = Q_\delta S_{\mathrm{tan}}$), player $i$'s entropy-regularized objective $\mathcal{J}_i(p) = p_i^\top g_i(p_{-i}) - \beta^{-1} \sum_a p_{ia} \log p_{ia}$ has logit gradient $\nabla_{\xi_i} \mathcal{J}_i = S_i U_m^\top (g_i(p_{-i}) - \beta^{-1} \log p_i)$ and Fisher matrix $F_i(\xi_i) = S_i$. Applying Fisher-preconditioned update $\xi_{t+1} = \xi_t + \eta_{\mathrm{npg}} F(\xi_t)^{-1} \nabla_\xi \mathcal{J}$ with effective step $\alpha_{\mathrm{npg}} = \eta_{\mathrm{npg}} \beta^{-1} = 0.25$ yields logit Jacobian $\widetilde{J}_{\mathrm{NPG}} = (1 - \alpha_{\mathrm{npg}}) I + \alpha_{\mathrm{npg}} \beta B_{\mathrm{tan}} S_{\mathrm{tan}}$. Transforming back to probability-tangent perturbations $\delta p_{\mathrm{tan}} = S_{\mathrm{tan}} \delta\xi$ intertwines $\widetilde{J}_{\mathrm{NPG}}$ exactly into
+\end{enumerate}
+
+\[
+J_{\mathrm{NPG}} = S_{\mathrm{tan}} \widetilde{J}_{\mathrm{NPG}} S_{\mathrm{tan}}^{-1} = (1 - \alpha_{\mathrm{npg}}) I_{d_{\mathrm{tan}}} + \alpha_{\mathrm{npg}} \beta S_{\mathrm{tan}} B_{\mathrm{tan}}.
+\]
+
+\begin{enumerate}
+  \item \textbf{Entropy-Regularized Softmax Policy Gradient (\texttt{entropy\_regularized\_softmax\_pg}, SPG)}: Applying unpreconditioned Euclidean logit-gradient ascent $\xi_{t+1} = \xi_t + \eta_{\mathrm{spg}} \nabla_\xi \mathcal{J}$ with normalized step $\alpha_{\mathrm{spg}} = \eta_{\mathrm{spg}} \beta^{-1} = 0.5$ produces logit Jacobian $\widetilde{J}_{\mathrm{SPG}} = I - \alpha_{\mathrm{spg}} S_{\mathrm{tan}} + \alpha_{\mathrm{spg}} \beta S_{\mathrm{tan}} B_{\mathrm{tan}} S_{\mathrm{tan}}$, which intertwines in probability-tangent coordinates ($\delta p_{\mathrm{tan}} = S_{\mathrm{tan}} \delta\xi$) into
+\end{enumerate}
+
+\[
+J_{\mathrm{SPG}} = S_{\mathrm{tan}} \widetilde{J}_{\mathrm{SPG}} S_{\mathrm{tan}}^{-1} = I_{d_{\mathrm{tan}}} - \alpha_{\mathrm{spg}} S_{\mathrm{tan}} + \alpha_{\mathrm{spg}} \beta S_{\mathrm{tan}}^2 B_{\mathrm{tan}}.
+\]
+
+All three dynamics are exact special cases of the continuous \textbf{sensitivity-power Jacobian family}
+
+\[
+J_q := I_{d_{\mathrm{tan}}} - \alpha S_{\mathrm{tan}}^{q-1} + \alpha\beta S_{\mathrm{tan}}^q B_{\mathrm{tan}}, \qquad q \in [1, 2], \quad \alpha \in (0, 1),
+\]
+
+with $q = 1$ recovering LBR ($\alpha = 0.5$) and NPG ($\alpha = 0.25$), and $q = 2$ recovering SPG ($\alpha = 0.5$). Interpolating $q \in [1, 2]$ corresponds to fractional Riemannian/Fisher preconditioning $F(\xi)^{-(2-q)}$ in logit space and allows us to isolate the exact mathematical role of the sensitivity exponent $q$ across identical equilibria $(S_{\mathrm{tan}}, B_{\mathrm{tan}})$.
+
+\subsection{Transient Amplification Metrics and Operational vs. Spectral Saturation}
+
+To measure non-normal operator growth consistently across finite-horizon population sweeps and infinite-horizon theoretical bounds (\texttt{G-PL11}, \texttt{G-PL12}), we distinguish \emph{positive-step transient gains} ($k \ge 1$) from \emph{nonnegative-step transient envelopes} ($k \ge 0$, which include $\|J^0\|_2 = \|I\|_2 = 1$) in the Euclidean probability-tangent spectral norm:
+
+\[
+G_H^+(J) := \max_{1 \le k \le H} \|J^k\|_2, \qquad G_{\max}^+(J) := \sup_{k \ge 1} \|J^k\|_2,
+\]
+
+\[
+G_H(J) := \max_{0 \le k \le H} \|J^k\|_2 = \max\big(1, \, G_H^+(J)\big), \qquad G_{\max}(J) := \sup_{k \ge 0} \|J^k\|_2 = \max\big(1, \, G_{\max}^+(J)\big).
+\]
+
+Notice that $G_H^+(J)$ captures genuine one-or-more-step amplification (so a pure scalar contraction $J = 0.5 I$ has $G_H^+(J) = 0.5 < 1$, permitting the tight contractive bound $G_H^+(J_q) \le \kappa_2(S)^{q/2}\rho(J_q)$ in Theorem G8), whereas $G_H(J) \ge 1$ and $G_{\max}(J) \ge 1$ include $k = 0$ (ensuring $\kappa_2(G) \ge G_{\max}(J)^2 \ge 1$ holds unconditionally for all contractive operators in Proposition G3, and coinciding identically with $G_H^+(J)$ and $G_{\max}^+(J)$ whenever amplification exceeds $1$). Across our empirical suites, horizons are applied consistently by protocol:
+
+\begin{itemize}
+  \item \textbf{Strong-margin screening (\texttt{GAME-03A}, and the $\rho < 0.98$ rows of Tables G3--G4 / Figures G6--G7)}: evaluates $G_{80}^+(J_q)$ ($H = 80$, since $0.98^{80} < 0.20$ already captures the transient peak of strong-margin modes), alongside $G_{80}(H_q) \le 1.05$ for Metric-type vs. Coupling-type whitened classification (Figure G2(b));
+  \item \textbf{Unfiltered stable population \& multi-branch audits (\texttt{GAME-03S Stage B}, Table G1, Figures G5 \& G8, and the $\rho < 1$ rows of Tables G3--G4 / Figure G7)}: evaluates $G_{100}^+(J_q)$ ($H = 100$);
+  \item \textbf{Quitting-Game theoretical and Schur/Lyapunov benchmarks (\texttt{GAME-01 / GAME-02})}: evaluates $G_{\max}(J)$ over the full decay trajectory.
+\end{itemize}
+
+In every population and branch-sensitivity analysis, a linearly stable equilibrium ($\rho(J_q) < 1$, or $\rho(J_q) < 0.98$ under strong-margin screening) is classified as \textbf{transiently anomalous} at the stated horizon $H \in \{80, 100\}$ if
+
+\[
+G_H^+(J_q) > 5.0,
+\]
+
+meaning a unit tangent perturbation can grow by more than a factor of five in Euclidean norm (over $25\times$ in quadratic energy) despite asymptotic stability.
+
+Finally, following audit correction \texttt{G-F06}, we enforce a strict conceptual and terminological distinction between two quantities that must never be conflated:
+
+\begin{itemize}
+  \item \textbf{Operational Cohort Indicator (\texttt{semi\_boundary})}: A discrete binary classification of the equilibrium probability vector $p^*$ used to partition contingency tables. In finite normal-form games, $p^*$ is labeled \texttt{semi\_boundary} if at least one player has an action near the boundary while at least one player retains an interior mixed strategy---specifically, $\min_{i,a} p_{ia}^* < 10^{-2}$ alongside at least one player $j$ with $\max_a p_{ja}^* < 1 - 10^{-2}$ (in binary Quitting Games, $\min_i \min(p_i^*, 1-p_i^*) < 10^{-2}$ with heterogeneous interior activity).
+  \item \textbf{Continuous Spectral Saturation Mode (\texttt{saturation mode}, $\lambda_{\min}(S_{\mathrm{tan}})$)}: The smallest eigenvalue $\lambda_{\min}(S_{\mathrm{tan}}) = \min_i \lambda_{\min}(S_i(p_i^*)) \in (0, \frac{1}{2}]$ of the tangent sensitivity operator, which continuously governs both metric conditioning $\kappa_2(S_{\mathrm{tan}}) = \lambda_{\max}(S_{\mathrm{tan}})/\lambda_{\min}(S_{\mathrm{tan}})$ (Section 4) and critical slowing $1 - \rho(J_q)$ (Section 5). An equilibrium can exhibit moderate \texttt{semi\_boundary} saturation ($\min p_{ia}^* \approx 10^{-3}$) with well-resolved IEEE-754 spectral gaps, or deep \texttt{saturation mode} collapse ($\lambda_{\min}(S_{\mathrm{tan}}) < 10^{-13}$) that reaches floating-point precision limits under $q = 2$.
+\end{itemize}
+
+\section{Directed Shear and Metric Distortion}
+
+Before introducing symmetry constraints, we establish how non-normal transient amplification arises in strategic learning dynamics even at well-conditioned interior equilibria, how heterogeneous boundary saturation generically manufactures directed block-shear, and why severe transient growth precludes well-conditioned quadratic Lyapunov certificates.
+
+\subsection{Arbitrary Amplification in Directed-Chain Games (Theorem G1)}
+
+Can a strictly contractive multi-agent QRE with uniform interior strategies and constant spectral radius exhibit arbitrarily large transient amplification? We answer affirmatively via an explicit directed-chain construction.
+
+\begin{manualtheorem}{G1}[Directed-Chain Realizability]
+\emph{Fix player count $n \ge 2$, damping $\alpha \in (0, 1)$, inverse temperature $\beta > 0$, and arbitrary shear gain $L > 0$. There exists an $n$-player discounted Directed-Chain Quitting Game with interior QRE $p^* = (\frac{1}{2}, \dots, \frac{1}{2})^\top \in (0,1)^n$ at which the damped Logit-BR Jacobian ($q = 1$) takes the exact Jordan-shear form}
+\[
+J = r I_n + L N_n, \qquad r = 1 - \alpha \in (0, 1),
+\]
+\emph{where $(N_n)_{i, i+1} = 1$ for $i = 1, \dots, n-1$ and $(N_n)_{ij} = 0$ otherwise ($N_n^n = 0$). Consequently, $p^*$ is exponentially stable with constant spectral radius $\rho(J) = r < 1$ independent of $L$ and $n$, yet its transient amplification satisfies}
+\[
+G_{\max}(J) \ge G_{\max}^+(J) \ge \max_{k \ge n-1} \binom{k}{n-1} r^{k - (n-1)} L^{n-1} \ge L^{n-1},
+\]
+diverging without bound as $L \to \infty$ for any fixed $n \ge 2$, and diverging exponentially as $n \to \infty$ for any fixed $L > 1$.
+\end{manualtheorem}
+
+\begin{proof}[Proof Sketch]
+In an $n$-player binary Quitting Game at $p^* = (\frac{1}{2}, \dots, \frac{1}{2})^\top$, each player's binary sensitivity scalar is $s_i = p_i^*(1 - p_i^*) = \frac{1}{4}$. Assigning player $i \in \{1, \dots, n-1\}$ an expected payoff differential $\Delta g_i(p_{-i}) = \frac{4 L}{\alpha\beta}(p_{i+1} - \frac{1}{2})$ depending solely on downstream neighbor $i+1$, and player $n$ a constant zero differential $\Delta g_n \equiv 0$, ensures $\Delta g_i(p_{-i}^*) = 0$ so $p_i^* = \sigma_\beta(0) = \frac{1}{2}$ is an exact QRE for every $(L, n)$. Differentiating $F(p) = (1-\alpha)p + \alpha \sigma_\beta(\Delta g(p))$ at $p^*$ gives $J = (1-\alpha)I_n + \alpha\beta \operatorname{diag}(\frac{1}{4} \mathbf{1}_n) D\Delta g(p^*) = r I_n + L N_n$. Since $N_n$ is nilpotent of index $n$, the $(1, n)$ entry of $J^k = \sum_{j=0}^{\min(k, n-1)} \binom{k}{j} r^{k-j} L^j N_n^j$ equals $\binom{k}{n-1} r^{k-(n-1)} L^{n-1}$ for all $k \ge n-1$ (and equals $L^{n-1}$ at $k = n-1$), lower-bounding $\|J^k\|_2 \ge |(J^k)_{1,n}|$.
+\end{proof}
+
+In \texttt{GAME-02} (\texttt{janus\_sprint\_02/results/game02\_core.json}), autograd Jacobians on this explicit game family across $n \in \{2, 3, 4, 5\}$ and $L \in \{1, 3, 10, 20\}$ at $r = 0.5084$ match $J = r I_n + L N_n$ to machine precision and confirm $G_{\max}(J) \ge L^{n-1}$ across all 16 tested $(n, L)$ pairs.
+
+\subsection{Saturation Block-Shear Limit and Lyapunov Conditioning (Theorem G2 \& Proposition G3)}
+
+In generic unstructured games without hand-crafted unidirectional payoff graphs, payoff couplings $B_{\mathrm{tan}}$ are bidirectional ($B_{AZ} \neq 0$ and $B_{ZA} \neq 0$). Why, then, do non-normal transient anomalies concentrate overwhelmingly on \texttt{semi\_boundary} equilibria? Fix step size $\alpha \in (0, 1)$ and inverse temperature $\beta > 0$, and partition the tangent coordinates into an \emph{active interior block} $A$ with fixed $S_A \succ 0$ and a \emph{saturated boundary block} $Z$ with $S_Z(\varepsilon) = \varepsilon \bar{S}_Z$ ($\bar{S}_Z \succ 0$ fixed, so $\|S_Z(\varepsilon)\|_2 = O(\varepsilon)$) as $\varepsilon \downarrow 0$.
+
+\begin{manualtheorem}{G2}[Saturation Block-Shear Limit]
+Fix $\alpha \in (0, 1)$, $\beta > 0$, $q \ge 1$, $S_A \succ 0$, and $\bar{S}_Z \succ 0$. Under the active--saturated partition $(A, Z)$ with $S_{\mathrm{tan}}(\varepsilon) = \operatorname{blkdiag}(S_A, \varepsilon \bar{S}_Z)$ and fixed (or uniformly bounded, $\|B_{\mathrm{tan}}\|_2 = O(1)$) coupling $B_{\mathrm{tan}} = \begin{psmallmatrix} B_{AA} & B_{AZ} \\ B_{ZA} & B_{ZZ} \end{psmallmatrix}$, the sensitivity-power Jacobian $J_q(\varepsilon)$ satisfies
+\[
+J_q(\varepsilon) = \begin{pmatrix} I_A - \alpha S_A^{q-1} + \alpha\beta S_A^q B_{AA} & \alpha\beta S_A^q B_{AZ} \\ \alpha\beta \varepsilon^q \bar{S}_Z^q B_{ZA} & I_Z - \alpha \varepsilon^{q-1} \bar{S}_Z^{q-1} + \alpha\beta \varepsilon^q \bar{S}_Z^q B_{ZZ} \end{pmatrix} \xrightarrow{\varepsilon \downarrow 0} \begin{pmatrix} J_{q, AA}(0) & \alpha\beta S_A^q B_{AZ} \\ 0 & (1 - \alpha \mathbf{1}_{\{q=1\}}) I_Z \end{pmatrix}
+\]
+(for fixed $B_{\mathrm{tan}}$; or with $\|J_{q, ZA}(\varepsilon)\|_2 = O(\varepsilon^q) \to 0$ along any uniformly bounded family). Thus, boundary saturation asymmetrically annihilates the feedback block $Z \leftarrow A$ at rate $O(\varepsilon^q)$---breaking potentially destabilizing two-way feedback cycles between $A$ and $Z$---while leaving the forward feed-in block $A \leftarrow Z$ ($\alpha\beta S_A^q B_{AZ} = O(1)$) unattenuated; in particular, whenever $\|B_{AZ}\|_2 \ge c > 0$, the forward shear block remains strictly bounded away from zero ($\|\alpha\beta S_A^q B_{AZ}\|_2 \ge \alpha\beta \lambda_{\min}(S_A)^q c > 0$, i.e., $\Theta(1)$ as $\varepsilon \downarrow 0$).
+\end{manualtheorem}
+
+\begin{proof}[Proof Sketch]
+Multiply the block-diagonal powers $S_{\mathrm{tan}}(\varepsilon)^{q-1} = \operatorname{blkdiag}(S_A^{q-1}, \varepsilon^{q-1}\bar{S}_Z^{q-1})$ and $S_{\mathrm{tan}}(\varepsilon)^q = \operatorname{blkdiag}(S_A^q, \varepsilon^q \bar{S}_Z^q)$ from the left against $B_{\mathrm{tan}}$. Because row-scaling by $S_{\mathrm{tan}}^q$ scales each block row by the \emph{receiving} player's sensitivity, $\|J_{q, ZA}(\varepsilon)\|_2 = \alpha\beta \varepsilon^q \|\bar{S}_Z^q B_{ZA}\|_2 = O(\varepsilon^q) \to 0$, whereas $\|J_{q, AZ}(\varepsilon)\|_2 = \alpha\beta \|S_A^q B_{AZ}\|_2 \ge \alpha\beta \lambda_{\min}(S_A)^q \|B_{AZ}\|_2 \ge \alpha\beta \lambda_{\min}(S_A)^q c > 0$ whenever $\|B_{AZ}\|_2 \ge c > 0$.
+\end{proof}
+
+Whenever $G_{\max}(J) \gg 1$, standard Euclidean descent arguments fail; by classical operator-norm equivalence \citep[cf.][]{trefethen2005spectra}, any quadratic Lyapunov certificate must absorb a commensurate condition-number distortion, which we record as an interpretive lemma:
+
+\begin{manualproposition}{G3}[Interpretive Lemma --- Lyapunov Metric Conditioning Lower Bound]
+Let $J \in \mathbb{R}^{d \times d}$ satisfy $\rho(J) < 1$, and suppose $G \succ 0$ is any symmetric positive definite matrix certifying non-expansiveness in the $G$-norm---that is, $(J^k)^\top G J^k \preceq G$ for all integers $k \ge 0$ (which holds in particular whenever $J^\top G J - G \preceq -I$). Then the Euclidean condition number $\kappa_2(G) = \lambda_{\max}(G)/\lambda_{\min}(G)$ satisfies
+\[
+\kappa_2(G) \ge G_{\max}(J)^2 \ge 1.
+\]
+\end{manualproposition}
+
+\noindent\textit{Proof.} Factor $G = R^\top R$ with $R = G^{1/2} \succ 0$, so $\|R\|_2 \|R^{-1}\|_2 = \sqrt{\kappa_2(G)} \ge 1$. The condition $(J^k)^\top R^\top R J^k \preceq R^\top R$ is equivalent to $\|R J^k R^{-1}\|_2 \le 1$ for every $k \ge 0$ (trivially satisfied with equality at $k = 0$ where $J^0 = I$). By submultiplicativity of the spectral norm,
+
+\[
+\|J^k\|_2 = \|R^{-1} (R J^k R^{-1}) R\|_2 \le \|R^{-1}\|_2 \|R J^k R^{-1}\|_2 \|R\|_2 \le \sqrt{\kappa_2(G)}.
+\]
+
+Taking the supremum over $k \ge 0$ yields $G_{\max}(J) \le \sqrt{\kappa_2(G)}$, and squaring gives $\kappa_2(G) \ge G_{\max}(J)^2 \ge 1$. \hfill$\square$
+
+Empirically, in our preliminary Quitting-Game benchmarks (\texttt{janus\_sprint\_02/results/game02\_core.json}, \texttt{game02\_scale.json}, and \texttt{janus\_sprint\_02\_5/results/g03\_mechanism.json}), across \texttt{21,750} linearly stable equilibria spanning 15 $(n, \gamma)$ conditions, transient anomalies ($G_H^+ > 5$) occur in \texttt{6,327 / 8,261} (\texttt{76.59\%}) of semi-boundary equilibria versus \texttt{9 / 13,489} (\texttt{0.0667\%}) of non-semi-boundary equilibria (uncorrected pooled Risk Ratio $= 1,147.9$, with \texttt{0 / 8,648} non-semi-boundary anomalies for $n \in \{3, 4\}$). On the Sprint 01 Top-1 anomalous equilibrium (\texttt{\#7583}, $G_{\max} = 247.6$), the discrete Lyapunov solution $J^\top G_{\mathrm{Lyap}} J - G_{\mathrm{Lyap}} = -I$ illustrates Proposition G3 with $\kappa_2(G_{\mathrm{Lyap}}) > 6.13 \times 10^4 \approx 247.6^2$, while sequentially zeroing the Real-Schur superdiagonal shear entries monotonically collapses $G_{\max} \to 1$. Moreover, evaluating five nonlinear solvers from identical initial perturbations ($\varepsilon = 10^{-4}$, 80 trajectories across the Top-20 anomalous Quitting-Game equilibria) exposes a \emph{first-order preconditioning trilemma}: damped Logit-BR converges on \texttt{100\%} of trajectories (\texttt{8.59} mean steps) at the cost of up to \texttt{249.85x} nonlinear transient overshoot; Residual Gradient (\texttt{1.0000x} max gain), Extragradient, and Optimistic Gradient stall due to ill-conditioned boundary curvature (\texttt{6.25\%--7.50\%} convergence within 300 steps); whereas second-order \textbf{Adaptive Damped Newton} resolves both stiffness and non-normal shear, achieving \texttt{100\%} convergence in \texttt{1.75} mean steps (\texttt{8.60} residual evaluations) while suppressing median transient amplification to \texttt{1.0000x} (\texttt{1.1212x} mean).
+
+\subsection{Sensitivity-Uniformization Counterfactual and Metric vs. Coupling Shear in Normal-Form Games}
+
+Theorem G2 predicts a striking counterfactual in general normal-form games: if heterogeneous boundary saturation is what stabilizes an asymmetric payoff coupling $B_{\mathrm{tan}}$ while leaving one-way shear intact, then artificially restoring uniform sensitivity across players---while holding the game coupling $B_{\mathrm{tan}}$ fixed---should \emph{re-ignite} the suppressed feedback loops and render the equilibrium linearly unstable ($\rho > 1$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figG2_counterfactual_and_whitened_types.pdf}
+\caption{(G2) Sensitivity Uniformization Counterfactual and Inverse-Free Whitened Shear Decomposition}
+\label{fig:G2}
+\end{figure}
+
+\textbf{Figure G2} (\texttt{figures/figG2\_counterfactual\_and\_whitened\_types.pdf}; backing data in \texttt{tables/figG2\_data.json} from \texttt{GAME-03A}) tests this mechanism directly on normal-form games:
+
+\begin{itemize}
+  \item \textbf{Panel (a) --- Sensitivity Uniformization $S(\lambda)$}: Taking the Top-20 highest-amplification \texttt{independent\_random} equilibria ($\rho < 0.98$) under LBR ($N=20$) and NPG ($N=20$), and all $N=10$ strong-margin anomalous equilibria under SPG, we hold $B_{\mathrm{tan}}$ constant and interpolate the sensitivity operator toward isotropic average sensitivity $\bar{s} = \frac{1}{d_{\mathrm{tan}}}\operatorname{Tr}(S_{\mathrm{tan}})$ via
+\end{itemize}
+
+\[
+S(\lambda) := (1 - \lambda) S_{\mathrm{tan}} + \lambda \bar{s} I_{d_{\mathrm{tan}}}, \qquad \lambda \in \{0, 0.1, 0.25, 0.5, 0.75, 1.0\}.
+\]
+
+At $\lambda = 1.0$, uniformizing sensitivity linearly destabilizes ($\rho(J_q(1)) > 1$) \textbf{\texttt{20 / 20} (\texttt{100.0\%})} of Top-20 equilibria under LBR (mean spectral radius rising from $0.7049 \to 1.7669$; already \texttt{60.0\%} unstable at $\lambda = 0.1$ and \texttt{100.0\%} at $\lambda = 0.25$) and \textbf{\texttt{20 / 20} (\texttt{100.0\%})} under NPG (mean $\rho: 0.8410 \to 1.3867$; \texttt{100.0\%} unstable by $\lambda = 0.5$), as well as \textbf{\texttt{6 / 10} (\texttt{60.0\%})} of the strong-margin anomalous SPG equilibria (mean $\rho: 0.9257 \to 1.0432$). Heterogeneous saturation is therefore an active \emph{stabilizer} of asymmetric multi-agent couplings whose geometric byproduct is non-normal shear.
+
+\begin{itemize}
+  \item \textbf{Panel (b) --- Metric-Type vs. Coupling-Type Decomposition}: Under the effective sensitivity metric $S_{\mathrm{eff}} = S_{\mathrm{tan}}^q$, the similarity transform $H_q = S_{\mathrm{eff}}^{-1/2} J_q S_{\mathrm{eff}}^{1/2} = I - \alpha S_{\mathrm{tan}}^{q-1} + \alpha\beta S_{\mathrm{tan}}^{q/2} B_{\mathrm{tan}} S_{\mathrm{tan}}^{q/2}$ removes pure coordinate-scaling anisotropy between saturated and active players (computed inverse-freely via $S_{\mathrm{tan}}^{(q-1)/2}$ and $S_{\mathrm{tan}}^{q/2}$). Classifying each strong-margin anomalous equilibrium ($G_{80}^+(J_q) > 5, \rho < 0.98$) as \textbf{Metric-type} if $G_{80}(H_q) \le 1.05$ (amplification disappears in the $S_{\mathrm{eff}}$-whitened inner product) and \textbf{Coupling-type} if $G_{80}(H_q) > 1.05$ (genuine whitened non-normal shear persists), Figure G2(b) reveals a sharp structural dichotomy: \textbf{\texttt{100.0\%}} of anomalies in \texttt{common\_payoff} (\texttt{206/206} LBR, \texttt{132/132} NPG), two-player \texttt{potential} (\texttt{12/12} LBR, \texttt{6/6} NPG), and two-player \texttt{zero\_sum} (\texttt{37/37} LBR, \texttt{16/16} NPG, \texttt{18/18} SPG) are purely \textbf{Metric-type}, whereas \texttt{independent\_random} exhibits \textbf{Coupling-type} whitened shear in \textbf{\texttt{31.58\%}} (\texttt{90/285}, LBR), \textbf{\texttt{42.36\%}} (\texttt{97/229}, NPG), and \textbf{\texttt{60.00\%}} (\texttt{6/10}, SPG $\rho < 0.98$) of anomalous equilibria. Section 4 explains this dichotomy analytically.
+\end{itemize}
+
+\section{Symmetry-Protected Metric Geometry (Theorem G8)}
+
+Why do \texttt{common\_payoff}, \texttt{potential}, and ($q=1$) \texttt{zero\_sum} games exhibit zero whitened non-normality despite arbitrarily ill-conditioned sensitivity matrices $S_{\mathrm{tan}}$, and under what exact conditions does game symmetry protect $H_q$ from transient growth?
+
+\subsection{Inverse-Free Whitening and the Exact Normality Commutator}
+
+Let $S \equiv S_{\mathrm{tan}} \succ 0$ and $B \equiv B_{\mathrm{tan}} \in \mathbb{R}^{d_{\mathrm{tan}} \times d_{\mathrm{tan}}}$, and adopt the standard matrix commutator $[X, Y] := X Y - Y X$ throughout. For any $q \ge 1$, define the effective metric $S_{\mathrm{eff}} := S^q \succ 0$. Formally conjugating $J_q = I - \alpha S^{q-1} + \alpha\beta S^q B$ by $S_{\mathrm{eff}}^{1/2} = S^{q/2}$ cancels the negative power $S^{-q/2}$ algebraically against $S^q = S^{q/2} S^{q/2}$ \emph{before} any numerical evaluation, yielding the \textbf{inverse-free sensitivity-whitened operator}
+
+\[
+H_q := S^{-q/2} J_q S^{q/2} = \underbrace{\big(I - \alpha S^{q-1}\big)}_{=: A_q} + \underbrace{\alpha\beta S^{q/2} B S^{q/2}}_{=: C_q},
+\]
+
+which is termed \emph{inverse-free} because its right-hand expression $I - \alpha S^{q-1} + \alpha\beta S^{q/2} B S^{q/2}$ requires only nonnegative matrix powers ($S^{q-1}$ and $S^{q/2}$) and remains numerically exact even when $\kappa_2(S) \ge 10^{12}$ makes explicit numerical inversion of $S^{q/2}$ ill-conditioned. Because $S \succ 0$ is symmetric, $A_q = A_q^\top$ is always symmetric, whereas $C_q^\top = \alpha\beta S^{q/2} B^\top S^{q/2}$ inherits the symmetry or skew-symmetry of $B$. Expanding the self-commutator $[H_q, H_q^\top] = H_q H_q^\top - H_q^\top H_q$ using $[A_q, A_q] = 0$ gives
+
+\[
+[H_q, H_q^\top] = [A_q + C_q, A_q + C_q^\top] = [A_q, C_q^\top - C_q] + [C_q, C_q^\top].
+\]
+
+In particular, whenever $B$ is either symmetric ($B^\top = B \implies C_q^\top = C_q$) or skew-symmetric ($B^\top = -B \implies C_q^\top = -C_q$), the quadratic term $[C_q, C_q^\top] = \pm [C_q, C_q] = 0$ vanishes identically, reducing normality $[H_q, H_q^\top] = 0$ to the necessary and sufficient commutator condition $[A_q, C_q] = 0$ (see Appendix B for the general mixed-symmetry decomposition):
+
+\begin{itemize}
+  \item If $B = B^\top$, then $C_q^\top - C_q = 0$, so $[H_q, H_q^\top] = 0$ \textbf{identically for all $q \ge 1$} ($H_q$ is symmetric).
+  \item If $B = -B^\top$, then $C_q^\top - C_q = -2 C_q$ and $[A_q, C_q] = [I - \alpha S^{q-1}, \alpha\beta S^{q/2} B S^{q/2}] = -\alpha^2\beta [S^{q-1}, S^{q/2} B S^{q/2}]$, so
+\end{itemize}
+
+\[
+[H_q, H_q^\top] = -2 [A_q, C_q] = +2 \alpha^2 \beta \big[S^{q-1}, \, S^{q/2} B S^{q/2}\big].
+\]
+
+At $q = 1$, $S^{q-1} = S^0 = I$ commutes with every matrix, forcing $[H_1, H_1^\top] = 0$ for \emph{every} heterogeneous sensitivity profile $S \succ 0$. By contrast, for \textbf{SPG ($q = 2$, or any $q > 1$)} under skew-symmetric coupling $B = -B^\top$ (as in any two-player zero-sum game), $S^{q-1} = \operatorname{blkdiag}(S_1^{q-1}, \dots, S_n^{q-1})$ is non-scalar whenever players have heterogeneous sensitivities ($S_1 \neq S_2$), so the $(1, 2)$ player block of the commutator,
+
+\[
+\big(\big[S^{q-1}, \, S^{q/2} B S^{q/2}\big]\big)_{12} = S_1^{q-1} \big(S_1^{q/2} B_{12} S_2^{q/2}\big) - \big(S_1^{q/2} B_{12} S_2^{q/2}\big) S_2^{q-1},
+\]
+
+is generically nonzero whenever $B_{12} \neq 0$---meaning \textbf{Euclidean Softmax PG generically breaks whitened normality in skew-symmetric (e.g., two-player zero-sum) games under heterogeneous saturation}.
+
+\subsection{Statement and Complete Proof of Theorem G8}
+
+\begin{manualtheorem}{G8}[Symmetry-Protected Metric Contractivity]
+Let $S \succ 0$, $\alpha, \beta > 0$, $q \ge 1$, and $J_q = I - \alpha S^{q-1} + \alpha\beta S^q B$ with whitened operator $H_q = S^{-q/2} J_q S^{q/2} = A_q + C_q$. Suppose one of the following three symmetry hypotheses on $B$ holds:
+\begin{itemize}
+  \item \textbf{Case A (Symmetric Coupling, Arbitrary $q \ge 1$)}: $B = B^\top$ (realized in \texttt{common\_payoff} and exact \texttt{potential} games);
+  \item \textbf{Case B (Skew-Symmetric Coupling at $q = 1$)}: $B = -B^\top$ and $q = 1$ (realized in two-player \texttt{zero\_sum} games under LBR/NPG);
+  \item \textbf{Case C (Commuting Skew-Symmetric Coupling for $q > 1$)}: $B = -B^\top$, $q > 1$, and $[S^{q-1}, S^{q/2} B S^{q/2}] = 0$.
+\end{itemize}
+Then:
+\begin{enumerate}
+  \item \emph{(Exact Whitened Normality)} $H_q$ is a normal operator: $[H_q, H_q^\top] = 0$, so $\|H_q^k\|_2 = \rho(H_q)^k = \rho(J_q)^k$ for every integer $k \ge 1$.
+  \item \emph{(Non-Expansiveness and Contraction in the $S^{-q}$-Metric)} In the weighted Euclidean norm $\|x\|_{S^{-q}} := \|S^{-q/2} x\|_2$, $\|J_q^k x\|_{S^{-q}} \le \rho(J_q)^k \|x\|_{S^{-q}}$ holds for all $k \ge 1$ and $x \in \mathbb{R}^{d_{\mathrm{tan}}}$. In particular, $J_q$ is \textbf{non-expansive} at every step whenever $\rho(J_q) \le 1$, and \textbf{strictly contractive} whenever $\rho(J_q) < 1$.
+  \item \emph{(Euclidean Transient Amplification Bound)} In standard Euclidean tangent coordinates, for every $k \ge 1$ and every horizon $H \ge 1$ (assuming $\rho(J_q) \le 1$ for the final inequality),
+\end{enumerate}
+\[
+\|J_q^k\|_2 \le \kappa_2(S)^{q/2} \rho(J_q)^k, \qquad G_H^+(J_q) \le \kappa_2(S)^{q/2} \rho(J_q).
+\]
+\end{manualtheorem}
+
+\noindent\textit{Proof.} First, we verify $[H_q, H_q^\top] = 0$ in each case. In \textbf{Case A} ($B = B^\top$), since $S^{q/2}$ and $S^{q-1}$ are symmetric, $C_q^\top = \alpha\beta (S^{q/2})^\top B^\top (S^{q/2})^\top = \alpha\beta S^{q/2} B S^{q/2} = C_q$ and $A_q^\top = A_q$, so $H_q^\top = H_q$ is symmetric and hence normal ($[H_q, H_q^\top] = H_q^2 - H_q^2 = 0$). In \textbf{Case B} ($B = -B^\top, q = 1$), $A_1 = (1 - \alpha) I$ is a real scalar multiple of the identity and $C_1^\top = -C_1$ is skew-symmetric; thus $H_1 = (1-\alpha)I + C_1$ satisfies $H_1 H_1^\top = ((1-\alpha)I + C_1)((1-\alpha)I - C_1) = (1-\alpha)^2 I - C_1^2 = H_1^\top H_1$, so $[H_1, H_1^\top] = 0$. In \textbf{Case C} ($B = -B^\top, q > 1$), $A_q^\top = A_q$ and $C_q^\top = -C_q$, so under $[X, Y] = XY - YX$,
+
+\[
+[H_q, H_q^\top] = (A_q + C_q)(A_q - C_q) - (A_q - C_q)(A_q + C_q) = -2 [A_q, C_q] = +2\alpha^2\beta \big[S^{q-1}, \, S^{q/2} B S^{q/2}\big] = 0
+\]
+
+by the commutation hypothesis.
+
+Because $H_q$ is normal over $\mathbb{R}$, it is unitarily diagonalizable over $\mathbb{C}$: $H_q = U \Lambda U^*$ with $U^* U = I$ and $\Lambda = \operatorname{diag}(\lambda_1, \dots, \lambda_d)$. Similarity invariance of the spectrum gives $\rho(H_q) = \max_j |\lambda_j| = \rho(J_q)$, and unitary invariance of the spectral 2-norm gives $\|H_q^k\|_2 = \|U \Lambda^k U^*\|_2 = \max_j |\lambda_j|^k = \rho(J_q)^k$ for all $k \ge 1$, proving (1).
+
+For (2), note that $J_q = S^{q/2} H_q S^{-q/2}$ implies $J_q^k = S^{q/2} H_q^k S^{-q/2}$ for all $k \ge 1$. Hence for any $x \in \mathbb{R}^{d_{\mathrm{tan}}}$,
+
+\[
+\|J_q^k x\|_{S^{-q}} = \|S^{-q/2} J_q^k x\|_2 = \|H_q^k (S^{-q/2} x)\|_2 \le \|H_q^k\|_2 \|S^{-q/2} x\|_2 = \rho(J_q)^k \|x\|_{S^{-q}}.
+\]
+
+For (3), applying submultiplicativity of the Euclidean spectral norm to $J_q^k = S^{q/2} H_q^k S^{-q/2}$ yields
+
+\[
+\|J_q^k\|_2 \le \|S^{q/2}\|_2 \, \|H_q^k\|_2 \, \|S^{-q/2}\|_2 = \lambda_{\max}(S)^{q/2} \, \rho(J_q)^k \, \lambda_{\min}(S)^{-q/2} = \kappa_2(S)^{q/2} \rho(J_q)^k.
+\]
+
+When $\rho(J_q) \le 1$, $\max_{1 \le k \le H} \rho(J_q)^k = \rho(J_q)$ (attained at $k = 1$), so $G_H^+(J_q) = \max_{1 \le k \le H} \|J_q^k\|_2 \le \kappa_2(S)^{q/2} \rho(J_q)$. \hfill$\square$
+
+\subsection{Exact Verification Scope and Metric Bound Utilization (\texttt{302 / 734} Conditions)}
+
+To assess tightness of Theorem G8, we define the \textbf{Metric Bound Utilization}
+
+\[
+\mathcal{U}_{\mathrm{metric}}(J_q) := \frac{G_H^+(J_q)}{\kappa_2(S)^{q/2} \rho(J_q)} \in (0, 1].
+\]
+
+Following audit correction \texttt{G-F01}, we report the exact domain over which Theorem G8 applies and was numerically verified in \texttt{GAME-03S Stage A} (\texttt{janus\_sprint\_03/results/game03s\_stageA\_exponent.json}, \textbf{Table G2}):
+
+\begin{itemize}
+  \item Across the entire Stage A suite, \textbf{734 total conditions} were evaluated, comprising \textbf{720 base grid conditions} ($5\text{ powers } q \in \{1.0, 1.25, 1.5, 1.75, 2.0\} \times 8\text{ saturation scales } \varepsilon \in [10^{-12}, 10^{-2}] \times 6\text{ dimensions } (n,m) \in \{2,3,4\}\times\{2,3\} \times 3\text{ coupling classes } \{\text{symmetric}, \text{skew\_symmetric}, \text{general\_asymmetric}\}$) plus \textbf{14 high-gain tightness stress-test conditions} (generated from 18 candidate configurations across $2\text{ couplings } \{\text{symmetric}, \text{skew\_symmetric}\} \times 3\text{ scales } \varepsilon \in \{10^{-3}, 10^{-5}, 10^{-7}\} \times 3\text{ gains } \beta \in \{20, 80, 300\}$ at $q = 1.0, n = 2, m = 2$, of which 4 symmetric $\beta \in \{80, 300\}$ candidates exceeded or failed the pre-registered stability-margin filter $1 - \rho(J_1) > 10^{-6}$ and were excluded before contractive bound evaluation).
+  \item Out of these 734 evaluated conditions, \textbf{exactly 302 conditions} satisfy the analytical normality hypothesis of Theorem G8: \textbf{288 base conditions} (\texttt{240} \texttt{symmetric} conditions across all five values of $q$, plus \texttt{48} \texttt{skew\_symmetric} conditions at $q = 1.0$) together with all \textbf{14 high-gain stress-test conditions} ($q = 1.0$, \texttt{symmetric} and \texttt{skew\_symmetric}). The remaining $720 - 288 = 432$ base conditions (\texttt{192} \texttt{skew\_symmetric} with $q \in \{1.25, 1.5, 1.75, 2.0\}$ and \texttt{240} \texttt{general\_asymmetric}) intentionally lie outside Theorem G8's hypothesis where $[H_q, H_q^\top] \neq 0$.
+  \item Across all \textbf{302} Theorem G8 conditions, the empirical Frobenius commutator norm satisfies $\|[H_q, H_q^\top]\|_F \le 5.64 \times 10^{-17}$ (\texttt{symmetric} max $5.64 \times 10^{-17}$, \texttt{skew\_symmetric} $q=1$ max $5.56 \times 10^{-17}$), the upper-bound violation $\max(0, G_H^+(J_q) - \kappa_2(S)^{q/2}\rho(J_q))$ is identically \textbf{\texttt{0.0}}, and the high-gain stress tests confirm substantial non-vacuous utilization up to $\mathcal{U}_{\mathrm{metric}} = \mathbf{0.6883}$ (with $G_{80}^+(J_1)$ exceeding $20$ to $200$ while remaining strictly bounded by $\sqrt{\kappa_2(S)}\rho(J_1)$).
+\end{itemize}
+
+\section{Saturation-Induced Critical Slowing (Theorems G9 \& G10)}
+
+While Section 3 showed that boundary saturation can stabilize asymmetric couplings at the cost of directed shear, changing the sensitivity exponent from $q = 1$ (LBR/NPG) to $q = 2$ (SPG) alters asymptotic relaxation rates by orders of magnitude. We now establish the exact analytical scaling law governing saturation-induced critical slowing and validate it independently against 60-digit arbitrary-precision arithmetic.
+
+\subsection{Analytical Statement and Complete Proofs of Theorems G9 and G10}
+
+Consider a family of equilibria indexed by saturation parameter $\varepsilon \in (0, \varepsilon_0]$ under a non-trivial active--saturated tangent partition $\mathbb{R}^{d_{\mathrm{tan}}} = \mathbb{R}^{d_A} \oplus \mathbb{R}^{d_Z}$ ($d_A \ge 1, d_Z \ge 1$), where
+
+\[
+S_\varepsilon = \begin{pmatrix} S_A & 0 \\ 0 & \varepsilon S_Z \end{pmatrix}, \qquad S_A \succ 0, \quad S_Z \succ 0 \quad (\text{independent of }\varepsilon),
+\]
+
+and $B = \begin{psmallmatrix} B_{AA} & B_{AZ} \\ B_{ZA} & B_{ZZ} \end{psmallmatrix}$ is fixed and bounded (as realized exactly on pairwise-additive normal-form games via manufactured QREs; Section 5.2, with smooth $O(\varepsilon)$-drifting $(S_A(\varepsilon), S_Z(\varepsilon), B(\varepsilon))$ treated in Remark 5.1 and Appendix B). Assume $\alpha \in (0, 1)$ and suppose the active subsystem at $\varepsilon = 0$,
+
+\[
+J_{q, AA}(0) := I_A - \alpha S_A^{q-1} + \alpha\beta S_A^q B_{AA},
+\]
+
+is uniformly spectrally stable (referred to below as \emph{uniformly contractive} in the asymptotic spectral-margin sense, meaning $\mu_A := 1 - \rho(J_{q, AA}(0)) > 0$, rather than one-step Euclidean norm contraction $\|J_{q, AA}(0)\|_2 < 1$), and that for $q = 1$ we have $\alpha \in (0, 1)$.
+
+\begin{manualtheorem}{G9}[Saturation-Induced Neutral Modes for $q > 1$ vs. Uniform Gap for $q = 1$]
+Under the above active--saturated setting:
+\begin{enumerate}
+  \item If $q = 1$, then $\lim_{\varepsilon \downarrow 0} \rho(J_1(\varepsilon)) = \max\big(\rho(J_{1, AA}(0)), \, 1 - \alpha\big) \le 1 - \min(\mu_A, \alpha) < 1$. Hence the spectral gap $1 - \rho(J_1(\varepsilon))$ remains uniformly bounded away from zero as $\varepsilon \downarrow 0$ (critical slowing exponent $b = 0$).
+  \item If $q > 1$, then exactly $d_Z$ eigenvalues of $J_q(\varepsilon)$ converge to $1$ as $\varepsilon \downarrow 0$, while the remaining $d_A$ eigenvalues converge to the spectrum of $J_{q, AA}(0)$. In particular, $\lim_{\varepsilon \downarrow 0} \rho(J_q(\varepsilon)) = 1$.
+\end{enumerate}
+\end{manualtheorem}
+
+\noindent\textit{Proof.} By Theorem G2, as $\varepsilon \downarrow 0$, $J_q(\varepsilon)$ converges in norm to the upper block-triangular limit
+
+\[
+J_q(0^+) = \begin{pmatrix} J_{q, AA}(0) & \alpha\beta S_A^q B_{AZ} \\ 0 & (1 - \alpha \mathbf{1}_{\{q=1\}}) I_Z \end{pmatrix},
+\]
+
+whose spectrum (counted with algebraic multiplicity) is the multiset union $\operatorname{spec}(J_{q, AA}(0)) \uplus \{1 - \alpha \mathbf{1}_{\{q=1\}}\}^{(d_Z)}$ (which is disjoint from $\operatorname{spec}(J_{q, AA}(0))$ whenever $q > 1$, since $|\lambda| \le 1 - \mu_A < 1$ on $\operatorname{spec}(J_{q, AA}(0))$, while at $q = 1$ an accidental overlap with $1 - \alpha$ merely sums algebraic multiplicities without altering $\max(\rho(J_{1, AA}(0)), 1 - \alpha) \le 1 - \min(\mu_A, \alpha)$). By continuity of eigenvalues with respect to matrix entries, as $\varepsilon \downarrow 0$, $d_A$ eigenvalues of $J_q(\varepsilon)$ converge to $\operatorname{spec}(J_{q, AA}(0))$ (all inside $\{|z| \le 1 - \mu_A\}$) and $d_Z$ eigenvalues converge to $1 - \alpha$ when $q = 1$ or to $1$ when $q > 1$. Both claims follow immediately. \hfill$\square$
+
+To determine the \emph{exact rate and leading prefactor} at which the $d_Z$ near-neutral eigenvalues approach $1$ for any real $q > 1$, direct perturbation of $J_q(\varepsilon)$ is inconvenient because its upper-right block $\alpha\beta S_A^q B_{AZ}$ is $O(1)$ (and $\Theta(1)$ whenever $B_{AZ} \neq 0$). The key analytical step is to pass to the inverse-free whitened relaxation operator $\widetilde{L}_q(\varepsilon)$, which \emph{symmetrically balances} the off-diagonal coupling to $O(\varepsilon^{q/2})$ on both sides.
+
+\begin{manualtheorem}{G10}[Saturation-Induced Critical Slowing Law]
+Under the hypotheses of Theorem G9 (with fixed $\alpha \in (0, 1)$, fixed $\beta > 0$, fixed $S_A, S_Z \succ 0$, and fixed bounded $B$), suppose $q > 1$ is any real exponent (and take $0 < \varepsilon \ll 1$ small enough that $\varepsilon \lambda_{\max}(S_Z) < \lambda_{\min}(S_A)$, so $\lambda_{\min}(S_\varepsilon) = \varepsilon \lambda_{\min}(S_Z)$). Then as $\varepsilon \downarrow 0$, the spectral gap satisfies the exact asymptotic expansion
+\[
+1 - \rho\big(J_q(\varepsilon)\big) = \alpha \lambda_{\min}(S_Z)^{q-1} \varepsilon^{q-1} + O(\varepsilon^q),
+\]
+so the critical slowing exponent is $b = q - 1$, and the normalized spectral gap converges to the step-size constant $\alpha$ (universal within the stated block-saturation assumptions):
+\[
+\lim_{\varepsilon \downarrow 0} \frac{1 - \rho\big(J_q(\varepsilon)\big)}{\lambda_{\min}(S_\varepsilon)^{q-1}} = \alpha.
+\]
+\end{manualtheorem}
+
+\noindent\textit{Proof.} Since $S_\varepsilon \succ 0$, $J_q(\varepsilon)$ is similar to $H_q(\varepsilon) = S_\varepsilon^{-q/2} J_q(\varepsilon) S_\varepsilon^{q/2} = I - \alpha \widetilde{L}_q(\varepsilon)$, where the \textbf{balanced relaxation operator} is
+
+\[
+\widetilde{L}_q(\varepsilon) := S_\varepsilon^{q-1} - \beta S_\varepsilon^{q/2} B S_\varepsilon^{q/2} = \begin{pmatrix} \widetilde{L}_{AA} & \widetilde{L}_{AZ}(\varepsilon) \\ \widetilde{L}_{ZA}(\varepsilon) & \widetilde{L}_{ZZ}(\varepsilon) \end{pmatrix},
+\]
+
+with block components
+
+\[
+\widetilde{L}_{AA} = S_A^{q-1} - \beta S_A^{q/2} B_{AA} S_A^{q/2}, \qquad \widetilde{L}_{AZ}(\varepsilon) = -\beta \varepsilon^{q/2} S_A^{q/2} B_{AZ} S_Z^{q/2},
+\]
+
+\[
+\widetilde{L}_{ZA}(\varepsilon) = -\beta \varepsilon^{q/2} S_Z^{q/2} B_{ZA} S_A^{q/2}, \qquad \widetilde{L}_{ZZ}(\varepsilon) = \varepsilon^{q-1} S_Z^{q-1} - \beta \varepsilon^q S_Z^{q/2} B_{ZZ} S_Z^{q/2}.
+\]
+
+Every eigenvalue $\nu$ of $J_q(\varepsilon)$ corresponds bijectively to an eigenvalue $\mu$ of $\widetilde{L}_q(\varepsilon)$ via $\nu = 1 - \alpha \mu$. By Theorem G9, $\widetilde{L}_{AA}$ is fixed and nonsingular ($0 \notin \operatorname{spec}(\widetilde{L}_{AA})$, since $|\nu| \le 1 - \mu_A < 1$ on $\operatorname{spec}(J_{q, AA}(0))$), and as $\varepsilon \downarrow 0$ the spectrum of $\widetilde{L}_q(\varepsilon)$ separates into $d_A$ active eigenvalues bounded uniformly away from $0$ and $d_Z$ near-zero eigenvalues satisfying $\mu = o(1)$.
+
+\textbf{Step 1 (Non-Circular $O(\varepsilon^{q-1})$ Bound on All Near-Zero Eigenvalues).} Fix $\delta_0 := \frac{1}{2} \|\widetilde{L}_{AA}^{-1}\|_2^{-1} > 0$. By standard Neumann-series resolvent bounds, for every complex $\mu \in \mathbb{C}$ satisfying $|\mu| \le \delta_0$, the matrix $\widetilde{L}_{AA} - \mu I_A$ is invertible with uniform bound $\|(\widetilde{L}_{AA} - \mu I_A)^{-1}\|_2 \le 2 \|\widetilde{L}_{AA}^{-1}\|_2 =: C_A < \infty$. Because the $d_Z$ near-zero eigenvalues of $\widetilde{L}_q(\varepsilon)$ satisfy $\mu(\varepsilon) = o(1)$, there exists $\varepsilon_1 > 0$ such that every near-zero eigenvalue obeys $|\mu(\varepsilon)| \le \delta_0$ for all $\varepsilon \in (0, \varepsilon_1]$. By block determinant factorization, any $\mu \in \{|\mu| \le \delta_0\}$ is an eigenvalue of $\widetilde{L}_q(\varepsilon)$ if and only if $\det\big(\mathcal{M}_Z(\mu, \varepsilon) - \mu I_Z\big) = 0$, where the saturated Schur complement is
+
+\[
+\mathcal{M}_Z(\mu, \varepsilon) := \widetilde{L}_{ZZ}(\varepsilon) - \widetilde{L}_{ZA}(\varepsilon) \big(\widetilde{L}_{AA} - \mu I_A\big)^{-1} \widetilde{L}_{AZ}(\varepsilon).
+\]
+
+Using \emph{only} $|\mu| \le \delta_0$ (without assuming any rate in $\varepsilon$), the uniform resolvent bound $\|(\widetilde{L}_{AA} - \mu I_A)^{-1}\|_2 \le C_A$ together with $\|\widetilde{L}_{ZA}(\varepsilon)\|_2 = O(\varepsilon^{q/2})$ and $\|\widetilde{L}_{AZ}(\varepsilon)\|_2 = O(\varepsilon^{q/2})$ yields
+
+\[
+\big\|\widetilde{L}_{ZA}(\varepsilon) \big(\widetilde{L}_{AA} - \mu I_A\big)^{-1} \widetilde{L}_{AZ}(\varepsilon)\big\|_2 \le C_A \|\widetilde{L}_{ZA}(\varepsilon)\|_2 \|\widetilde{L}_{AZ}(\varepsilon)\|_2 = C_2 \varepsilon^q,
+\]
+
+while $\|\widetilde{L}_{ZZ}(\varepsilon)\|_2 \le \varepsilon^{q-1} \|S_Z^{q-1}\|_2 + C_3 \varepsilon^q$. Notice that for \emph{every} real exponent $q > 1$ (both integer and fractional), the ratio between the remainder $\varepsilon^q$ and the leading scale $\varepsilon^{q-1}$ is $\varepsilon^q / \varepsilon^{q-1} = \varepsilon = O(\varepsilon)$. Since any near-zero eigenvalue $\mu(\varepsilon)$ of $\widetilde{L}_q(\varepsilon)$ is an eigenvalue of $\mathcal{M}_Z(\mu(\varepsilon), \varepsilon)$, we obtain non-circularly
+
+\[
+|\mu(\varepsilon)| \le \big\|\mathcal{M}_Z(\mu(\varepsilon), \varepsilon)\big\|_2 \le \varepsilon^{q-1} \|S_Z^{q-1}\|_2 + (C_2 + C_3) \varepsilon^q = O(\varepsilon^{q-1}).
+\]
+
+\textbf{Step 2 (Rescaled Rouch\'{e} Multiplicity Preservation and Symmetric Bauer--Fike Perturbation).} Now set $R_0 := 2 \|S_Z^{q-1}\|_2$ and shrink $\varepsilon_1 > 0$ if necessary so that $\varepsilon_1^{q-1} R_0 \le \delta_0$ and $(C_2 + C_3)\varepsilon_1 < \frac{1}{2}\|S_Z^{q-1}\|_2$. Rescaling $\mu = \varepsilon^{q-1} \widehat{\mu}$ on the closed disk $|\widehat{\mu}| \le R_0$, every near-zero eigenvalue of $\widetilde{L}_q(\varepsilon)$ lies inside $|\widehat{\mu}| < R_0$ and corresponds to a zero of
+
+\[
+f_\varepsilon(\widehat{\mu}) := \det\Big(S_Z^{q-1} + \varepsilon E_Z(\varepsilon, \widehat{\mu}) - \widehat{\mu} I_Z\Big),
+\]
+
+where $E_Z(\varepsilon, \widehat{\mu}) := -\beta S_Z^{q/2} B_{ZZ} S_Z^{q/2} - \beta^2 S_Z^{q/2} B_{ZA} S_A^{q/2} (\widetilde{L}_{AA} - \varepsilon^{q-1}\widehat{\mu} I_A)^{-1} S_A^{q/2} B_{AZ} S_Z^{q/2}$. Crucially, we require \textbf{no analyticity with respect to $\varepsilon$ at $\varepsilon = 0$} (avoiding branch-point issues for non-integer $q \in (1, 2)$): for each fixed $\varepsilon \in (0, \varepsilon_1]$, the map $\widehat{\mu} \mapsto E_Z(\varepsilon, \widehat{\mu})$---and hence $f_\varepsilon(\widehat{\mu})$---is \textbf{holomorphic in $\widehat{\mu}$} on $\{|\widehat{\mu}| < R_0\}$ (since $\varepsilon^{q-1}|\widehat{\mu}| < \delta_0$), with uniform bound $\sup_{\varepsilon \in (0, \varepsilon_1], |\widehat{\mu}| \le R_0} \|E_Z(\varepsilon, \widehat{\mu})\|_2 \le C < \infty$. Therefore, $f_\varepsilon(\widehat{\mu}) \to f_0(\widehat{\mu}) := \det(S_Z^{q-1} - \widehat{\mu} I_Z)$ uniformly on $\{|\widehat{\mu}| \le R_0\}$ as $\varepsilon \downarrow 0$ \citep[cf.][]{kato1995perturbation}. Surrounding each distinct eigenvalue $\xi_m$ of $S_Z^{q-1}$ (algebraic multiplicity $k_m$, $\sum_m k_m = d_Z$) by a fixed disjoint circle $\Gamma_m \subset \{|\widehat{\mu}| < R_0\}$ on which $\inf_{\widehat{\mu} \in \Gamma_m} |f_0(\widehat{\mu})| > 0$, Rouch\'{e}'s theorem guarantees that for all sufficiently small $\varepsilon > 0$, $f_\varepsilon$ has exactly $k_m$ zeros (counted with multiplicity) inside $\Gamma_m$, accounting for all $d_Z$ near-zero eigenvalues. Moreover, each zero $\widehat{\mu}_j(\varepsilon)$ of $f_\varepsilon$ is an eigenvalue of the perturbed matrix $S_Z^{q-1} + \varepsilon E_Z(\varepsilon, \widehat{\mu}_j(\varepsilon))$; because $S_Z^{q-1} \succ 0$ is real symmetric (unitarily diagonalizable, eigenvector condition number $1$), the Bauer--Fike theorem \citep{bauer1960norms} gives $\operatorname{dist}\big(\widehat{\mu}_j(\varepsilon), \operatorname{spec}(S_Z^{q-1})\big) \le \varepsilon \|E_Z(\varepsilon, \widehat{\mu}_j(\varepsilon))\|_2 \le C \varepsilon$. Ordering the $d_Z$ zeros with the eigenvalues $0 < \lambda_{\min}(S_Z) = \lambda_1(S_Z) \le \dots \le \lambda_{d_Z}(S_Z)$ yields
+
+\[
+\mu_j(\varepsilon) = \varepsilon^{q-1} \lambda_j(S_Z)^{q-1} + O(\varepsilon^q), \qquad j = 1, \dots, d_Z.
+\]
+
+Substituting $\nu_j(\varepsilon) = 1 - \alpha \mu_j(\varepsilon)$ (and noting that $\operatorname{Im}\mu_j(\varepsilon) = O(\varepsilon^q)$ contributes $O(\varepsilon^{2q}) = o(\varepsilon^q)$ to $|\nu_j(\varepsilon)| = \sqrt{(\operatorname{Re}\nu_j)^2 + (\operatorname{Im}\nu_j)^2}$) gives
+
+\[
+\big|\nu_j(\varepsilon)\big| = 1 - \alpha \lambda_j(S_Z)^{q-1} \varepsilon^{q-1} + O(\varepsilon^q), \qquad j = 1, \dots, d_Z.
+\]
+
+For small $\varepsilon > 0$, all $d_Z$ values $|\nu_j(\varepsilon)| = 1 - O(\varepsilon^{q-1})$ strictly exceed $\max_{i \in A} |\nu_i(\varepsilon)| \le 1 - \frac{1}{2}\mu_A$, and the maximum over $j \in \{1, \dots, d_Z\}$ is attained at $\lambda_1(S_Z) = \lambda_{\min}(S_Z)$:
+
+\[
+\rho\big(J_q(\varepsilon)\big) = \max_{1 \le j \le d_Z} |\nu_j(\varepsilon)| = 1 - \alpha \lambda_{\min}(S_Z)^{q-1} \varepsilon^{q-1} + O(\varepsilon^q),
+\]
+
+which rearranges to $1 - \rho(J_q(\varepsilon)) = \alpha \lambda_{\min}(S_Z)^{q-1} \varepsilon^{q-1} + O(\varepsilon^q)$. Finally, since $\lambda_{\min}(S_\varepsilon) = \varepsilon \lambda_{\min}(S_Z)$ for all $\varepsilon < \lambda_{\min}(S_A)/\lambda_{\max}(S_Z)$, dividing by $\lambda_{\min}(S_\varepsilon)^{q-1} = \varepsilon^{q-1}\lambda_{\min}(S_Z)^{q-1}$ gives
+
+\[
+\frac{1 - \rho(J_q(\varepsilon))}{\lambda_{\min}(S_\varepsilon)^{q-1}} = \alpha + O(\varepsilon) \xrightarrow{\varepsilon \downarrow 0} \alpha.
+\tag*{$\square$}
+\]
+
+\begin{manualremark}{5.1}[Generalization to Smooth $O(\varepsilon)$ Equilibrium Drift Under Bounded $\beta B$]
+At \textbf{fixed} inverse temperature $\beta > 0$ (or along any curve where $\sup_{\varepsilon \in (0, \varepsilon_0]} \|\beta(\varepsilon) B(\varepsilon)\|_2 \le M < \infty$ remains uniformly bounded---excluding unbounded $\beta \to \infty$ limits where $\beta B$ diverges), suppose the limiting active subsystem remains uniformly spectrally stable ($\rho(J_{q, AA}(0)) \le 1 - \mu_A < 1$, which implies $0 \notin \operatorname{spec}(\widetilde{L}_{AA}(0))$ and hence uniform active-block resolvent boundedness $\|(\widetilde{L}_{AA}(\varepsilon) - \mu I_A)^{-1}\|_2 \le C_A < \infty$ for all sufficiently small $\varepsilon \in (0, \varepsilon_1]$ and $|\mu| \le \delta_0$). Under these hypotheses, varying unilateral payoff offsets causes the active sensitivity block, normalized saturated block, and multilinear payoff Jacobian along a smooth QRE curve $p^*(\varepsilon)$ to drift as $S_A(\varepsilon) = S_A(0) + O(\varepsilon)$, $\varepsilon^{-1} S_Z(\varepsilon) = S_Z(0) + O(\varepsilon)$ (since $\Sigma_{i;a,a} = \varepsilon(1-\varepsilon) = \varepsilon - \varepsilon^2$), and $B(\varepsilon) = B(0) + O(\varepsilon)$. Because $(S_Z(0) + O(\varepsilon))^{q-1} = S_Z(0)^{q-1} + O(\varepsilon)$ adds another uniformly bounded $O(\varepsilon)$ term inside $S_Z(0)^{q-1} + \varepsilon \widetilde{E}_Z(\varepsilon, \widehat{\mu})$, \emph{both} the $O(\varepsilon^q)$ remainder in $1 - \rho(J_q(\varepsilon)) = \alpha \lambda_{\min}(S_Z(0))^{q-1}\varepsilon^{q-1} + O(\varepsilon^q)$ and the normalized limit $\lim_{\varepsilon \downarrow 0}(1-\rho)/\lambda_{\min}(S_\varepsilon)^{q-1} = \alpha$ remain completely unchanged (see Appendix B.2).
+\end{manualremark}
+
+\subsection{Numerical Confirmation and 60-Digit Arbitrary-Precision Cross-Check (\texttt{GAME-03S Stage A})}
+
+We maintain a strict methodological separation between the analytical proofs of Theorems G8--G10 above and their numerical verification in \texttt{GAME-03S Stage A} (\texttt{janus\_sprint\_03/results/game03s\_stageA\_exponent.json}, \textbf{Figure G3}, \textbf{Table G2}), whose purpose is to confirm absence of algebraic/coding errors and to benchmark floating-point gap evaluation down to $\varepsilon = 10^{-12}$.
+
+In pairwise-additive normal-form games ($g_{ia}(p_{-i}) = \sum_{j \neq i} (W^{(ij)} p_j)_a$), the expected-payoff differential $Dg(p)$---and hence $B_{\mathrm{tan}}$---is \emph{strictly independent of the evaluation point $p$} (verified to $\max \|B_{\mathrm{tan}}(p) - B_{\mathrm{tan}}(p')\|_F = 9.99 \times 10^{-16}$). Introducing per-player bias vectors $c_{ia}(\varepsilon) := \beta^{-1} \log p_{ia}^*(\varepsilon) - g_{ia}^A(p^*(\varepsilon))$ manufactures exact QREs ($\max \|p^* - \sigma_\beta(g(p^*) + c)\|_\infty = 2.22 \times 10^{-16}$) at arbitrary saturation scales $\varepsilon \in \{10^{-2}, 10^{-3}, 10^{-4}, 10^{-5}, 10^{-6}, 10^{-8}, 10^{-10}, 10^{-12}\}$ while holding $S_A$ and $B_{\mathrm{tan}}$ identically constant. To avoid catastrophic cancellation in $1 - |\nu|$ when $q = 2$ and $\varepsilon = 10^{-12}$ ($1 - \rho \approx 5 \times 10^{-13}$), \texttt{Stage A} evaluates $1 - |\nu_j|$ directly from the eigenvalues $\mu_j$ of the symmetrically balanced operator $\widetilde{L}_q(\varepsilon)$ via the algebraic rationalization
+
+\[
+1 - |1 - \alpha \mu| = \frac{2\alpha \operatorname{Re}(\mu) - \alpha^2 |\mu|^2}{1 + |1 - \alpha\mu|}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figG3_critical_slowing_loglog.pdf}
+\caption{(G3) Saturation-Induced Critical Slowing Log-Log Scaling and 60-Digit mpmath Verification}
+\label{fig:G3}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Table G2 Summary (full machine-readable table in \texttt{tables/tableG2\_g8\_g10\_verification\_scope.json} and \texttt{.tex}).}
+\label{tab:G2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccccl}
+\toprule
+Sensitivity Power $q$ & Theoretical Exponent $b = q - 1$ & Asymptotic Slope ($\varepsilon \in [10^{-12}, 10^{-4}]$, Mean $\pm$ SD across 18 configs) & Max Slope Abs. Error & Total Evaluated Conditions & Theorem G8 Normality-Verified Conditions (\texttt{G-F01}) & 60-Digit \texttt{mpmath} Checks (\texttt{G-F02}) & Numerical Acceptance Rule (\texttt{G-F02}) \\
+\midrule
+\texttt{1.00} & \texttt{0.00} & \texttt{-0.000029 $\pm$ 0.000068} & \texttt{0.000241} & \texttt{158} (\texttt{144} base + \texttt{14} stress) & \texttt{110} (\texttt{96} base + \texttt{14} stress) & \texttt{6} & Norm-scaled numerical acceptance tolerance ($64 \|\widetilde{L}_q\|_2 \epsilon_{\mathrm{mach}}$) \\
+\texttt{1.25} & \texttt{0.25} & \texttt{0.250000 $\pm$ 0.000001} & \texttt{0.000002} & \texttt{144} (base) & \texttt{48} (base symmetric) & \texttt{6} & Norm-scaled numerical acceptance tolerance ($64 \|\widetilde{L}_q\|_2 \epsilon_{\mathrm{mach}}$) \\
+\texttt{1.50} & \texttt{0.50} & \texttt{0.499999 $\pm$ 0.000001} & \texttt{0.000003} & \texttt{144} (base) & \texttt{48} (base symmetric) & \texttt{6} & Norm-scaled numerical acceptance tolerance ($64 \|\widetilde{L}_q\|_2 \epsilon_{\mathrm{mach}}$) \\
+\texttt{1.75} & \texttt{0.75} & \texttt{0.749999 $\pm$ 0.000001} & \texttt{0.000004} & \texttt{144} (base) & \texttt{48} (base symmetric) & \texttt{6} & Norm-scaled numerical acceptance tolerance ($64 \|\widetilde{L}_q\|_2 \epsilon_{\mathrm{mach}}$) \\
+\texttt{2.00} & \texttt{1.00} & \texttt{0.999998 $\pm$ 0.000002} & \texttt{0.000006} & \texttt{144} (base) & \texttt{48} (base symmetric) & \texttt{6} & Norm-scaled numerical acceptance tolerance ($64 \|\widetilde{L}_q\|_2 \epsilon_{\mathrm{mach}}$) \\
+\midrule
+\textbf{Total} & --- & \textbf{90 log--log regressions} & \texttt{0.000241} & \textbf{\texttt{734}} (\texttt{720} + \texttt{14}) & \textbf{\texttt{302}} (\texttt{288} + \texttt{14}) & \textbf{\texttt{30}} & \textbf{\texttt{0.0} bound violations} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Figure G3} (\texttt{figures/figG3\_critical\_slowing\_loglog.pdf}) and \textbf{Table G2} summarize two key numerical findings:
+
+\begin{enumerate}
+  \item Across all $90$ log--log regressions ($5\text{ values of }q \times 18\text{ configurations } (n, m, \text{coupling})$) over the asymptotic window $\varepsilon \in [10^{-12}, 10^{-4}]$, the empirical slope reproduces $b = q - 1$ to within $6 \times 10^{-6}$ for every $q > 1$ ($R^2 = 1.000000$) and $-0.000029 \pm 0.000068$ for $q = 1.00$.
+  \item Following audit correction \texttt{G-F02}, independent \textbf{60-decimal-digit \texttt{mpmath}} eigenvalue computations (\texttt{mp.dps = 60}) were executed on \textbf{30 representative extreme-saturation cases} ($n = 3, m = 3$, $\varepsilon \in \{10^{-10}, 10^{-12}\}$ across all $5\text{ values of }q \times 3\text{ coupling classes}$). Every \texttt{float64} balanced-operator spectral gap agrees with the 60-digit reference well within our \textbf{norm-scaled numerical acceptance tolerance} $64 \|\widetilde{L}_q\|_2 \epsilon_{\mathrm{mach}}$ (achieving maximum relative gap error $3.00 \times 10^{-5}$ even at $q = 2, \varepsilon = 10^{-12}$ where $1 - \rho \approx 5 \times 10^{-13}$ approaches $2250\,\epsilon_{\mathrm{mach}}$).
+\end{enumerate}
+
+\section{Population-Level Strategic Accessibility (48,000 Normal-Form Games)}
+
+Do the structural predictions of Sections 3--5 hold across broad populations of nonlinear normal-form equilibria without manufactured biases or restrictive spectral filters? In \texttt{GAME-03A} and \texttt{GAME-03S Stage B} (\texttt{janus\_sprint\_03/results/game03a\_normal\_form.json}, \texttt{game03s\_stageB\_population.json}), we evaluate \textbf{48,000 finite normal-form games} spanning four game families (\texttt{18,000} \texttt{independent\_random} and \texttt{18,000} \texttt{common\_payoff} across $(n, m) \in \{2, 3, 4\} \times \{2, 3\}$ and $\beta \in \{3, 10, 18\}$, with $1,000$ games per cell; plus \texttt{6,000} two-player \texttt{potential} and \texttt{6,000} two-player \texttt{zero\_sum} across $n = 2, m \in \{2, 3\}, \beta \in \{3, 10, 18\}$, with $1,000$ games per cell).
+
+\subsection{Full Denominator Accounting and the Float64 Numerically Unresolved SPG Cohort}
+
+In early exploration (\texttt{GAME-03A}), restricting anomaly screening to strong-margin equilibria ($\rho(J) < 0.98$) yielded zero semi-boundary SPG anomalies---an artifact that might superficially suggest Softmax PG suppresses transient growth. Removing the $\rho < 0.98$ filter in \texttt{GAME-03S Stage B} requires partitioning all solved QREs into four mutually exclusive spectral regimes using the balanced relaxation operator $\widetilde{L}_q$ with resolution threshold $\tau_{\mathrm{unres}} = 10^{-13}$:
+
+\begin{enumerate}
+  \item \textbf{Strong-margin stable}: $\rho(J_q) < 0.98$ ($1 - \rho > 0.02$);
+  \item \textbf{Near-critical stable}: $0.98 \le \rho(J_q) < 1 - 10^{-13}$;
+  \item \textbf{Numerically unresolved (\texttt{float64} boundary censorship)}: $|1 - \rho(J_q)| < 10^{-13}$;
+  \item \textbf{Linearly unstable}: $\rho(J_q) > 1 + 10^{-13}$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{(G1) Complete 48,000-game denominator, four-regime spectral classification, and unfiltered ($\rho < 1, H = 100$) raw $2\times 2$ semi-boundary anomaly statistics across all four game families and three dynamics (\texttt{tables/tableG1\_full\_denominators.json}, \texttt{.tex}; \texttt{game03s\_stageB\_population.json}). Empty or zero-denominator ratios are reported strictly without Haldane--Anscombe smoothing (\texttt{G-F05}, \texttt{G-F10}).}
+\label{tab:G1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccccc}
+\toprule
+Game Family & Dyn. & $N_{\mathrm{gen}}$ & $N_{\mathrm{sol}}$ & $N_{\mathrm{fail}}$ & Strong-Margin ($\rho < 0.98$) & Near-Critical ($0.98 \le \rho < 1$) & Numerically Unresolved ($\lvert 1-\rho\rvert < 10^{-13}$) & Unstable ($\rho > 1$) & Semi-Bnd Anom / Total ($P(\text{Anom}\mid\text{Semi})$) & Non-Semi Anom / Total ($P(\text{Anom}\mid\neg\text{Semi})$) & Uncorrected RR & Risk Diff. (RD) \\
+\midrule
+\texttt{independent\_random} & LBR & 18,000 & 16,970 & 1,030 & 13,256 & 77 & 0 & 3,637 & \texttt{285 / 5,244} (\texttt{5.43\%}) & \texttt{5 / 8,089} (\texttt{0.06\%}) & \texttt{87.92} & \texttt{+0.0537} \\
+\texttt{independent\_random} & NPG & 18,000 & 16,970 & 1,030 & 13,925 & 127 & 0 & 2,918 & \texttt{235 / 5,612} (\texttt{4.19\%}) & \texttt{6 / 8,440} (\texttt{0.07\%}) & \texttt{58.90} & \texttt{+0.0412} \\
+\texttt{independent\_random} & SPG & 18,000 & 16,970 & 1,030 & 3,164 & 8,250 & \textbf{3,101} & 2,455 & \texttt{732 / 4,514} (\texttt{16.22\%}) & \texttt{56 / 6,900} (\texttt{0.81\%}) & \texttt{19.98} & \texttt{+0.1540} \\
+\texttt{common\_payoff} & LBR & 18,000 & 17,994 & 6 & 17,991 & 3 & 0 & 0 & \texttt{206 / 8,058} (\texttt{2.56\%}) & \texttt{0 / 9,936} (\texttt{0.00\%}) & \texttt{INF\_ZERO\_NONSEMI\_ANOM} & \texttt{+0.0256} \\
+\texttt{common\_payoff} & NPG & 18,000 & 17,994 & 6 & 17,978 & 16 & 0 & 0 & \texttt{132 / 8,058} (\texttt{1.64\%}) & \texttt{0 / 9,936} (\texttt{0.00\%}) & \texttt{INF\_ZERO\_NONSEMI\_ANOM} & \texttt{+0.0164} \\
+\texttt{common\_payoff} & SPG & 18,000 & 17,994 & 6 & 644 & 10,509 & \textbf{6,841} & 0 & \texttt{302 / 5,920} (\texttt{5.10\%}) & \texttt{9 / 5,233} (\texttt{0.17\%}) & \texttt{29.66} & \texttt{+0.0493} \\
+\texttt{potential} ($n=2$) & LBR & 6,000 & 6,000 & 0 & 5,998 & 0 & 0 & 2 & \texttt{12 / 2,165} (\texttt{0.55\%}) & \texttt{0 / 3,833} (\texttt{0.00\%}) & \texttt{INF\_ZERO\_NONSEMI\_ANOM} & \texttt{+0.0055} \\
+\texttt{potential} ($n=2$) & NPG & 6,000 & 6,000 & 0 & 5,997 & 1 & 0 & 2 & \texttt{6 / 2,165} (\texttt{0.28\%}) & \texttt{0 / 3,833} (\texttt{0.00\%}) & \texttt{INF\_ZERO\_NONSEMI\_ANOM} & \texttt{+0.0028} \\
+\texttt{potential} ($n=2$) & SPG & 6,000 & 6,000 & 0 & 429 & 3,798 & \textbf{1,771} & 2 & \texttt{46 / 1,764} (\texttt{2.61\%}) & \texttt{1 / 2,463} (\texttt{0.04\%}) & \texttt{64.23} & \texttt{+0.0257} \\
+\texttt{zero\_sum} ($n=2$) & LBR & 6,000 & 6,000 & 0 & 3,564 & 36 & 0 & 2,400 & \texttt{36 / 1,256} (\texttt{2.87\%}) & \texttt{1 / 2,344} (\texttt{0.04\%}) & \texttt{67.18} & \texttt{+0.0282} \\
+\texttt{zero\_sum} ($n=2$) & NPG & 6,000 & 6,000 & 0 & 4,047 & 58 & 0 & 1,895 & \texttt{16 / 1,329} (\texttt{1.20\%}) & \texttt{1 / 2,776} (\texttt{0.04\%}) & \texttt{33.42} & \texttt{+0.0117} \\
+\texttt{zero\_sum} ($n=2$) & SPG & 6,000 & 6,000 & 0 & 1,617 & 2,463 & \textbf{295} & 1,625 & \texttt{139 / 1,277} (\texttt{10.88\%}) & \texttt{45 / 2,803} (\texttt{1.61\%}) & \texttt{6.78} & \texttt{+0.0928} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Following audit rules \texttt{G-F03}, \texttt{G-F04}, and \texttt{G-F10}, \textbf{Table G1} and \textbf{Figure G5(a)} highlight three population-level facts:
+
+\begin{enumerate}
+  \item \textbf{Prominent Float64 Censorship in SPG (\texttt{12,008} Equilibria, \texttt{25.57\%})}: Across the \texttt{46,964} solved QREs (\texttt{48,000} generated minus \texttt{1,036} solver non-convergences: \texttt{1,030} in \texttt{independent\_random} and \texttt{6} in \texttt{common\_payoff}), LBR and NPG have \textbf{\texttt{0}} numerically unresolved equilibria because $q = 1$ maintains an $O(1)$ spectral gap regardless of boundary depth (Theorem G9). Under SPG ($q = 2$), however, \textbf{\texttt{12,008 / 46,964} (\texttt{25.57\%})} of solved equilibria satisfy $|1 - \rho(J_{\mathrm{SPG}})| < 10^{-13}$ (\texttt{3,101 / 16,970 = 18.27\%} in \texttt{independent\_random}, \texttt{6,841 / 17,994 = 38.02\%} in \texttt{common\_payoff}, \texttt{1,771 / 6,000 = 29.52\%} in \texttt{potential}, and \texttt{295 / 6,000 = 4.92\%} in \texttt{zero\_sum}). At $\beta \in \{10, 18\}$, action probabilities $p_{ia}^* < 10^{-13}$ drive $\lambda_{\min}(S_{\mathrm{tan}}) < 10^{-13}$, making the sign of $1 - \rho(J_{\mathrm{SPG}})$ indistinguishable from zero in IEEE-754 \texttt{float64}.
+  \item \textbf{Scoped Stability of \texttt{common\_payoff}}: In \texttt{common\_payoff}, \texttt{unstable = 0} holds across all three dynamics \textbf{strictly within the numerically resolved classification} (\texttt{17,994} resolved QREs for LBR/NPG and \texttt{11,153} resolved QREs for SPG, excluding \texttt{6,841} unresolved SPG boundary QREs and \texttt{6} solver non-convergences). Note that the \texttt{2} unstable QREs in \texttt{potential} are genuine linearly unstable interior QREs of two-player coordination potentials that remain unstable across LBR, NPG, and SPG alike.
+  \item \textbf{Population-Wide Semi-Boundary Anomaly Concentration Across Tested Families (\texttt{G-C05})}: Across \emph{every} tested game family and \emph{every} dynamics, \texttt{semi\_boundary} equilibria exhibit sharply elevated transient anomaly rates ($G_{100}^+ > 5$) relative to non-semi-boundary equilibria. In \texttt{independent\_random}, uncorrected Risk Ratios are \textbf{\texttt{87.92}} (\texttt{RD = +0.0537}, \texttt{285/5,244} vs. \texttt{5/8,089}) for LBR, \textbf{\texttt{58.90}} (\texttt{RD = +0.0412}, \texttt{235/5,612} vs. \texttt{6/8,440}) for NPG, and \textbf{\texttt{19.98}} (\texttt{RD = +0.1540}, \texttt{732/4,514} vs. \texttt{56/6,900}) for SPG. In \texttt{common\_payoff} (LBR \texttt{206/8,058}, NPG \texttt{132/8,058}) and \texttt{potential} (LBR \texttt{12/2,165}, NPG \texttt{6/2,165}), non-semi-boundary anomalies are identically \textbf{\texttt{0}} (\texttt{INF\_ZERO\_NONSEMI\_ANOM}).
+\end{enumerate}
+
+\subsection{Population Verification of Theorem G10 and Near-Critical Shear Coexistence}
+
+Theorem G10 makes a parameter-free quantitative prediction for SPG ($q = 2, \alpha_{\mathrm{spg}} = 0.5$): across arbitrary nonlinear normal-form equilibria with heterogeneous saturation, the normalized spectral gap $(1 - \rho(J_{\mathrm{SPG}}))/\lambda_{\min}(S_{\mathrm{tan}})$ should collapse onto $\alpha_{\mathrm{spg}} = 0.500000$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figG4_spg_normalized_gap_distribution.pdf}
+\caption{(G4) Population Distribution of SPG Normalized Spectral Gap Across 13,475 Semi-Boundary Equilibria}
+\label{fig:G4}
+\end{figure}
+
+\textbf{Figure G4} (\texttt{figures/figG4\_spg\_normalized\_gap\_distribution.pdf}, \texttt{tables/figG4\_data.json}) evaluates $(1 - \rho(J_{\mathrm{SPG}}))/\lambda_{\min}(S_{\mathrm{tan}})$ across all \textbf{\texttt{13,475}} resolved semi-boundary stable SPG equilibria in the 48,000-game population:
+
+\begin{itemize}
+  \item \textbf{Exact Median Collapse Across All Four Families}: Family medians agree with the theoretical constant $\alpha_{\mathrm{spg}} = 0.5$ to five-to-six decimal places, with remarkably tight interquartile (\texttt{[p25, p75]}) and central 90\% (\texttt{[p05, p95]}) intervals:
+\begin{itemize}
+  \item \texttt{independent\_random} ($N = 4,514$): median \textbf{\texttt{0.500000}}, IQR \texttt{[0.499999, 0.500000]}, \texttt{[p05, p95] = [0.499522, 0.500267]};
+  \item \texttt{common\_payoff} ($N = 5,920$): median \textbf{\texttt{0.499996}}, IQR \texttt{[0.499859, 0.500000]}, \texttt{[p05, p95] = [0.498474, 0.500000]};
+  \item \texttt{potential} ($N = 1,764$): median \textbf{\texttt{0.499997}}, IQR \texttt{[0.499918, 0.500000]}, \texttt{[p05, p95] = [0.498831, 0.500000]};
+  \item \texttt{zero\_sum} ($N = 1,277$): median \textbf{\texttt{0.500001}}, IQR \texttt{[0.500000, 0.500063]}, \texttt{[p05, p95] = [0.500000, 0.502386]}.
+\end{itemize}
+\end{itemize}
+
+Because \texttt{semi\_boundary} enforces $\min_{i,a} p_{ia}^* < 10^{-2}$, we have $\lambda_{\min}(S_{\mathrm{tan}}) \lesssim 10^{-2}$ and hence $1 - \rho(J_{\mathrm{SPG}}) \approx 0.5 \lambda_{\min}(S_{\mathrm{tan}}) \lesssim 0.005 < 0.02$. Consequently, \textbf{\texttt{0 / 13,475}} semi-boundary stable SPG equilibria satisfy $\rho < 0.98$ (\texttt{strong\_margin\_stable\_2x2} has \texttt{n\_semi = 0}, \texttt{NA\_EMPTY\_COHORT} across all four families)! Every single resolved semi-boundary stable SPG equilibrium resides inside the near-critical band $0.98 \le \rho < 1$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figG5_population_regimes_and_spg_G100.pdf}
+\caption{(G5) 48,000-Game Four-Regime Classification and SPG Near-Critical Transient Amplification}
+\label{fig:G5}
+\end{figure}
+
+Does $q = 2$ critical slowing eliminate transient non-normal amplification once this near-critical cohort is properly included? \textbf{Figure G5(b)} (\texttt{figures/figG5\_population\_regimes\_and\_spg\_G100.pdf}, \texttt{tables/figG5\_data.json}) decisively \textbf{falsifies} that hypothesis (\texttt{G-C18}): inside $0.98 \le \rho(J_{\mathrm{SPG}}) < 1$, SPG exhibits strong transient amplification across all four families, reaching maximum $G_{100}^+ = \mathbf{47.34}$ (\texttt{p95 = 6.87}, median \texttt{1.15}, $N = 8,250$; \texttt{732} semi-boundary anomalies) in \texttt{independent\_random}, \textbf{\texttt{22.95}} (\texttt{p95 = 5.71}, $N = 2,463$) in \texttt{zero\_sum}, \textbf{\texttt{20.60}} (\texttt{p95 = 2.71}, $N = 3,798$) in \texttt{potential}, and \textbf{\texttt{17.77}} (\texttt{p95 = 3.77}, $N = 10,509$) in \texttt{common\_payoff}. Rather than suppressing shear, $q = 2$ compounds non-normal transient overshoot with near-unit spectral radii ($4,922$ of the $8,250$ near-critical \texttt{independent\_random} SPG games lie in $0.9999 \le \rho < 1$), causing amplified perturbations to linger for thousands of steps.
+
+\subsection{Stratification Across $(n, m, \beta)$ and Dimension Confounding}
+
+Stratifying \texttt{independent\_random} across the 18 individual $(n, m, \beta)$ cells reveals a steep monotonic rise in conditional semi-boundary anomaly rates with $(n, m)$ and $\beta$: at $\beta = 18$, $P(\text{Anom}\mid\text{Semi, Stable})$ under LBR climbs from \texttt{1.08\%} (\texttt{3/279}) at $(n=2, m=2)$ to \texttt{7.76\%} (\texttt{26/335}) at $(3, 2)$, \texttt{8.02\%} (\texttt{28/349}) at $(2, 3)$, \texttt{11.04\%} (\texttt{35/317}) at $(4, 2)$, \texttt{19.23\%} (\texttt{60/312}) at $(3, 3)$, and \textbf{\texttt{24.70\%} (\texttt{62/251})} at $(4, 3)$ (and under SPG from \texttt{9.09\%} [\texttt{19/209}] at $(2,2)$ to \textbf{\texttt{65.00\%} [\texttt{39/60}]} at $(4,3)$ alongside \texttt{372} \texttt{float64}-unresolved roots). However, we caution against interpreting $(n, m)$ trends as a pure causal effect of player count alone: increasing $(n, m)$ simultaneously increases total tangent dimension $d_{\mathrm{tan}} = n(m-1)$ (from $2$ at $(2,2)$ to $8$ at $(4,3)$), increases solver nonconvergence in the baseline fixed-point solver (from \texttt{0/1,000} at $(2,2,\beta=18)$ to \texttt{288/1,000} at $(4,3,\beta=18)$), and induces widespread equilibrium multiplicity. Resolving these intertwined computational phenomena motivates Section 7.
+
+\section{Equilibrium-Branch Dependence and Computational Accessibility}
+
+The highest-complexity cell of our normal-form sweep---\texttt{(independent\_random, n=4, m=3, beta=18)} ($N_{\mathrm{gen}} = 1,000$, $d_{\mathrm{tan}} = 8$)---exhibited \texttt{712} baseline solver convergences and $u_0 = 288$ non-convergences (\texttt{28.8\%}). When an equilibrium solver fails on $28.8\%$ of games \emph{and} nonlinear high-$\beta$ games possess multiple coexisting QREs, two fundamentally distinct computational uncertainties arise (\texttt{G-F06}):
+
+\begin{enumerate}
+  \item \textbf{Missing-Data Uncertainty (Fixed Selection Protocol)}: What would the population anomaly rate be under our deterministic selection rule if the $288$ missing games were solved?
+  \item \textbf{Equilibrium-Branch Selection Uncertainty (Coexisting Equilibria)}: Within solved games that admit multiple genuine QREs, how much does dynamical accessibility vary depending on \emph{which} equilibrium branch a learning algorithm or solver selects?
+\end{enumerate}
+
+We address the first question in \texttt{GAME-03V} (\texttt{janus\_sprint\_03/results/game03v\_solver\_bias.json}) and the second in \texttt{GAME-03V-BRANCH} (\texttt{game03v\_branch\_sensitivity.json}, \texttt{game03v\_branch\_root\_records.json}).
+
+\subsection{Solver-Induced Missingness and Manski Partial-Identification Closure (\texttt{GAME-03V})}
+
+Without relaxing the strict fixed-point tolerance ($\|p^* - \sigma_\beta(g(p^*))\|_\infty < 10^{-11}$), we applied two strong solvers to all $u_0 = 288$ failed games: \textbf{Method A} (18-start damped Levenberg--Marquardt / Newton in tangent logit coordinates from deterministic Dirichlet/simplex restarts) and \textbf{Method B} (discrete $\beta$-continuation tracking the centroid $p = \frac{1}{m}\mathbf{1}$ across $\beta \in \{0, 1, 2, 4, 6, 9, 12, 15, 18\}$ with Newton polish at each stage). Method A recovered \texttt{282 / 288} games, Method B recovered \texttt{219 / 288}, and their union recovered \textbf{\texttt{285 / 288} (\texttt{98.96\%})}, leaving only $u = 3$ unresolved games across the entire $N = 1,000$ cell.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{(G3) Nonparametric Manski partial-identification bounds before and after strong-solver recovery on \texttt{(independent\_random, n=4, m=3, beta=18)} ($N = 1,000$; \texttt{tables/tableG3\_solver\_recovery\_manski.json}, \texttt{.tex}).}
+\label{tab:G3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clccccc}
+\toprule
+Dynamics & Stability \& Horizon Criterion & Baseline Cohort $A_0 / N_0$ ($u_0 = 288$ missing) & Pre-Recovery Manski Bounds (Width) & Recovered Semi-Stable $(a\text{ anom}, b\text{ norm})$ & Post-Recovery Solved Point Est. ($u = 3$ missing) & Post-Recovery Manski Bounds (Exact Width) \\
+\midrule
+\textbf{LBR} & Strong-margin ($\rho < 0.98, H=80$) & \texttt{62 / 251} (\texttt{24.70\%}) & \texttt{[11.50\%, 64.94\%]} (\texttt{53.43 pt}) & \texttt{(1, 3)} & \texttt{63 / 255} (\texttt{24.71\%}) & \textbf{\texttt{[24.42\%, 25.58\%]}} (\texttt{3/258 = 1.16 pt}) \\
+\textbf{LBR} & Unfiltered ($\rho < 1, H=100$) & \texttt{62 / 251} (\texttt{24.70\%}) & \texttt{[11.50\%, 64.94\%]} (\texttt{53.43 pt}) & \texttt{(1, 3)} & \texttt{63 / 255} (\texttt{24.71\%}) & \textbf{\texttt{[24.42\%, 25.58\%]}} (\texttt{3/258 = 1.16 pt}) \\
+\textbf{NPG} & Strong-margin ($\rho < 0.98, H=80$) & \texttt{61 / 277} (\texttt{22.02\%}) & \texttt{[10.80\%, 61.77\%]} (\texttt{50.97 pt}) & \texttt{(1, 4)} & \texttt{62 / 282} (\texttt{21.99\%}) & \textbf{\texttt{[21.75\%, 22.81\%]}} (\texttt{3/285 = 1.05 pt}) \\
+\textbf{NPG} & Unfiltered ($\rho < 1, H=100$) & \texttt{65 / 286} (\texttt{22.73\%}) & \texttt{[11.32\%, 61.50\%]} (\texttt{50.17 pt}) & \texttt{(1, 4)} & \texttt{66 / 291} (\texttt{22.68\%}) & \textbf{\texttt{[22.45\%, 23.47\%]}} (\texttt{3/294 = 1.02 pt}) \\
+\textbf{SPG} & Strong-margin ($\rho < 0.98, H=80$) & \texttt{0 / 0} (\texttt{NA}) & \texttt{[0.00\%, 100.00\%]} (\texttt{100.00 pt}) & \texttt{(0, 0)} & \texttt{NA\_EMPTY\_COHORT} & \texttt{[0.00\%, 100.00\%]} ($N_0+a+b=0$) \\
+\textbf{SPG} & Unfiltered ($\rho < 1, H=100$) & \texttt{39 / 60} (\texttt{65.00\%}) & \texttt{[11.21\%, 93.97\%]} (\texttt{82.76 pt}) & \texttt{(4, 0)} & \texttt{43 / 64} (\texttt{67.19\%}) & \textbf{\texttt{[64.18\%, 68.66\%]}} (\texttt{3/67 = 4.48 pt}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Why did the baseline damped-Mann + Newton solver fail on those \texttt{288} games? \textbf{Table G3} reveals the answer: under our pre-registered deterministic root-assignment hierarchy (Method B continuation root if converged, else lowest-index converged Method A start), \textbf{\texttt{281 / 285} (\texttt{98.60\%})} of recovered LBR games are either \emph{linearly unstable QREs} ($\rho(J_{\mathrm{LBR}}) > 1$) or non-semi-boundary equilibria---precisely the games lacking stable contractive basins for forward damped-Mann iteration! Only $a + b = 4$ recovered games enter the stable semi-boundary LBR cohort ($a = 1$ anomalous, $b = 3$ normal). Applying nonparametric Manski worst-case bounds \citep{manski2003partial}---where the $u$ remaining unresolved games could adversarially contribute $(0, u)$ for the lower bound $\frac{A_0 + a}{N_0 + a + b + u}$ or $(u, 0)$ for the upper bound $\frac{A_0 + a + u}{N_0 + a + b + u}$---narrows the LBR identification interval by $46\times$, from \texttt{[11.50\%, 64.94\%]} (\texttt{53.43 pt}) to \textbf{\texttt{[24.42\%, 25.58\%]}} (exact rational width \texttt{3 / 258 = 1.16 pt}; \textbf{Figure G7(a)}), with analogous closure for NPG (\texttt{[21.75\%, 22.81\%]}, width \texttt{1.05 pt}) and unfiltered SPG (\texttt{[64.18\%, 68.66\%]}, width \texttt{4.48 pt}). Solver-failure bias under the fixed protocol is thus completely closed.
+
+\subsection{Equilibrium Multiplicity Across the 100-Game Control Cohort}
+
+Closing missingness on failed games immediately surfaced a deeper structural phenomenon: among the \texttt{285} recovered games, \texttt{248} (\texttt{87.02\%}) admitted multiple distinct QRE roots across the 18 restarts and homotopy path. To audit equilibrium multiplicity without selection bias on already-solved games, \texttt{GAME-03V-BRANCH} executed the full three-solver suite (\texttt{Original} solver, \texttt{Method A} 18-start LM-Newton, and \texttt{Method B} discrete $\beta$-continuation) on a pre-registered \textbf{100-game control sample} (\texttt{control\_sample\_seed = 20261211}) drawn from the \texttt{712} baseline-converged games of \texttt{(independent\_random, n=4, m=3, beta=18)}, archiving \emph{every} converged root after deduplicating within $\|p^{(r)} - p^{(s)}\|_\infty \le 10^{-3}$.
+
+Across these 100 control games, the three-solver union discovered \textbf{\texttt{372} distinct genuine QRE roots}:
+
+\begin{itemize}
+  \item The root count per game ranges from \texttt{1} to \texttt{9} with mean \textbf{\texttt{3.72} roots/game}, and \textbf{\texttt{90 / 100} games (\texttt{90.0\%})} possess two or more distinct QREs (\texttt{Method A} alone uncovered additional branches beyond \texttt{Original} in \texttt{87 / 100} games).
+  \item Following audit check \texttt{G-F09}, the \textbf{minimum within-game pairwise $L_\infty$ distance between any two distinct saved roots across all 372 roots is \texttt{0.046624}}---more than \textbf{$46.6\times$ larger} than the $10^{-3}$ deduplication cutoff---confirming that all 372 roots are macroscopically separated equilibria with zero threshold-clustering artifacts.
+\end{itemize}
+
+\subsection{Solver-Specific Root Selection and Linear Instability of Switched Continuation Roots}
+
+Comparing the baseline \texttt{Original} solver (damped-Mann fixed-point relaxation polished by Newton) against \texttt{Method B} (fixed-schedule discrete $\beta$-continuation from the uniform centroid across $\beta \in \{0, 1, 2, 4, 6, 9, 12, 15, 18\}$) on the 100 control games exposes how solver architecture implicitly performs dynamical equilibrium selection. Unlike predictor--corrector pseudo-arclength homotopy methods that traverse turning points smoothly along the principal logistic QRE manifold \citep{mckelvey1995quantal,turocy2005dynamic}, fixed-schedule discrete $\beta$-stepping halts when encountering fold/turning-point singularities (\texttt{23 / 100} non-convergences), while on the \texttt{77 / 100} control games where it converges, \texttt{14 / 77} land on the exact same deduplicated root as \texttt{Original} (\texttt{root\_index = 0}) and \textbf{\texttt{63 / 77} games (\texttt{81.82\%})} switch to a macroscopically distinct QRE branch.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figG6_transition_6x6_heatmap.pdf}
+\caption{(G6) 6x6 Equilibrium State Transition Matrix Between Original Solver and Method B Continuation}
+\label{fig:G6}
+\end{figure}
+
+\textbf{Figure G6} (\texttt{figures/figG6\_transition\_6x6\_heatmap.pdf}, \texttt{tables/figG6\_data.json}) displays the paired $6 \times 6$ state transition matrices for LBR and NPG under the $\rho < 0.98$ criterion across all $N = 77$ paired games. Adhering strictly to audit corrections \texttt{G-BR-F01}, \texttt{G-F07}, and \texttt{G-F08}, two structural facts govern this transition table:
+
+\begin{enumerate}
+  \item \textbf{\texttt{outside\_target\_stability} vs. Verified Linear Instability (\texttt{G-BR-F01}, \texttt{G-F07})}: Because the $\rho < 0.98$ criterion partitions equilibria into target strong-margin stable ($\rho < 0.98$, split across semi-boundary $\times$ anomaly into states 1--4), \texttt{numerically\_unresolved} (state 5), and the complement $\rho \ge 0.98$ (state 0, which combines $0.98 \le \rho < 1$ with $\rho > 1$), row/column 0 is labeled \textbf{\texttt{outside\_target\_stability}} rather than \texttt{unstable}. Crucially, direct inspection of the raw eigenvalues in \texttt{game03v\_branch\_root\_records.json} establishes an even stronger empirical result: \textbf{every single one of the \texttt{63 / 63} branch-switched Method B roots satisfies $\rho(J) > 1$ across all three dynamics simultaneously}, with minimum spectral radii $\min \rho = \mathbf{1.240538}$ (LBR), $\mathbf{1.120269}$ (NPG), and $\mathbf{1.078258}$ (SPG). Because non-symmetric game Jacobians exhibit complex-conjugate eigenvalues and non-gradient vector fields, we refer to these $\rho > 1$ fixed points strictly as \textbf{linearly unstable QREs} (never ``saddle points''). Dynamically, as $\beta$ increases past bifurcation thresholds, the centroid homotopy branch frequently loses linear stability; pure Newton-corrector $\beta$-continuation tracks the unstable algebraic sheet seamlessly because Newton's method is insensitive to eigenvalue stability, whereas \texttt{Original}'s forward damped-Mann pre-relaxation is naturally \emph{repelled} away from linearly unstable QREs into the basins of coexisting stable branches (converting \texttt{9} \texttt{stable\_nonsemi\_normal}, \texttt{14} \texttt{stable\_semi\_normal}, and \texttt{3} \texttt{stable\_semi\_anom} LBR games---\texttt{26} stable \texttt{Original} games in total, plus \texttt{37} unstable-to-different-unstable switches = \texttt{63} switched games---into column 0 under \texttt{Method B}).
+  \item \textbf{True Meaning of Joint-Stable Concordance $C_{\mathrm{anom}} = 4/4$ (\texttt{G-F08})}: In Figure G6(a), only \texttt{4} paired LBR games are target-stable under both \texttt{Original} and \texttt{Method B} (\texttt{1} \texttt{(stable\_semi\_normal, stable\_semi\_normal)} and \texttt{3} \texttt{(stable\_semi\_anom, stable\_semi\_anom)}---and similarly \texttt{2 + 2 = 4} in NPG, Figure G6(b)), giving diagonal concordance $C_{\mathrm{anom}} = 4/4 = 100\%$. However, all \texttt{4} of these games belong to the \texttt{14} \emph{non-switched} games where \texttt{Original} and \texttt{Method B} converged to the \textbf{identical deduplicated QRE root (\texttt{root\_index = 0})}. Among the \texttt{63} games where \texttt{Method B} switched to a distinct QRE branch, \textbf{\texttt{0 / 63}} pairs were jointly stable (\texttt{C\_anom = NA\_EMPTY\_COHORT}). Thus $C_{\mathrm{anom}} = 4/4$ reflects same-root numerical consistency, \emph{not} anomaly invariance across distinct stable branches.
+\end{enumerate}
+
+\subsection{Exact Observed-Branch Sensitivity vs. Missing-Data Bounds}
+
+To quantify the exact range of conditional semi-boundary anomaly rates $R = A / S$ achievable by \emph{any} equilibrium-selection rule restricted to the $372$ observed QRE roots across the 100 control games, each root $r \in \mathcal{R}_g$ of game $g \in \{1, \dots, 100\}$ contributes an integer pair $(a_{g,r}, s_{g,r}) \in \{(0,0), (0,1), (1,1)\}$, where $s_{g,r} = \mathbf{1}\{\text{root } r \text{ is target-stable and semi-boundary}\}$ and $a_{g,r} = s_{g,r} \cdot \mathbf{1}\{\text{root } r \text{ is anomalous}\}$. Using exact arbitrary-precision rational arithmetic (\texttt{fractions.Fraction}) in dynamic programming over reachable cumulative state sets $\mathcal{S}_G = \{(A, S) = \sum_{g=1}^G (a_{g, r_g}, s_{g, r_g})\}$, we compute exact global minima and maxima of $A / S$ over all $S > 0$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figG7_uncertainty_separation_manski_vs_dp.pdf}
+\caption{(G7) Strict Visual and Conceptual Separation of Manski Missing-Data Bounds vs. Exact DP Branch-Selection Range}
+\label{fig:G7}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{(G4) Single-root deterministic selection rules and exact \texttt{fractions.Fraction} DP Observed-Branch Sensitivity Intervals across the 372 discovered QRE roots of the 100 control games (\texttt{tables/tableG4\_branch\_rules\_and\_exact\_dp.json}, \texttt{.tex}).}
+\label{tab:G4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clcccccc}
+\toprule
+Dynamics & Stability \& Horizon Criterion & Original Solver Rule & Min-Residual Root Rule & Method B Standalone ($N=77$) & Method B + Orig Fallback ($N=100$) & Exact Rational DP Branch Interval $[R_{\min}, R_{\max}]$ & Reachable $(A,S)$ States ($S=0$ Possible?) \\
+\midrule
+\textbf{LBR} & Strong-margin ($\rho < 0.98, H=80$) & \texttt{12 / 32} (\texttt{37.50\%}) & \texttt{6 / 25} (\texttt{24.00\%}) & \texttt{3 / 4} (\texttt{75.00\%}) & \texttt{9 / 15} (\texttt{60.00\%}) & \textbf{\texttt{[1/11, 9/10]}} (\texttt{[9.09\%, 90.00\%]}) & \texttt{458} (\texttt{No}, $S \in [5, 45]$) \\
+\textbf{LBR} & Unfiltered ($\rho < 1, H=100$) & \texttt{12 / 32} (\texttt{37.50\%}) & \texttt{6 / 25} (\texttt{24.00\%}) & \texttt{3 / 4} (\texttt{75.00\%}) & \texttt{9 / 15} (\texttt{60.00\%}) & \textbf{\texttt{[1/11, 9/10]}} (\texttt{[9.09\%, 90.00\%]}) & \texttt{458} (\texttt{No}, $S \in [5, 45]$) \\
+\textbf{NPG} & Strong-margin ($\rho < 0.98, H=80$) & \texttt{11 / 35} (\texttt{31.43\%}) & \texttt{3 / 25} (\texttt{12.00\%}) & \texttt{2 / 4} (\texttt{50.00\%}) & \texttt{7 / 16} (\texttt{43.75\%}) & \textbf{\texttt{[1/39, 5/6]}} (\texttt{[2.56\%, 83.33\%]}) & \texttt{524} (\texttt{No}) \\
+\textbf{NPG} & Unfiltered ($\rho < 1, H=100$) & \texttt{12 / 37} (\texttt{32.43\%}) & \texttt{3 / 26} (\texttt{11.54\%}) & \texttt{2 / 4} (\texttt{50.00\%}) & \texttt{7 / 16} (\texttt{43.75\%}) & \textbf{\texttt{[1/40, 16/19]}} (\texttt{[2.50\%, 84.21\%]}) & \texttt{563} (\texttt{No}) \\
+\textbf{SPG} & Strong-margin ($\rho < 0.98, H=80$) & \texttt{0 / 0} (\texttt{NA}) & \texttt{0 / 0} (\texttt{NA}) & \texttt{0 / 0} (\texttt{NA}) & \texttt{0 / 0} (\texttt{NA}) & \texttt{NA\_EMPTY\_COHORT} & \texttt{1} (\texttt{Yes}, $S \equiv 0$) \\
+\textbf{SPG} & Unfiltered ($\rho < 1, H=100$) & \texttt{7 / 10} (\texttt{70.00\%}) & \texttt{3 / 8} (\texttt{37.50\%}) & \texttt{0 / 0} (\texttt{NA}) & \texttt{2 / 2} (\texttt{100.00\%}) & \textbf{\texttt{[0/1, 1/1]}} (\texttt{[0.00\%, 100.00\%]}) & \texttt{95} (\texttt{Yes}, $S=0$ selectable) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Figure G7} (\texttt{figures/figG7\_uncertainty\_separation\_manski\_vs\_dp.pdf}, \texttt{tables/figG7\_data.json}) and \textbf{Table G4} crystallize our central methodological finding (\texttt{G-F06}, \texttt{G-C13}, \texttt{G-C19}):
+
+\begin{itemize}
+  \item While missing-data uncertainty under a \emph{fixed} solver protocol in Panel (a) collapses to \textbf{\texttt{1.16 percentage points}} (\texttt{[24.42\%, 25.58\%]}) for LBR, equilibrium-branch selection sensitivity across genuine coexisting QREs in Panel (b) spans \textbf{\texttt{80.91 percentage points}} (\textbf{\texttt{[1/11, 9/10] = [9.09\%, 90.00\%]}} for LBR across \texttt{458} reachable \texttt{(A, S)} states; \textbf{\texttt{[1/39, 5/6] = [2.56\%, 83.33\%]}} for NPG $\rho < 0.98$; and \textbf{\texttt{[0/1, 1/1] = [0.00\%, 100.00\%]}} for unfiltered SPG, where deep \texttt{float64} saturation even permits selecting $S = 0$ across all 100 games).
+  \item Even natural, non-adversarial deterministic single-root rules produce widely divergent LBR rates on the exact same 100 games: \textbf{\texttt{24.00\%}} (\texttt{6/25}, selecting the root with minimum probability residual), \textbf{\texttt{37.50\%}} (\texttt{12/32}, \texttt{Original} damped-Mann-assisted solver), \textbf{\texttt{60.00\%}} (\texttt{9/15}, \texttt{Method B} with \texttt{Original} fallback), and \textbf{\texttt{75.00\%}} (\texttt{3/4}, \texttt{Method B} standalone)---decisively falsifying the hypothesis (\texttt{G-C19}) that conditional anomaly rates are invariant to equilibrium selection in multi-QRE regimes.
+\end{itemize}
+
+\subsection{Observed-Root Unavoidable Anomalies and Absence of Non-Semi-Boundary Anomalies in the Observed Root Cohort}
+
+Notice in Table G4 that even an adversarial branch selector attempting to \emph{minimize} the LBR anomaly rate across all 372 observed roots cannot reach zero: $R_{\min}^{\mathrm{LBR}} = \mathbf{1/11 > 0}$ (and $R_{\min}^{\mathrm{NPG}} = \mathbf{1/39 > 0}$), and $S \ge 5$ is strictly unavoidable ($S = 0$ is unreachable). Why can neither $A = 0$ nor $S = 0$ be achieved?
+
+\begin{manualproposition}{7.1}[Unavoidable Anomaly Under Observed-Root Selection]
+Let $\{\mathcal{R}_g\}_{g=1}^M$ be the non-empty sets of observed QRE roots for $M$ games, and for each $g$ and $r \in \mathcal{R}_g$ let $(a_{g,r}, s_{g,r}) \in \{(0,0), (0,1), (1,1)\}$ denote the target-stable semi-boundary anomaly and cohort indicators. Define the set of \textbf{observed-root unavoidably anomalous games}
+\[
+\mathcal{U}_{\mathrm{anom}} := \big\{g \in \{1, \dots, M\} : (a_{g,r}, s_{g,r}) = (1, 1) \text{ for all } r \in \mathcal{R}_g\big\}.
+\]
+If $|\mathcal{U}_{\mathrm{anom}}| = k \ge 1$, then under every observed-root selection profile $\mathbf{r} = (r_1, \dots, r_M) \in \prod_{g=1}^M \mathcal{R}_g$, the cumulative counts $(A(\mathbf{r}), S(\mathbf{r})) = \sum_{g=1}^M (a_{g, r_g}, s_{g, r_g})$ satisfy $S(\mathbf{r}) \ge A(\mathbf{r}) \ge k \ge 1$, and the conditional anomaly rate satisfies the strict positive lower bound
+\[
+R(\mathbf{r}) = \frac{A(\mathbf{r})}{S(\mathbf{r})} \ge \frac{k}{k + \sum_{g \notin \mathcal{U}_{\mathrm{anom}}} \max_{r \in \mathcal{R}_g : a_{g,r}=0} s_{g,r}} \ge \frac{k}{M} > 0.
+\]
+\end{manualproposition}
+
+\begin{proof}[Proof]
+For every $g \in \mathcal{U}_{\mathrm{anom}}$ and any choice $r_g \in \mathcal{R}_g$, $(a_{g, r_g}, s_{g, r_g}) = (1, 1)$ by definition, contributing $(1, 1)$ unconditionally to $(A(\mathbf{r}), S(\mathbf{r}))$. Since $s_{g, r_g} \ge a_{g, r_g} \ge 0$ for all $g \notin \mathcal{U}_{\mathrm{anom}}$, summing over $g = 1, \dots, M$ gives $S(\mathbf{r}) \ge A(\mathbf{r}) \ge |\mathcal{U}_{\mathrm{anom}}| = k \ge 1$ (so $S(\mathbf{r}) = 0$ is impossible). Moreover, $R(\mathbf{r}) = A(\mathbf{r})/S(\mathbf{r})$ is minimized by choosing $(a_{g, r_g}, s_{g, r_g}) = (0, 1)$ wherever available among $g \notin \mathcal{U}_{\mathrm{anom}}$ and $(0, 0)$ otherwise, yielding $A_{\min} = k$ and $S_{\max\mid A=k} = k + |\{g \notin \mathcal{U}_{\mathrm{anom}} : (0,1) \in \{(a_{g,r}, s_{g,r})\}_{r \in \mathcal{R}_g}\}| \le M$, whence $R(\mathbf{r}) \ge k / S_{\max\mid A=k} \ge k / M > 0$.
+\end{proof}
+
+In the 100-game control cohort (\texttt{game03v\_branch\_root\_records.json}), Proposition 7.1 is realized concretely (\texttt{G-C15}):
+
+\begin{itemize}
+  \item Under \textbf{LBR} ($\rho < 0.98$ and $\rho < 1$), \textbf{\texttt{3} control games} satisfy $(a_{g,r}, s_{g,r}) = (1, 1)$ across \emph{every} root discovered by the three-solver union ($k = 3$, plus \texttt{2} additional games whose observed roots all have $s_{g,r} = 1$, enforcing $S \ge 5$; combining the $k = 3$ unavoidable anomalies with the $30$ remaining games admitting $(0, 1)$ attains the exact DP minimum at $(A, S) = (3, 33) \implies R_{\min}^{\mathrm{LBR}} = 3/33 = 1/11$, while maximizing $(1, 1)$ selections attains $(A, S) = (18, 20) \implies R_{\max}^{\mathrm{LBR}} = 18/20 = 9/10$):
+\begin{itemize}
+  \item \textbf{\texttt{game\_index = 481}} (\texttt{1} observed root, \texttt{Original} \& \texttt{Method A}): semi-boundary, $\rho_{\mathrm{LBR}} = 0.5000$, \textbf{$G_{80}^+ = G_{100}^+ = 12.972$} (also unavoidably anomalous under \textbf{NPG}: $\rho_{\mathrm{NPG}} = 0.7500$, \textbf{$G_{80}^+ = G_{100}^+ = 10.945$}, yielding $k = 1$ and $R_{\min}^{\mathrm{NPG}} = 1/39$ for $\rho < 0.98$ and $1/40$ for $\rho < 1$);
+  \item \textbf{\texttt{game\_index = 672}} (\textbf{\texttt{3} macroscopically distinct observed roots}, \texttt{Original} + \texttt{Method A} starts): \emph{all three} distinct QRE branches are simultaneously strong-margin stable ($\rho_{\mathrm{LBR}} = 0.5323, 0.5003, 0.5371$), semi-boundary, and anomalous (\textbf{$G_{80}^+ = G_{100}^+ = 9.418, \, 6.524, \, 5.434$});
+  \item \textbf{\texttt{game\_index = 708}} (\texttt{1} observed root): semi-boundary, $\rho_{\mathrm{LBR}} = 0.5001$, \textbf{$G_{80}^+ = G_{100}^+ = 5.466$}.
+\end{itemize}
+  \item Conversely, evaluating non-semi-boundary roots across \textbf{all \texttt{372} discovered QRE roots} in the 100-game control cohort reveals a sharp structural absence (\texttt{G-C16}, \texttt{G-PL10}): within this observed root cohort, the count of roots that are simultaneously non-semi-boundary, linearly stable ($\rho < 1$), and anomalous ($G_{100}^+ > 5$) is \textbf{strictly \texttt{0 / 372}} across LBR, NPG, and SPG alike. Within the discovered equilibrium branches of \texttt{(independent\_random, n=4, m=3, beta=18)}, transient non-normal anomalies occur solely on semi-boundary roots (while note from Table G1 that across the broader 48,000-game sweep including $\beta \in \{3, 10\}$, rare non-semi-boundary anomalies do occur, e.g., \texttt{5 / 8,089} in LBR and \texttt{56 / 6,900} in near-critical SPG).
+\end{itemize}
+
+\subsection{Within-Game Variation Among Coexisting Stable Equilibria}
+
+Finally, is transient non-normal amplification a global property of a game's payoff tensor, or an \emph{equilibrium-local} property of the specific QRE branch selected?
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figG8_intragame_root_reversal_cases.pdf}
+\caption{(G8) Intra-Game Anomaly Reversal Across Coexisting Stable Semi-Boundary QRE Branches}
+\label{fig:G8}
+\end{figure}
+
+\textbf{Figure G8} (\texttt{figures/figG8\_intragame\_root\_reversal\_cases.pdf}, \texttt{tables/figG8\_data.json}) demonstrates that even when restricting strictly to \textbf{coexisting linearly stable ($\rho < 0.65$) semi-boundary QRE roots within the exact same game}, transient amplification reverses dramatically between benign contraction and severe overshoot (\texttt{G-C17}):
+
+\begin{itemize}
+  \item \textbf{\texttt{game\_index = 511}} (\texttt{5} discovered QRE roots, of which \texttt{2} are linearly unstable with $\rho_{\mathrm{LBR}} = 3.4055, 4.3901$ and \texttt{3} are strong-margin stable semi-boundary QREs): \texttt{Root 0} (selected by \texttt{Original}, $\rho_{\mathrm{LBR}} = 0.6440$) suffers severe transient amplification \textbf{$G_{100}^+ = 12.113$} (\texttt{ANOMALOUS}; also $G_{80}^+ = 10.260$ in NPG and $G_{100}^+ = 24.902$ in near-critical SPG), whereas \texttt{Root 3} (\texttt{Method A} start 12, $\rho_{\mathrm{LBR}} = 0.5046$) and \texttt{Root 4} (\texttt{Method A} start 16, $\rho_{\mathrm{LBR}} = 0.5302$) are completely benign with \textbf{$G_{100}^+ = 1.632$} and \textbf{$G_{100}^+ = 0.634$} (\texttt{NORMAL}).
+  \item \textbf{\texttt{game\_index = 801}} (\texttt{4} discovered QRE roots, \texttt{2} linearly unstable with $\rho_{\mathrm{LBR}} = 2.6837, 4.4860$ and \texttt{2} strong-margin stable semi-boundary QREs): here the direction reverses---\texttt{Root 0} (selected by \texttt{Original}, $\rho_{\mathrm{LBR}} = 0.5064$) is strictly contractive at step 1 with \textbf{$G_{100}^+ = 0.534$} (\texttt{NORMAL}), while \texttt{Root 3} (\texttt{Method A} start 15, $\rho_{\mathrm{LBR}} = 0.5022$---an \emph{almost identical} spectral radius!) exhibits \textbf{$G_{100}^+ = 6.928$} (\texttt{ANOMALOUS}; and \texttt{game\_index = 106} similarly reverses between \texttt{Root 0} $\rho = 0.5102, G_{100}^+ = 0.837$ and \texttt{Root 2} $\rho = 0.5005, G_{100}^+ = 5.425$).
+\end{itemize}
+
+Two equilibria of the \emph{same} game with virtually identical spectral radii ($\rho = 0.5064$ vs. $\rho = 0.5022$ in Game 801) can differ by more than an order of magnitude in transient operator norm ($0.534\times$ vs. $6.928\times$). Neither game-level payoff structure nor eigenvalue margin $\rho(J)$ suffices to predict finite-time dynamical accessibility without specifying \emph{which} equilibrium branch is inhabited and \emph{how} local boundary saturation aligns with off-diagonal strategic coupling.
+
+\section{Discussion, Limitations, and Reproducibility}
+
+\subsection{Synthesis: Four Distinct Computational Properties}
+
+Taken together, our analytical theorems and population audits demonstrate why four concepts routinely treated as interchangeable proxies in multi-agent learning must be separated:
+
+\begin{enumerate}
+  \item \textbf{Equilibrium Existence} guarantees that at least one QRE $p^* \in \operatorname{int}(\Delta_m^n)$ solves $p^* = \sigma_\beta(g(p^*))$, yet says nothing about whether $p^*$ is dynamically attracting (as illustrated by the \texttt{63 / 63} linearly unstable continuation roots tracked by Method B).
+  \item \textbf{Spectral Stability ($\rho(J_q) < 1$)} guarantees asymptotic decay as $k \to \infty$, yet permits both arbitrarily large finite-time non-normal amplification $G_H^+(J_q) \gg 1$ (Theorems G1--G2, Proposition G3, Figure G2) and $O(\varepsilon^{q-1})$ critical slowing down under Euclidean softmax parameterization ($q = 2$, Theorems G9--G10, Figures G3--G5).
+  \item \textbf{Equilibrium Selection} determines \emph{which} branch among coexisting stable QREs an algorithm reaches---shifting conditional anomaly prevalence across \texttt{[9.09\%, 90.00\%]} on identical games (Table G4, Figure G7(b)) and flipping individual games between monotonic contraction ($G_{100}^+ = 0.534$) and $12\times$ transient amplification ($G_{100}^+ = 12.113$, Figure G8).
+  \item \textbf{Dynamical Accessibility} requires joint control of spectral margin $1 - \rho(J_q)$ (favoring Fisher/logit sensitivity power $q = 1$ over Euclidean $q = 2$ near simplex boundaries) and non-normal shear geometry (governed by $S_{\mathrm{tan}}$-whitened coupling asymmetry $H_q$ or second-order Newton preconditioning).
+\end{enumerate}
+
+\subsection{Scope Boundaries and Limitations}
+
+To prevent over-extrapolation beyond our established evidence (\texttt{claim\_ledger\_G\_v2.md}), we explicitly note five limitations:
+
+\begin{enumerate}
+  \item \textbf{Game-Ensemble Distribution Dependence}: All population proportions, Risk Ratios, and branch-multiplicity statistics in Sections 6--7 are conditional on standard normal payoff ensembles (\texttt{independent\_random}, \texttt{common\_payoff}, exact \texttt{potential}, \texttt{zero\_sum}) over $n \in \{2, 3, 4\}$, $m \in \{2, 3\}$, and $\beta \in \{3, 10, 18\}$. Structured economic games (e.g., congestion, auction, or polymatrix network games) may exhibit different saturation-to-coupling ratios.
+  \item \textbf{Non-Exhaustiveness of Observed Root Sets and Discrete Continuation vs. Arc-Length Homotopy (\texttt{G-C20}, \texttt{G-PL05})}: While combining \texttt{Original}, 18-start LM-Newton (\texttt{Method A}), and fixed-step discrete $\beta$-continuation (\texttt{Method B}) recovered \texttt{285/288} failed games and discovered \texttt{372} distinct roots across 100 control games, neither finite multi-start nor discrete $\beta$-stepping constitutes predictor--corrector arc-length homotopy along the logistic QRE manifold \citep{turocy2005dynamic} or certifies complete algebraic enumeration of \emph{all} isolated QRE roots (including disconnected isola branches). Accordingly, Proposition 7.1, the \texttt{0 / 372} non-semi-boundary observation (\texttt{G-PL10}), and Table G4 are strictly scoped to the \emph{observed} root union.
+  \item \textbf{IEEE-754 Float64 Censorship in Deep-Boundary SPG (\texttt{G-F03}, \texttt{G-C20})}: Because $1 - \rho(J_{\mathrm{SPG}}) \approx 0.5 \lambda_{\min}(S_{\mathrm{tan}})$ at $q = 2$, \texttt{12,008 / 46,964} (\texttt{25.57\%}) of solved normal-form QREs fall below $|1 - \rho| < 10^{-13}$ in IEEE-754 \texttt{float64}. While Section 5 validated the balanced relaxation operator $\widetilde{L}_q$ against 60-digit \texttt{mpmath} on 30 extreme-saturation cases, resolving the exact stability signs and ultra-long-horizon transient gains of all \texttt{12,008} deep-boundary population SPG roots requires arbitrary-precision QRE polishing in log-odds coordinates.
+  \item \textbf{Local Linearization and Finite Horizon $H \in \{80, 100\}$}: Our population anomaly indicators measure linearized operator norms $G_H^+(J_q) = \max_{1 \le k \le H} \|J_q^k\|_2$ at $H \in \{80, 100\}$. While \texttt{GAME-02} verified nonlinear trajectory overshoot (\texttt{249.85x}) and local basin return (\texttt{840/840} tested perturbation rays up to $\varepsilon_{\max}$) on Quitting Games, large linear amplification in multi-QRE normal-form games can interact nonlinearly with basin-boundary separatrices of linearly unstable QREs to trigger inter-branch basin escape---a global nonlinear phenomenon left for dedicated study.
+  \item \textbf{Extension to General Markov Games and Stochastic MARL}: Our Quitting-Game benchmark captures binary stopping transitions, and our normal-form theorems analyze stateless strategic coupling at fixed QREs. Extending the sensitivity-power operator $J_q$ to general multi-state discounted Markov games with state-visitation distribution shift \citep[cf.][]{agarwal2021theory} and stochastic minibatch policy-gradient noise represents a natural next frontier.
+\end{enumerate}
+
+\subsection{Reproducibility and Archival Integrity}
+
+All experimental scripts, deterministic self-audit suites, raw JSON result logs, figure/table generators, and preserved pre-redesign failure diagnostics are archived in the public repository \texttt{https://github.com/genta2223/project-janus}:
+
+\begin{itemize}
+  \item \textbf{Frozen Audit Commits}: Sprint 03 experimental closure is locked at commit \texttt{06583e44c7f2ee7bd10d32c3f6e35334feca2754} (\texttt{06583e4}), with all 51 experimental scripts and JSON outputs bitwise-verified via SHA-256 (\texttt{CHECKSUMS.sha256}, \texttt{PASS = 51 / FAIL = 0}). The frozen Claim Ledger (\texttt{paper\_janus\_g/claim\_ledger\_G.md}) and deterministic figure/table generation suite (\texttt{paper\_janus\_g/scripts/generate\_figures\_G.py}) are locked at commit \texttt{b59ed58c7fbfeee844fbd2598c5143ea4513a9e2} (\texttt{b59ed58}).
+  \item \textbf{Zero-Assert Runtime Invariance \& Zero Hardcoding}: Every experimental and figure-generation script enforces zero Python \texttt{assert} statements (\texttt{ast.Assert == 0}), using explicit \texttt{require()} checks invariant under \texttt{python -O}, and every figure (\texttt{Figures G2--G8} in \texttt{.pdf}, \texttt{.svg}, and \texttt{300 dpi} \texttt{.png}) and manuscript table (\texttt{Tables G1--G4} in \texttt{.csv}, \texttt{.json}, and \texttt{.tex}) is generated programmatically from the archived JSON logs without manual number entry.
+  \item \textbf{Preserved Failure History}: In accordance with strict research-integrity auditing, intermediate diagnostic failures encountered prior to the 4-layer engine redesign are permanently preserved without alteration under \texttt{janus\_sprint\_03/failed\_searches/GAME03A\_SELF\_AUDIT\_FAILURE/} (documented in Appendix A).
+\end{itemize}
+
+\appendix
+
+\section{Four-Layer Deterministic Engine Self-Audit and Finite-Difference Truncation Diagnosis}
+
+Before executing the 48,000-game sweep in \texttt{GAME-03A}, the normal-form QRE and tangent-Jacobian engine (\texttt{janus\_sprint\_03/exp\_game03a\_normal\_form.py}) was required to pass a four-layer deterministic self-audit (plus a strictly separated Layer-5 solver audit), archived in \texttt{janus\_sprint\_03/results/game03a\_self\_audit\_report.json}:
+
+\begin{enumerate}
+  \item \textbf{Layer 1 --- Solver-Independent Manufactured QRE Verification (\texttt{30} Cases)}: Across all six $(n, m) \in \{2, 3, 4\} \times \{2, 3\}$ dimensions and five saturation regimes (\texttt{uniform\_interior}, \texttt{nonuniform\_interior}, \texttt{mild\_semiboundary\_1e-3}, \texttt{strong\_semiboundary\_1e-6}, and \texttt{extreme\_saturation\_1e-10}), exact QREs were manufactured analytically via payoff biases $c_{ia} = \beta^{-1} \log p_{ia}^* - g_{ia}(p_{-i}^*)$. Measured fixed-point residuals achieved $\max \|p^* - \sigma_\beta(g(p^*) + c)\|_\infty = 9.44 \times 10^{-16}$ in probability coordinates and $8.92 \times 10^{-15}$ in tangent logit coordinates.
+  \item \textbf{Layer 2 --- Independent Cartesian Payoff Enumeration \& PyTorch Autograd Cross-Check}: Vectorized \texttt{einsum} multilinear payoff contractions (using dedicated non-colliding batch indices) matched brute-force Cartesian product enumeration to $\max \|\cdot\|_2 = 1.57 \times 10^{-15}$, ambient payoff Jacobians $Dg(p^*)$ matched exact \texttt{torch.autograd.functional.jacobian} to $2.02 \times 10^{-15}$, and analytic tangent-space Jacobians $J_q$ matched full end-to-end autograd differentiation of the discrete-time update maps across all three dynamics and all five saturation regimes down to $p_{\min} = 10^{-10}$, achieving \textbf{\texttt{max\_tangent\_jacobian\_vs\_autograd = 1.32e-14}} ($1.319 \times 10^{-14}$ for LBR, $6.693 \times 10^{-15}$ for NPG, and $2.999 \times 10^{-15}$ for SPG).
+  \item \textbf{Layer 3 --- Tangent Basis Orthonormality, Cancellation-Free $S_{\mathrm{tan}}$, and Inverse-Free Intertwining}: Basis check $\|Q_\delta^\top Q_\delta - I\|_F \le 6.32 \times 10^{-16}$ and $\|Q_\delta^\top (I_n \otimes \mathbf{1}_m)\|_F = 0.0$; removing any artificial logit clamp preserved strict positive definiteness down to $p_{\min} = 10^{-10}$ ($\min \lambda(S_{\mathrm{tan}}) = 9.85 \times 10^{-11}$, $\|(S_{\mathrm{tan}}^{1/2})^2 - S_{\mathrm{tan}}\|_F \le 4.32 \times 10^{-16}$); inverse-free whitening intertwining $\|S_{\mathrm{eff}}^{1/2} H_q - J_q S_{\mathrm{eff}}^{1/2}\|_F \le 1.39 \times 10^{-15}$; and logit-to-probability intertwining $\|S_{\mathrm{tan}} \widetilde{J} - J S_{\mathrm{tan}}\|_F \le 1.21 \times 10^{-15}$.
+  \item \textbf{Layer 4 --- Batch Permutation Equivariance \& Non-Coincident Dimensions}: Evaluating batch sizes $B \in \{1, 2, 5, 7\}$ (avoiding coincidental equality between $B$, $n$, and $m$) achieved batch-vs-single discrepancy $\le 1.80 \times 10^{-15}$ and batch-permutation discrepancy identically \texttt{0.0}.
+  \item \textbf{Layer 5 --- Separated Solver Convergence Audit}: Removing any post-hoc \texttt{argmin} cherry-picking across candidate games, the baseline solver was audited separately on deterministic test batches (\texttt{12 / 12} converged) with mandatory full-denominator logging of all non-converged games during population sweeps.
+\end{enumerate}
+
+\subsection*{Archival Note on Pre-Redesign Boundary Finite-Difference Truncation (\texttt{error5\_diagnosis.json})}
+
+During initial engine development prior to the 4-layer redesign, a preliminary self-test attempted to validate the NPG logit-coordinate Jacobian at randomly solved high-$\beta$ equilibria against central finite differences (\texttt{FD}) of step size $h \in [10^{-8}, 10^{-6}]$ perturbed in \emph{probability} coordinates, triggering a self-audit halt archived transparently in \texttt{janus\_sprint\_03/failed\_searches/GAME03A\_SELF\_AUDIT\_FAILURE/error5\_diagnosis.json}. On the diagnosed case ($n = 3, m = 2$, \texttt{natural\_pg}, equilibrium fixed-point residual \texttt{1.08e-19} with semi-boundary saturation $p_{\min}^* = 5.210 \times 10^{-6}$), exact \texttt{autograd} agreed with our analytic Jacobian to \textbf{\texttt{2.29e-16}}, whereas probability-space central finite differences incurred errors of \texttt{7.24e-4} ($h = 10^{-6}$), \texttt{1.80e-4} ($h = 5 \times 10^{-7}$), \texttt{7.20e-6} ($h = 10^{-7}$), and \texttt{7.56e-8} ($h = 10^{-8}$). Because the NPG update evaluates $\log p_{ia}$ near $p_{\min}^* \approx 5.2 \times 10^{-6}$, third-derivative Taylor truncation of $\log(p_{\min}^* \pm h)$ scales as $O(h^2 / (p_{\min}^*)^2) \approx (10^{-7} / 5.2 \times 10^{-6})^2 \approx 3.7 \times 10^{-4}$ (before $S_i$ multiplication), rendering naive probability-coordinate FD mathematically invalid near simplex boundaries unless replaced by exact automatic differentiation (\texttt{autograd}) on manufactured QREs. Rather than relaxing audit tolerances or filtering out small-$p_{\min}^*$ equilibria---both of which were strictly prohibited---we preserved the failure snapshot and replaced FD checks with exact \texttt{autograd} across manufactured QREs down to $p_{\min}^* = 10^{-10}$.
+
+\section{General Whitened Normality Condition and Smooth Drift Extension for Theorem G10}
+
+\subsection{General Necessary and Sufficient Condition for Whitened Normality $[H_q, H_q^\top] = 0$}
+
+For an arbitrary tangent payoff coupling $B \in \mathbb{R}^{d_{\mathrm{tan}} \times d_{\mathrm{tan}}}$, decompose $B = B_{\mathrm{sym}} + B_{\mathrm{skew}}$ into its symmetric part $B_{\mathrm{sym}} = \frac{1}{2}(B + B^\top)$ and skew-symmetric part $B_{\mathrm{skew}} = \frac{1}{2}(B - B^\top)$. Under inverse-free whitening $H_q = A_q + C_q$ with $A_q = I - \alpha S^{q-1} = A_q^\top$, write $C_q = C_{q, +} + C_{q, -}$, where
+
+\[
+C_{q, +} := \alpha\beta S^{q/2} B_{\mathrm{sym}} S^{q/2} = C_{q, +}^\top, \qquad C_{q, -} := \alpha\beta S^{q/2} B_{\mathrm{skew}} S^{q/2} = -C_{q, -}^\top.
+\]
+
+Then $H_q = (A_q + C_{q, +}) + C_{q, -}$ expresses $H_q$ as its unique Hermitian/skew-Hermitian (real symmetric / skew-symmetric) Cartesian decomposition: $\frac{1}{2}(H_q + H_q^\top) = A_q + C_{q, +}$ and $\frac{1}{2}(H_q - H_q^\top) = C_{q, -}$. Under the standard commutator $[X, Y] := X Y - Y X$, a real matrix $M = X + Y$ ($X = X^\top, Y = -Y^\top$) is normal ($[M, M^\top] = 0$) if and only if its symmetric and skew-symmetric parts commute ($[X, Y] = 0$, since $[X+Y, X-Y] = -2[X, Y]$). Consequently,
+
+\[
+[H_q, H_q^\top] = -2 \big[A_q + C_{q, +}, \, C_{q, -}\big] = +2\alpha^2\beta \big[S^{q-1}, \, S^{q/2} B_{\mathrm{skew}} S^{q/2}\big] - 2\alpha^2\beta^2 \big[S^{q/2} B_{\mathrm{sym}} S^{q/2}, \, S^{q/2} B_{\mathrm{skew}} S^{q/2}\big].
+\]
+
+Therefore:
+
+\begin{enumerate}
+  \item For \textbf{purely symmetric} ($B_{\mathrm{skew}} = 0 \implies C_{q, -} = 0$) or \textbf{purely skew-symmetric} ($B_{\mathrm{sym}} = 0 \implies C_{q, +} = 0$) games, $[C_{q,+}, C_{q,-}] = 0$ automatically, so $[H_q, H_q^\top] = 0$ holds \textbf{if and only if $[A_q, C_q] = 0$} (equivalently $[S^{q-1}, S^{q/2} B_{\mathrm{skew}} S^{q/2}] = 0$), which holds unconditionally for all $q \ge 1$ when $B_{\mathrm{skew}} = 0$ (Case A), unconditionally at $q = 1$ when $B_{\mathrm{sym}} = 0$ because $S^0 = I$ (Case B), and under explicit commutation when $B_{\mathrm{sym}} = 0, q > 1$ (Case C).
+  \item For \textbf{general asymmetric} games ($B_{\mathrm{sym}} \neq 0$ and $B_{\mathrm{skew}} \neq 0$), even at $q = 1$ (where $[S^0, C_{1,-}] = 0$), whitened normality requires $[S^{1/2} B_{\mathrm{sym}} S^{1/2}, \, S^{1/2} B_{\mathrm{skew}} S^{1/2}] = 0$, which fails generically in \texttt{independent\_random} and produces the \textbf{Coupling-type} whitened transient anomalies documented in Section 3.3 and Figure G2(b).
+\end{enumerate}
+
+\subsection{Smooth $O(\varepsilon)$ Equilibrium-Drift Correction for Theorem G10 Under Fixed $\beta$}
+
+Fix $\alpha \in (0, 1)$ and inverse temperature $\beta > 0$ (or more generally assume $\beta(\varepsilon) > 0$ satisfies $\sup_{\varepsilon \in (0, \varepsilon_0]} \|\beta(\varepsilon) B(\varepsilon)\|_2 \le M_B < \infty$, explicitly excluding unbounded $\beta \to \infty$ limits where $\beta B$ blows up; \texttt{G-PL02}). Suppose $(S_\varepsilon, B(\varepsilon))$ varies smoothly with $\varepsilon \in (0, \varepsilon_0]$ along a nonlinear QRE curve $p^*(\varepsilon)$ where saturated players have action probabilities $p_{ia}^*(\varepsilon) = \varepsilon \bar{p}_{ia} + O(\varepsilon^2)$ ($a \in Z_i$), so that
+
+\[
+S_A(\varepsilon) = S_A(0) + \varepsilon \Delta S_A(\varepsilon), \qquad \frac{1}{\varepsilon} S_Z(\varepsilon) = S_Z(0) + \varepsilon \Delta S_Z(\varepsilon), \qquad B(\varepsilon) = B(0) + \varepsilon \Delta B(\varepsilon),
+\]
+
+with $S_A(0) \succ 0$, $S_Z(0) \succ 0$, uniformly contractive active limit $\rho(J_{q, AA}(0)) \le 1 - \mu_A < 1$, and bounded remainders $\|\Delta S_A(\varepsilon)\|_2, \|\Delta S_Z(\varepsilon)\|_2, \|\Delta B(\varepsilon)\|_2 \le M$ on $(0, \varepsilon_0]$. By smooth functional calculus on the positive-definite cone ($t \mapsto t^{q-1}$ is $C^\infty$ on $(0, \infty)$ for every real $q > 1$, and $S_Z(0) \succ 0$ lies strictly inside the cone),
+
+\[
+S_Z(\varepsilon)^{q-1} = \varepsilon^{q-1}\big(S_Z(0) + \varepsilon \Delta S_Z(\varepsilon)\big)^{q-1} = \varepsilon^{q-1} S_Z(0)^{q-1} + O(\varepsilon^q),
+\]
+
+while $\widetilde{L}_{AA}(\varepsilon) = \widetilde{L}_{AA}(0) + O(\varepsilon)$ has uniformly bounded inverse $\|(\widetilde{L}_{AA}(\varepsilon) - \mu I_A)^{-1}\|_2 \le C_A$ for small $\varepsilon$ and $|\mu| \le \delta_0$, and the Schur complement cross-term $\widetilde{L}_{ZA}(\varepsilon)(\widetilde{L}_{AA}(\varepsilon) - \mu I_A)^{-1} \widetilde{L}_{AZ}(\varepsilon)$ still scales as $O(\varepsilon^{q/2}) \cdot O(1) \cdot O(\varepsilon^{q/2}) = O(\varepsilon^q)$. Applying the exact same non-circular Step 1 bound ($|\mu(\varepsilon)| \le \|\mathcal{M}_Z(\mu(\varepsilon), \varepsilon)\|_2 = O(\varepsilon^{q-1})$) and Step 2 holomorphic-in-$\widehat{\mu}$ Rouch\'{e} + Bauer--Fike argument from Theorem G10 yields
+
+\[
+1 - \rho\big(J_q(\varepsilon)\big) = \alpha \lambda_{\min}\big(S_Z(0)\big)^{q-1} \varepsilon^{q-1} + O(\varepsilon^q).
+\]
+
+Simultaneously, $\lambda_{\min}(S_\varepsilon) = \lambda_{\min}(S_Z(\varepsilon)) = \varepsilon \lambda_{\min}(S_Z(0)) + O(\varepsilon^2)$, so $\lambda_{\min}(S_\varepsilon)^{q-1} = \varepsilon^{q-1}\lambda_{\min}(S_Z(0))^{q-1}(1 + O(\varepsilon))$. Dividing the two expansions cancels $\varepsilon^{q-1}\lambda_{\min}(S_Z(0))^{q-1}$ and preserves
+
+\[
+\frac{1 - \rho(J_q(\varepsilon))}{\lambda_{\min}(S_\varepsilon)^{q-1}} = \alpha + O(\varepsilon) \xrightarrow{\varepsilon \downarrow 0} \alpha,
+\]
+
+explaining why the empirical median across \texttt{13,475} finite-$\beta$ nonlinear normal-form equilibria in Figure G4 matches $\alpha_{\mathrm{spg}} = 0.500000$ to five-to-six significant digits.
+
+\bibliographystyle{plainnat}
+\bibliography{references_G}
+
+\end{document}

@@ -1,0 +1,770 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!70!black
+}
+
+\setlength{\emergencystretch}{1.5em}
+
+% Standard and custom-numbered theorem environments matching Frozen Claim Ledger IDs
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innermanualtheorem}{Theorem}
+\newenvironment{manualtheorem}[1]{\renewcommand\theinnermanualtheorem{#1}\innermanualtheorem}{\endinnermanualtheorem}
+
+\newtheorem{innermanualproposition}{Proposition}
+\newenvironment{manualproposition}[1]{\renewcommand\theinnermanualproposition{#1}\innermanualproposition}{\endinnermanualproposition}
+
+\newtheorem{innermanualcorollary}{Corollary}
+\newenvironment{manualcorollary}[1]{\renewcommand\theinnermanualcorollary{#1}\innermanualcorollary}{\endinnermanualcorollary}
+
+\newtheorem{innermanuallemma}{Lemma}
+\newenvironment{manuallemma}[1]{\renewcommand\theinnermanuallemma{#1}\innermanuallemma}{\endinnermanuallemma}
+
+\theoremstyle{definition}
+\newtheorem{innermanualremark}{Remark}
+\newenvironment{manualremark}[1]{\renewcommand\theinnermanualremark{#1}\innermanualremark}{\endinnermanualremark}
+
+\title{\textbf{Directional Geometry of Feature Learning in Zero-Error Communication Channels: Generalization Transport, Selective Repair, and Lazy--Rich Accessibility Gaps}}
+\author{Genta Sakaguchi\\
+\small Independent Researcher\\
+\small Repository: \url{https://github.com/genta2223/project-janus}}
+\date{Preprint --- Audit Status: \texttt{PRE\_LATEX\_AUDIT\_REVISED\_V2 | CLAIM\_LEDGER\_V2\_FROZEN | SPRINT\_03\_CLOSED (06583e4)}}
+
+\begin{document}
+
+\maketitle
+
+\begin{quote}
+\small \textbf{Central Thesis}: \emph{Information-preserving representations can exhibit vastly different finite-budget learnability; generalization repair across our tested encodings is not explained by the magnitude of kernel shape change alone, and is diagnostically associated with the alignment direction of transport-active kernel deformation relative to the initial error residual.}
+\end{quote}
+
+\begin{abstract}
+A bijective re-encoding of a discrete state space preserves Shannon mutual information and classical zero-error codebook separability identically, yet can alter out-of-support generalization of gradient-trained neural networks from near-perfect decoding to persistent failure. We investigate this gap on zero-error strong-product communication channels ($C_7^{\boxtimes 2}$ and $C_5^{\boxtimes 3}$ with $K = 10$ disjoint noise balls), comparing structure-aware bijective representations---native cyclic coordinates (\texttt{Rep\_A\_onehot}), 1D base-$n$ lexicographic ball packing (\texttt{Rep\_C\_aligned}), and carry-free Cartesian subcube packing (\texttt{Rep\_D\_carry\_free})---under compositional holdout of unseen noise corners. First, building on classical kernel-regression prediction theory \citep{rasmussen2006gaussian,canatar2021spectral} and constructive block-kernel counterexamples (\textbf{Theorems I1 and I3}), we show that global Kernel-Target Alignment (\texttt{KTA / CKTA}) and unseen spectral coverage (\texttt{KCG}) are algebraically insufficient for generalization, while simultaneously falsifying our own static initial-RKHS rigidity hypothesis (\texttt{H-I2}): at initialization, both Rich-repairable \texttt{Rep\_D\_carry\_free} and carry-fractured \texttt{Rep\_C\_aligned} exhibit well-conditioned unseen Schur complements ($\kappa_2(S_U) \in [1.17, 2.31]$ across all six tested encodings) and nearly identical minimum RKHS repair norms. Second, we develop a \emph{directional transport-perturbation theory} for block kernels (\textbf{Theorems I8--I10}), proving the general positive-semidefinite block-kernel identity $T_1 - T_0 = R_{\mathrm{active}} A_1^\dagger - T_0(I - P_1)$ (reducing to $(\Delta C - T_0 \Delta A) A_1^{-1}$ when $A_1 \succ 0$), classifying pure scalar rescaling (Type 0, $s > 0$), transport/task-neutral (Type 1), and transport-active (Type 2) deformations, and deriving the exact quadratic error-reduction criterion $\cos_{\mathrm{repair}} > \|\Delta Z\|_F / (2\|E_0\|_F)$. Third, using paired same-initialization training of a 3-layer ReLU MLP against its exact full-output frozen initial linearization (\texttt{Lin}) under 1,000-step full-batch gradient descent ($\eta_\alpha = \eta_0 / \alpha^2$, following \citealp{chizat2019lazy}), we record \textbf{Theorem I11} (an exact discrete-time experimental-control lemma for Scale-Matched Linearization Invariance), establishing strict $\alpha$-independence of the \texttt{Lin} trajectory across all $\alpha \in [0.1, 30.0]$. Finally, we uncover \textbf{Selective Repair and Localized Entrapment} in \texttt{Rep\_C\_aligned}: at deep Rich scale $\alpha = 0.1$ on $C_7^{\boxtimes 2}$, \texttt{Rep\_C\_aligned} is \emph{not} incapable of feature learning---it achieves a consistent $+18.75\text{ percentage-point}$ paired Rich Advantage Gap (\texttt{53.75\%} vs. \texttt{35.00\%}, strictly positive in all $8/8$ seeds, exact sign-test $p = 2/2^8 = 0.0078125$) and undergoes the \emph{largest} normalized kernel shape rotation $D_{\mathrm{shape}}$ of any representation (\texttt{0.2325} scalar / \texttt{0.5082} full-output NTK), yet repairs only carry-free classes ($\Delta m_x = +1.12$) while driving mod-$7$ carry-collision classes monotonically deeper into negative margin change ($\Delta m_x$ falling from $-2.14$ at $\alpha = 30.0$ to $-8.79$ at $\alpha = 0.1$, or $-6.64$ below paired \texttt{Lin}).
+\end{abstract}
+
+\section{Introduction}
+
+In classical information theory, channel capacity and zero-error decodability are invariant under arbitrary bijective relabelings of the channel output alphabet. If $\mathcal{X}$ is a finite state space, $Y \in \{0, \dots, K-1\}$ is a uniformly chosen transmitted message from a fixed zero-error codebook whose noisy channel realizations occupy $K$ pairwise disjoint subsets $B(c_0), \dots, B(c_{K-1}) \subset \mathcal{X}$ \citep{shannon1956zero,lovasz1979shannon}, and $\pi: \mathcal{X} \to \mathcal{X}$ is any bijection, then an unbounded decoder observing $\phi(\pi(x))$ enjoys the exact same Bayes error (zero) and fixed-codebook achievable message entropy $I(Y; \phi(\pi(X))) = \log_2 K$ (block rate $\frac{1}{d}\log_2 K$, which is bounded above by---and strictly distinguished from---the ambient graph's asymptotic per-symbol Shannon zero-error capacity $\log_2 \Theta(C_n) := \lim_{m \to \infty} \frac{1}{m}\log_2 \alpha(C_n^{\boxtimes m})$) as one observing $\phi(x)$. In finite-resource differentiable learning, however, a decoder must infer the decision rule from an incomplete subset of noisy channel realizations $T \subset \bigcup_a B(c_a)$ under a fixed architecture, initialization distribution, and gradient-descent step budget, and then generalize compositionally to \emph{unseen noise realizations} $U = \big(\bigcup_a B(c_a)\big) \setminus T$ (where out-of-training-set generalization requires structural inductive bias beyond training labels alone; \citealp{wolpert1996lack}). Under these computational constraints, iso-informational representations cease to be equivalent: one bijective encoding can generalize near $100\%$, while another bijection---even one engineered to \emph{maximize} global kernel-target similarity---traps gradient-based feature learning well below the codebook's $\log_2 K$-bit zero-error ceiling.
+
+Understanding \emph{why} certain information-preserving representations admit feature-learning repair while others fail requires separating static kernel alignment, lazy linearized dynamics, and directional feature evolution. When network outputs are scaled by $\alpha > 0$ so that $\alpha \to \infty$ freezes the empirical Neural Tangent Kernel (NTK; \citealp{jacot2018neural,lee2019wide,chizat2019lazy}), out-of-support generalization is fixed algebraically by the initial kernel's train-to-unseen cross-block operator. Moving into the small-$\alpha$ (``Rich'' or feature-learning) regime permits internal representations and tangent kernels to rotate substantially \citep{woodworth2020kernel,geiger2020disentangling,fort2020deep,baratin2021implicit}. Yet a widespread intuition in empirical deep learning---that representation failure in the Rich regime reflects an inability of the network's kernel to move away from its lazy initialization, or can be diagnosed by scalar Kernel-Target Alignment (\texttt{KTA / CKTA}; \citealp{cristianini2001kernel,cortes2012algorithms})---turns out to fail qualitatively on structured compositional tasks.
+
+\subsection*{Positioning Relative to Existing Literature}
+
+To delineate our contributions clearly, we distinguish established tools we adopt from the new theoretical and empirical results established here:
+
+\begin{enumerate}
+  \item \textbf{Lazy--Rich $\alpha$-Scaling Protocol}: Our experimental control across lazy and feature-learning regimes directly adopts the output-rescaling formulation of \citet{chizat2019lazy}, comparing a rescaled nonlinear network $F_{\alpha, \theta}(x) = f_{\theta_0}(x) + \alpha(f_\theta(x) - f_{\theta_0}(x))$ against its frozen initial linearization $F_{\alpha, \theta}^{\mathrm{lin}}(x) = f_{\theta_0}(x) + \alpha J_{\theta_0}(x)(\theta - \theta_0)$ under scale-matched gradient descent $\eta_\alpha = \eta_0 / \alpha^2$ \citep[see also][]{woodworth2020kernel,geiger2020disentangling}. We do not claim the $\alpha$-scaling paradigm itself as novel; rather, following \citet{chizat2019lazy}, we state an exact discrete-time invariance lemma for the nonzero-initialization full-output linearized baseline (\textbf{Theorem I11}) as an experimental-control guarantee and deploy it as a variance-reduced paired microscope across iso-informational discrete channel encodings.
+  \item \textbf{Kernel Generalization, Alignment, and Dynamic NTK Evolution}: Classical Gaussian-process and kernel-regression theory expresses out-of-sample mean prediction and generalization error through the cross-covariance block $K_{UT} K_{TT}^{-1}$ and eigenmode-target alignment on the training distribution \citep{rasmussen2006gaussian,canatar2021spectral}, while empirical deep-learning studies have documented that the NTK evolves rapidly during early gradient descent and increases its alignment with training labels \citep{fort2020deep,baratin2021implicit,ortizjimenez2021linearized}. However, global scalar alignment summaries (\texttt{KTA / CKTA}) pool all four blocks of $(T, U)$---or evaluate alignment solely on $K_{TT}$---without isolating how finite-step kernel perturbations $\Delta K$ propagate algebraically across the \emph{off-diagonal train-to-unseen transport operator} $T_t = K_{UT}(t) K_{TT}(t)^\dagger$ under deterministic compositional holdout.
+  \item \textbf{Zero-Error Information Theory and No-Free-Lunch Baselines}: Strong-product cycle graphs $C_n^{\boxtimes d}$ are classical benchmarks for Shannon zero-error capacity \citep{shannon1956zero,lovasz1979shannon}, while off-training-set no-free-lunch principles establish that holdout generalization vanishes in expectation when training-to-test structure is uniformly randomized \citep{wolpert1996lack}. Here we use fixed independent-set codebooks on $C_7^{\boxtimes 2}$ ($K = 10$, matching Lov\'{a}sz's $\alpha(C_7^{\boxtimes 2}) = 10$, fixed-codebook message entropy $\log_2 10 \approx 3.3219\text{ bits}$ across $d = 2$ uses) and $C_5^{\boxtimes 3}$ ($K = 10$ disjoint $\{0,1\}^3$ cubes, fixed-codebook entropy $\log_2 10$ across $d = 3$ uses; note that $\alpha(C_5^{\boxtimes 3}) \ge 5 \cdot \alpha(C_5^{\boxtimes 2}) = 25$ and $\Theta(C_5) = \sqrt{5}$, so we study fixed-codebook achievable rate rather than asymptotic graph capacity) as exact zero-error laboratories where Bayes risk is identically zero and local $\{0,1\}^d$ noise fibers can be preserved or fractured in a fully controlled algebraic manner.
+\end{enumerate}
+
+\subsection*{Summary of Contributions}
+
+Anchored in our core message that \emph{finite-budget generalization repair is not explained by kernel rotation magnitude alone, and is diagnostically associated with the alignment direction of transport-active kernel deformation relative to the initial error residual}, this paper establishes five results:
+
+\begin{enumerate}
+  \item \textbf{Controlled Zero-Error Channel Representation Benchmarks and Explicit Prior-Knowledge Accounting (Section 2, Table I3)}: We construct bijective representations on $C_7^{\boxtimes 2}$ and $C_5^{\boxtimes 3}$ under unseen noise-corner holdout, contrasting native cyclic coordinates (\texttt{Rep\_A\_onehot}), 1D base-$n$ lexicographic ball packing (\texttt{Rep\_C\_aligned}), carry-free $2^d$-subcube packing (\texttt{Rep\_D\_carry\_free}), and uniform random permutations (\texttt{Rep\_B\_perm}), while explicitly accounting for channel-geometry prior knowledge (\texttt{I-F10}, \texttt{I-F11}) and the structural absence of carry-free balls on $C_5^{\boxtimes 3}$ where $2^3 > 5$ (\texttt{I-F09}, \texttt{I-C12}).
+  \item \textbf{Transport Decoupling from KTA/KCG and Falsification of Static Initial-RKHS Rigidity (Section 3, Appendix C, Table I3)}: Through explicit positive-definite and PSD isospectral counterexamples (\textbf{Theorem I1}: identical spectrum and identical \texttt{KTA / CKTA} with opposite transport; \textbf{Theorem I3}: identical spectrum and identical \texttt{KCG = 0} complete coverage with opposite transport), a unified fixed-feature repairability model (\texttt{X01}, \textbf{Theorems J1 and J5}), and an initial-NTK Schur-complement audit (\texttt{X04}), we prove that global \texttt{KTA / CKTA} and \texttt{KCG} each fail to control unseen accuracy, \emph{and} we report the direct falsification of our initial static Transport-Rigidity Index (\texttt{TRI}) hypothesis (\texttt{H-I2}, \texttt{I-C05}): at $t = 0$, \texttt{Rep\_D\_carry\_free} and \texttt{Rep\_C\_aligned} have nearly identical static RKHS repair costs (\texttt{9.284} vs. \texttt{9.723} on $C_7^{\boxtimes 2}$).
+  \item \textbf{Directional Transport-Perturbation Theory for Block Kernels (Section 4, Theorems I8--I10)}: We prove the general PSD block-kernel transport perturbation identity with nullspace projection correction (\textbf{Theorem I8}) and its positive-definite reduction (\textbf{Corollary I8.1}), classify kernel changes into Type 0 (pure scalar rescaling $s > 0$), Type 1 (shape-changing yet transport/task-neutral), and Type 2 (transport-active; \textbf{Theorem I9}), and derive the exact quadratic error-drop identity and directional repair cosine threshold for kernel-transport predictions (\textbf{Theorem I10}).
+  \item \textbf{Scale-Matched Linearization Invariance Control Lemma and Two-Level Diagnostic Separation (Section 5, Theorem I11)}: Following \citet{chizat2019lazy}, we state and verify \textbf{Theorem I11} as an exact discrete-time experimental-control lemma showing that full-batch gradient descent on the full-output frozen initial linearization $F_{\alpha, \theta}^{\mathrm{lin}}$ with $\eta_\alpha = \eta_0/\alpha^2$ is strictly independent of $\alpha > 0$, verified bitwise (\texttt{max\_diff = 0.0}) across all six $\alpha$ scales, while strictly separating Level-1 multi-output cross-entropy training dynamics from Level-2 trace-contracted scalar-NTK geometric diagnostics (\texttt{I-F06}, \texttt{I-PL05}).
+  \item \textbf{Selective Repair, Localized Entrapment, and Random-Ensemble Collapse (Sections 6--7, Figures I3--I7, Tables I1--I2)}: Across the matched Lazy--Rich continuum (\texttt{NAC-03R}), we refute the binary notion that \texttt{Rep\_C\_aligned} cannot perform Rich feature learning---documenting a \textbf{\texttt{+18.75 pt}} paired Rich Advantage Gap at $\alpha = 0.1$ on $C_7^{\boxtimes 2}$ (\texttt{8/8} seeds positive, sign-test $p = 0.0078125$) alongside the \emph{largest} kernel shape change $D_{\mathrm{shape}}$ of all representations---and trace its remaining gap to carry-localized margin entrapment ($\Delta m_x = +1.12$ on carry-free balls vs. $-8.79$ on carry-collision balls, with explicit logit-scale confounding controls), concluding with random-bijection ensemble chance and ensemble mutual-information collapse (\textbf{Theorems I2 and I5}).
+\end{enumerate}
+
+\section{Zero-Error Representation Benchmarks}
+
+\subsection{Strong-Product Confusion Channels and Compositional Unseen-Corner Holdout}
+
+Let $\mathbb{Z}_n = \{0, 1, \dots, n-1\}$ denote the cyclic alphabet of size $n$ under addition modulo $n$. Consider a $d$-use discrete memoryless channel whose each symbol $c_r \in \mathbb{Z}_n$ is corrupted independently by binary additive jitter $e_r \in \{0, 1\}$, producing received output
+
+\[
+x = (c + e) \bmod n \in \mathcal{X} := \mathbb{Z}_n^d, \qquad e \in \{0, 1\}^d.
+\]
+
+Two transmitted words $c, c' \in \mathbb{Z}_n^d$ are confusable at the receiver if and only if their output noise balls $B(c) := \{(c + e) \bmod n : e \in \{0, 1\}^d\}$ and $B(c')$ intersect---equivalently, if $(c_r - c'_r) \bmod n \in \{0, 1, n-1\}$ for every coordinate $r \in \{1, \dots, d\}$, which defines adjacency in the $d$-fold strong graph power $C_n^{\boxtimes d}$ \citep{shannon1956zero,lovasz1979shannon}. A \textbf{zero-error codebook} of size $K$ is an independent set $\mathcal{C} = \{c_0, c_1, \dots, c_{K-1}\} \subset \mathbb{Z}_n^d$ in $C_n^{\boxtimes d}$, guaranteeing that the $K$ output balls $B(c_0), \dots, B(c_{K-1})$ are pairwise disjoint ($|B(c_a)| = 2^d$, active channel support $\mathcal{X}_{\mathrm{act}} := \bigsqcup_{a=0}^{K-1} B(c_a)$ of cardinality $N_{\mathrm{act}} = K \cdot 2^d$) and that the ground-truth decoding map $y^*: \mathcal{X}_{\mathrm{act}} \to \{0, \dots, K-1\}$, $y^*(c_a + e \bmod n) = a$, is deterministic and zero-error. Under uniform message transmission $Y \sim \mathrm{Unif}(\{0, \dots, K-1\})$, this fixed $d$-use codebook carries an exact \textbf{fixed-codebook achievable message entropy} of $\log_2 K\text{ bits}$ per $d$-symbol block (finite-block achievable rate $R_{\mathrm{code}} = \frac{1}{d}\log_2 K\text{ bits/use}$, explicitly distinguished throughout from the ambient graph's asymptotic per-use Shannon zero-error capacity $\log_2 \Theta(C_n) := \lim_{m \to \infty} \frac{1}{m}\log_2 \alpha(C_n^{\boxtimes m}) \ge R_{\mathrm{code}}$; \texttt{I-PL12}).
+
+To test \emph{compositional out-of-support generalization} rather than i.i.d. memorization, we partition each codeword's noise ball $B(c_a)$ deterministically into $2^d - 1$ training observations and one unseen joint-jitter corner $e^* = \mathbf{1}_d = (1, \dots, 1)$:
+
+\[
+T := \big\{(c_a + e) \bmod n : a \in \{0,\dots,K-1\},\; e \in \{0,1\}^d \setminus \{\mathbf{1}_d\}\big\}, \qquad U := \big\{(c_a + \mathbf{1}_d) \bmod n : a \in \{0,\dots,K-1\}\big\}.
+\]
+
+Notice that $T \cap U = \emptyset$, $|T| = K(2^d - 1)$, and $|U| = K$. Critically, in native coordinates, \emph{every single coordinate value} $(c_{a,r} + 1) \bmod n$ of the held-out corner $x_a^* = (c_a + \mathbf{1}_d) \bmod n \in U$ already appears marginal-wise among the $2^d - 1$ training corners of class $a$ (e.g., for $d = 2$, $(c_{a,1}+1, c_{a,2})$ and $(c_{a,1}, c_{a,2}+1)$ both belong to $T \cap B(c_a)$); only their \emph{conjunctive combination} $e^* = (1, \dots, 1)$ is unseen.
+
+We evaluate two zero-error channel configurations with $K = 10$ classes:
+
+\begin{enumerate}
+  \item \textbf{Primary Benchmark --- $C_7^{\boxtimes 2}$ (\texttt{C7\_d2\_K10})}: Total state space $|\mathcal{X}| = 7^2 = 49$, codebook size $K = \alpha(C_7^{\boxtimes 2}) = 10$ with deterministic maximum independent set
+\end{enumerate}
+
+\[
+\mathcal{C}_{7,2} = \big\{(0,0),\, (0,3),\, (1,5),\, (2,3),\, (3,1),\, (3,6),\, (4,4),\, (5,0),\, (5,2),\, (6,5)\big\},
+\]
+
+active states $N_{\mathrm{act}} = 40$, training set $N_T = 30$ ($3$ corners/class), and unseen test set $N_U = 10$ ($1$ corner/class). Under 1D base-$7$ lexicographic packing (\texttt{Rep\_C\_aligned}, Section 2.2), class $a \in \{0,\dots,9\}$ occupies 1D indices $\{4a, 4a+1, 4a+2, 4a+3\} \subset \{0,\dots,39\}$. Because $4$ does not divide $7$, \textbf{four classes cross a base-$7$ carry boundary} (\texttt{repC\_ball\_carry\_classes = [1, 3, 5, 8]}, where $\lfloor 4a / 7\rfloor \neq \lfloor (4a+3)/7\rfloor$; among these, \textbf{two classes suffer carry rollover directly at the held-out corner $4a+3$}, namely \texttt{repC\_test\_corner\_carry\_classes = [1, 8]} at indices $7 = (1,0)_7$ and $35 = (5,0)_7$), whereas the remaining \textbf{six classes lie strictly within a single base-$7$ row without carry} (\texttt{repC\_no\_carry\_classes = [0, 2, 4, 6, 7, 9]}). Thus $C_7^{\boxtimes 2}$ provides an exact internal split of $4$ carry-fractured balls against $6$ carry-free control balls inside the \emph{same} trained network.
+
+\begin{enumerate}
+  \item \textbf{Comparative Benchmark --- $C_5^{\boxtimes 3}$ (\texttt{C5\_d3\_K10})}: Total state space $|\mathcal{X}| = 5^3 = 125$, codebook size $K = 10$ disjoint $2 \times 2 \times 2$ noise cubes ($N_{\mathrm{act}} = 80$, $N_T = 70$ with $7$ corners/class, $N_U = 10$ with $1$ corner/class). Adhering to mandatory audit disclosure \texttt{I-F09} / \texttt{I-F10} (\texttt{I-C12}), an elementary arithmetic fact distinguishes $C_5^{\boxtimes 3}$ from $C_7^{\boxtimes 2}$: in \texttt{Rep\_C\_aligned}, each noise ball occupies $2^3 = 8$ consecutive base-$5$ integers $[8a, 8a+7]$. Because the block length $8$ strictly exceeds the least-significant digit radix $n = 5$, \emph{every interval of $8$ consecutive integers crosses at least one multiple of $5$}! Consequently, on $C_5^{\boxtimes 3}$, \textbf{all 10 classes (\texttt{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}) contain a mod-$5$ carry boundary, and the non-carry control cohort is strictly empty (\texttt{repC\_no\_carry\_classes = []})} (while \texttt{repC\_test\_corner\_carry\_classes = [1, 6]} at $8(1)+7 = 15$ and $8(6)+7 = 55$ experience carry rollover directly on the held-out corner $8a+7$). Within-network carry vs. non-carry comparison is therefore uniquely defined on $C_7^{\boxtimes 2}$, whereas $C_5^{\boxtimes 3}$ tests scaling to $d = 3$ and contrasts corner-carry classes \texttt{[1, 6]} against internal-carry classes.
+\end{enumerate}
+
+\subsection{Iso-Informational Representations and Structure-Awareness Disclosure}
+
+Every factored coordinate representation in our main study takes the form $\phi_\pi(x) := \phi_A(\pi(x)) \in \{0, 1\}^{nd}$, where $\pi: \mathbb{Z}_n^d \to \mathbb{Z}_n^d$ is a \textbf{strict bijection} on the full state space $\mathcal{X}$ and $\phi_A(z) = \bigoplus_{r=1}^d e_{z_r}^{(n)} \in \{0, 1\}^{nd}$ is the concatenation of $d$ one-hot vectors of length $n$ ($\|\phi_\pi(x)\|_2^2 = d$ for every $x \in \mathcal{X}$). Because $\pi$ is bijective and $\phi_A$ is injective, all representations $\phi_\pi$ are information-theoretically isomorphic, share identical input dimension $D_{\mathrm{in}} = nd$ ($14$ on $C_7^{\boxtimes 2}$, $15$ on $C_5^{\boxtimes 3}$) and Euclidean norm $\sqrt{d}$, and differ \emph{solely} in how $\pi$ aligns noise balls $B(c_a)$ with the Cartesian coordinate fibers of $\mathbb{Z}_n^d$:
+
+\begin{itemize}
+  \item \textbf{\texttt{Rep\_A\_onehot} (Native Cyclic Coordinates, $\pi_A = \mathrm{id}$)}: Preserves the physical channel's cyclic product axes directly. Every noise ball $B(c_a)$ is a genuine $2^d$ Cartesian product $\prod_{r=1}^d \{c_{a,r}, (c_{a,r}+1)\bmod n\}$, so the unseen corner $(c_a + \mathbf{1}_d)\bmod n$ shares each of its $d$ active one-hot coordinates with $2^{d-1}$ training points of its \emph{own} class $a$.
+  \item \textbf{\texttt{Rep\_C\_aligned} (1D Base-$n$ Lexicographic Ball Packing, $\pi_C$)}: Maps the $2^d$ states of ball $B(c_a)$ (ordered lexicographically by $e \in \{0,1\}^d$) to consecutive integers $m \in \{2^d a, \dots, 2^d a + 2^d - 1\}$, converts $m$ into its $d$-digit base-$n$ representation $\pi_C(x) = (m_1, \dots, m_d) \in \mathbb{Z}_n^d$ ($m = \sum_{r=1}^d m_r n^{d-r}$), and maps inactive states $\mathcal{X} \setminus \mathcal{X}_{\mathrm{act}}$ bijectively to $\{K 2^d, \dots, n^d - 1\}$. By packing same-class points into contiguous base-$n$ prefixes (shared most-significant digits $m_1$), \texttt{Rep\_C\_aligned} artificially \emph{boosts} global initial Centered Kernel-Target Alignment (\texttt{CKTA = 0.5416} vs. \texttt{0.5111} for \texttt{Rep\_A\_onehot} on $C_7^{\boxtimes 2}$). However, whenever $2^d a + k$ crosses a multiple of $n$, carry rollover increments $m_{d-1}$ and resets $m_d \to 0$: for a corner-carry class such as $a = 1$ on $C_7^{\boxtimes 2}$ (training indices $4, 5, 6 \mapsto (0,4), (0,5), (0,6)$; unseen corner $7 \mapsto (1,0)$), the unseen corner $(1,0)$ shares \textbf{zero} one-hot coordinates with its own training points (\texttt{m\_1 = 1} matches class $a = 2$ at $(1,1),(1,2),(1,3)$, while \texttt{m\_2 = 0} matches class $a = 0$ at $(0,0)$!).
+  \item \textbf{\texttt{Rep\_D\_carry\_free} (Disjoint Carry-Free $2^d$ Subcube Bijection, $\pi_D$)}: Maps each ball $B(c_a)$ bijectively onto a non-wrapping $2^d$ Cartesian subcube $\prod_{r=1}^d \{2 u_{a,r}, 2 u_{a,r} + 1\} \subset \{0, \dots, n-1\}^d$ (using disjoint subcube anchors $u_a \in \{0, \dots, \lfloor n/2\rfloor - 1\}^d$ or non-overlapping coordinate boxes so no carry rollover ever occurs inside any ball, and completing $\mathcal{X} \setminus \mathcal{X}_{\mathrm{act}}$ bijectively), while intentionally permuting ball anchors so that $\pi_D$ differs from \texttt{Rep\_C\_aligned} on \texttt{100.0\%} of states (\texttt{49/49} on $C_7^{\boxtimes 2}$) and from \texttt{Rep\_A\_onehot} on \texttt{>85\%} of states.
+  \item \textbf{Auxiliary Reference Representations (\texttt{Table I3})}: To anchor our initial-kernel audits (\texttt{NAC-02}, \texttt{X04}), we also evaluate \texttt{Rep\_A\_sincos} (continuous cyclic Fourier embedding $(\cos(2\pi x_r/n), \sin(2\pi x_r/n))_{r=1}^d \in \mathbb{R}^{2d}$), \texttt{Rep\_D\_local\_geom} (simulated-annealing swap repair from \texttt{Rep\_C\_aligned} minimizing intra-ball Hamming distortion without holdout labels), and \texttt{Rep\_B\_perm} (channel-blind uniform random bijection $\pi_B \sim \mathrm{Unif}(S_{n^d})$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{(I3) Structural prior-knowledge audit and $t = 0$ initial-NTK RKHS repairability diagnostics across all six representations on $C_7^{\boxtimes 2}$ (\texttt{tables/tableI3\_representation\_priors\_and\_x04\_falsification.json}, \texttt{.tex}; \texttt{x01\_x04\_repairability.json}, \texttt{i03\_3\_repD\_repair.json}).}
+\label{tab:I3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccccc}
+\toprule
+Representation & Construction Rule & Uses Channel / Ball Geometry? (\texttt{I-F10}, \texttt{I-F11}) & Uses Unseen Holdout Labels $U$? & $C_7^{\boxtimes 2}$ $t=0$ \texttt{CKTA} & $C_7^{\boxtimes 2}$ $t=0$ Analytic NTK Acc & $C_7^{\boxtimes 2}$ 32-Seed Adam MLP Acc & $C_7^{\boxtimes 2}$ $t=0$ \texttt{KCG} & $C_7^{\boxtimes 2}$ $t=0$ $\mathrm{GTE}_{\mathrm{cent}}$ & $C_7^{\boxtimes 2}$ $t=0$ $\mathrm{TRI}_{\mathrm{cent}}$ & $C_7^{\boxtimes 2}$ $t=0$ $\mathcal{C}_{\mathrm{repair}}$ & $C_7^{\boxtimes 2}$ $t=0$ $\kappa_2(S_U)$ & Schur Proj. Residual \\
+\midrule
+\texttt{Rep\_A\_sincos} & Cyclic Fourier embedding & Yes (cyclic group) & No (holdout-blind) & \texttt{0.6143} & \texttt{100.00\%} & \texttt{100.00\%} & \texttt{0.02044} & \texttt{0.3303} & \texttt{16.16} & \texttt{7.165} & \texttt{1.451} & \texttt{1.13e-15} \\
+\texttt{Rep\_A\_onehot} & Native cyclic one-hot & Yes (native axes) & No (holdout-blind) & \texttt{0.5111} & \texttt{20.00\%} & \texttt{97.81\%} & \texttt{0.03434} & \texttt{0.9016} & \texttt{26.25} & \texttt{9.275} & \texttt{2.027} & \texttt{9.48e-16} \\
+\texttt{Rep\_D\_carry\_free} & Disjoint carry-free $2^d$ subcubes & \textbf{Yes (channel-informed)} & No (holdout-blind) & \texttt{0.5111} & \texttt{20.00\%} & \texttt{95.63\%} & \texttt{0.03436} & \texttt{0.8989} & \texttt{26.16} & \texttt{9.284} & \texttt{2.038} & \texttt{9.37e-16} \\
+\texttt{Rep\_D\_local\_geom} & Swap-annealed cube repair & \textbf{Yes (channel-informed)} & No (holdout-blind) & \texttt{0.4842} & \texttt{50.00\%} & \texttt{70.63\%} & \texttt{0.03480} & \texttt{0.8598} & \texttt{24.70} & \texttt{9.463} & \texttt{2.313} & \texttt{1.02e-15} \\
+\texttt{Rep\_C\_aligned} & 1D base-$n$ lex ball packing & \textbf{Yes (codebook balls)} & No (holdout-blind) & \texttt{0.5416} & \texttt{50.00\%} & \texttt{40.94\%} & \texttt{0.03364} & \texttt{0.9278} & \texttt{27.58} & \texttt{9.723} & \texttt{2.170} & \texttt{7.25e-16} \\
+\texttt{Rep\_B\_perm} & Uniform random bijection & No (channel-blind) & No (holdout-blind) & \texttt{0.3360} & \texttt{0.00\%} & \texttt{4.06\%} & \texttt{0.03465} & \texttt{1.2682} & \texttt{36.60} & \texttt{10.730} & \texttt{2.241} & \texttt{7.67e-16} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Mandatory Disclosure on Structure-Aware Design (\texttt{I-F10}, \texttt{I-F11}, \texttt{I-C04}, \texttt{I-C13})}: As documented in \textbf{Table I3}, both \texttt{Rep\_C\_aligned} and \texttt{Rep\_D\_carry\_free} are \textbf{structure-aware representation designs} that explicitly utilize knowledge of the channel's output noise balls $B(c_a)$ (while remaining strictly blind to which realizations belong to the unseen test set $U$). Their comparison is a \emph{controlled causal intervention} isolating Cartesian fiber preservation (\texttt{Rep\_D\_carry\_free}) from carry-fractured 1D packing (\texttt{Rep\_C\_aligned}) at equal information content; we explicitly do \textbf{not} claim that gradient descent automatically discovers \texttt{Rep\_D\_carry\_free} from an unknown channel-blind permutation (\texttt{Rep\_B\_perm}) using training samples alone (\texttt{I-C13}, Section 7).
+
+\section{Generalization Transport and Falsification of Static TRI}
+
+\subsection{Four-Block Kernel Partition and Algebraic Decoupling from KTA and KCG}
+
+Given $N = N_T + N_U$ active points ordered as $(T, U)$ and a scalar positive-semidefinite kernel $K \in \mathbb{R}^{N \times N}$, partition $K$ and the target matrix $Y = \begin{psmallmatrix} Y_T \\ Y_U \end{psmallmatrix} \in \mathbb{R}^{N \times K}$ (either one-hot $Y^{\mathrm{oh}} \in \{0,1\}^{N \times K}$ or zero-mean centered $Y^{\mathrm{cent}} = Y^{\mathrm{oh}} - \frac{1}{K}\mathbf{1}\mathbf{1}^\top$) into training and unseen blocks:
+
+\[
+K = \begin{pmatrix} K_{TT} & K_{TU} \\ K_{UT} & K_{UU} \end{pmatrix} \succeq 0, \qquad K_{TU} = K_{UT}^\top.
+\]
+
+Minimum-norm ridgeless kernel regression on $T$ (producing exact training interpolation whenever $Y_T \in \operatorname{Range}(K_{TT})$, and minimum-norm least-squares projection in RKHS when $K_{TT}$ is singular) predicts unseen outputs $Z_0 := T_0 Y_T$ via the standard conditional Gaussian-process / kernel-regression mean operator \citep{rasmussen2006gaussian,canatar2021spectral}, expressed through the \textbf{cross-block transport operator} and \textbf{unseen Schur complement}:
+
+\[
+T_0 := K_{UT} K_{TT}^\dagger \in \mathbb{R}^{N_U \times N_T}, \qquad S_U := K_{UU} - K_{UT} K_{TT}^\dagger K_{TU} \succeq 0.
+\]
+
+Assuming nonzero denominators ($\|K\|_F > 0, \|Y Y^\top\|_F > 0$ for \texttt{KTA}; $\|H K H\|_F > 0, \|H Y Y^\top H\|_F > 0$ with $H = I_N - \frac{1}{N}\mathbf{1}\mathbf{1}^\top$ for \texttt{CKTA}; $\operatorname{Tr}(K_{UU}) > 0$ for \texttt{KCG}; $N_U > 0$ for \texttt{GTE}; and $\mathrm{KCG}(K) > 0$ whenever $\mathrm{TRI}(K) := \mathrm{GTE}(K, Y) / \mathrm{KCG}(K)$ is formed; \texttt{I-PL09}), these define the \textbf{Generalization Transport Error} $\mathrm{GTE}(K, Y) := \frac{1}{N_U}\|Y_U - T_0 Y_T\|_F^2$ (with normalized variant $\mathrm{GTE}_{\mathrm{norm}} := \|Y_U - T_0 Y_T\|_F^2 / \|Y_U\|_F^2$ when $\|Y_U\|_F > 0$) and \textbf{Kernel Coverage Gap} $\mathrm{KCG}(K) := \operatorname{Tr}(S_U) / \operatorname{Tr}(K_{UU}) \in [0, 1]$, which measures the fraction of unseen RKHS variance orthogonal to the training span. (In numerical computation, Moore--Penrose pseudoinverses $A^\dagger$ use SVD truncation at \texttt{relative\_tol = 1e-10}; when $A$ is strictly full-rank with smallest singular value well above \texttt{relative\_tol * sigma\_max(A)}, as in all empirical initial and dynamic training blocks here, truncation vanishes identically, whereas genuinely ill-conditioned Gram matrices whose non-zero singular values straddle the cutoff can be sensitive to threshold selection---hence our explicit multi-cutoff sensitivity audit across \texttt{relative\_tol} $\in \{10^{-6}, 10^{-8}, 10^{-10}, 10^{-12}\}$ in \texttt{X04}.)
+
+Global Kernel-Target Alignment $\mathrm{KTA}(K, Y) = \frac{\langle K, G_Y\rangle_F}{\|K\|_F \|G_Y\|_F}$ (evaluated with signed target Gram $G_Y^{\pm} = (2y - 1)(2y - 1)^\top$ or $\{0,1\}$ class-equivalence Gram $G_Y^{01} = Y^{\mathrm{oh}} (Y^{\mathrm{oh}})^\top$, alongside centered $\mathrm{CKTA}(K, Y) = \frac{\langle H K H, H G_Y H\rangle_F}{\|H K H\|_F \|H G_Y H\|_F}$; \citealp{cristianini2001kernel,cortes2012algorithms}) aggregates all four blocks $(K_{TT}, K_{TU}, K_{UT}, K_{UU})$ into a single inner product, while \texttt{KCG} inspects whether unseen features lie \emph{inside} the training span without checking \emph{which training labels} they attach to. Two complementary analytical counterexamples---whose closed-form expressions match independent IEEE-754 \texttt{float64} matrix evaluations to $1.11 \times 10^{-16}$ (\texttt{paper\_janus\_i/audit\_addendum\_I1\_I3.json}) and reproduce the 6-decimal-rounded values persisted in \texttt{janus\_sprint\_02/results/nac02\_suite.json} and \texttt{janus\_sprint\_02\_5/results/i03\_mechanism.json} (with complete explicit matrix proofs in \textbf{Appendix C})---isolate these two failure modes separately (\texttt{I-PL01}, \texttt{I-PL02}, \texttt{I-PL08}):
+
+\begin{manualtheorem}{I1}[Isospectral Positive-Definite Kernels with Identical KTA and CKTA, Opposite Transport]
+Let $N = 8$ points carry balanced binary labels $y = (0, 0, 0, 0, 1, 1, 1, 1)^\top$ ($K = 2$) under the balanced train/unseen split $T = \{0, 1, 4, 5\}$ ($N_T = 4$) and $U = \{2, 3, 6, 7\}$ ($N_U = 4$). Define the $4 \times 4$ intra-class blocks $B_{\mathrm{iso}} := \operatorname{blkdiag}\!\left(\begin{psmallmatrix} 1 & 0.9 \\ 0.9 & 1 \end{psmallmatrix}, \begin{psmallmatrix} 1 & 0.9 \\ 0.9 & 1 \end{psmallmatrix}\right)$ and $B_{\mathrm{trans}} := \begin{psmallmatrix} I_2 & 0.9 I_2 \\ 0.9 I_2 & I_2 \end{psmallmatrix}$, and set $K_{\mathrm{iso}} := \operatorname{blkdiag}(B_{\mathrm{iso}}, B_{\mathrm{iso}}) \succ 0$ and $K_{\mathrm{trans}} := \operatorname{blkdiag}(B_{\mathrm{trans}}, B_{\mathrm{trans}}) = \Pi_{\mathrm{intra}}^\top K_{\mathrm{iso}} \Pi_{\mathrm{intra}} \succ 0$, where $\Pi_{\mathrm{intra}}$ swaps indices $(1 \leftrightarrow 2)$ and $(5 \leftrightarrow 6)$ strictly within identical-label blocks ($\Pi_{\mathrm{intra}} Y = Y$). Then $K_{\mathrm{trans}}$ and $K_{\mathrm{iso}}$ share the exact same eigenvalue spectrum $\{0.1^{(4)}, 1.9^{(4)}\}$, the exact same global alignments $\mathrm{KTA}_{\mathrm{signed}} = \frac{19}{2\sqrt{362}} \approx 0.499309$, $\mathrm{KTA}_{01} = \frac{19}{2\sqrt{181}} \approx 0.706129$, and $\mathrm{CKTA} = \frac{19}{\sqrt{1087}} \approx 0.576287$, yet induce opposite cross-block transport on $(T, U)$: $K_{\mathrm{trans}}$ yields $T_0^{\mathrm{trans}} = 0.9 I_4$, $\mathrm{KCG} = 0.19$, $\mathrm{GTE}_{\mathrm{norm}} = 0.01$ ($\mathrm{GTE}_{\mathrm{oh}} = 0.01$), and unseen accuracy $100\%$, whereas $K_{\mathrm{iso}}$ has $K_{UT} = 0$, $T_0^{\mathrm{iso}} = 0$, $\mathrm{KCG} = 1.00$, $\mathrm{GTE}_{\mathrm{norm}} = 1.00$ ($\mathrm{GTE}_{\mathrm{oh}} = 1.00$), and unseen accuracy $0\%$ under the strict unique-argmax classification rule (which scores exact zero-margin ties $\widehat{Y}_U(x) = (0, 0)$ as unrecovered / incorrect; under uniform random tie-breaking, expected accuracy is $1/K = 50\%$, still separated by $50\text{ percentage points}$ from $K_{\mathrm{trans}}$).
+\end{manualtheorem}
+
+\begin{manualtheorem}{I3}[Isospectral PSD Kernels with Identical KCG---Including Complete Coverage $\mathrm{KCG} = 0$---Yet Opposite Transport]
+For every $\varepsilon \ge 0$, let $N_T = 2, N_U = 2, K = 2$ with fixed one-hot labels $Y_T = Y_U = I_2$, and define the $4 \times 4$ symmetric PSD block kernels
+\[
+K_{\mathrm{good}}(\varepsilon) := \begin{pmatrix} (1+\varepsilon) I_2 & I_2 \\ I_2 & (1+\varepsilon) I_2 \end{pmatrix} \succeq 0, \qquad K_{\mathrm{wrong}}(\varepsilon) := \begin{pmatrix} (1+\varepsilon) I_2 & P \\ P & (1+\varepsilon) I_2 \end{pmatrix} \succeq 0, \qquad P := \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+\]
+Because $K_{\mathrm{wrong}}(\varepsilon) = Q^\top K_{\mathrm{good}}(\varepsilon) Q$ via the unseen-block permutation $Q = \operatorname{blkdiag}(I_2, P)$ (which permutes unseen labels $P Y_U \neq Y_U$), the two kernels do \textbf{not} share equal \texttt{KTA / CKTA} on the fixed label vector $Y = \begin{psmallmatrix} I_2 \\ I_2 \end{psmallmatrix}$ (at $\varepsilon = 0$, $\mathrm{KTA}_{01} = 1.0$ vs. $0.5$ and $\mathrm{CKTA} = 1.0$ vs. $0.0$; equal-\texttt{KTA/CKTA} decoupling is proved separately by Theorem I1). Instead, for every $\varepsilon \ge 0$, $K_{\mathrm{good}}(\varepsilon)$ and $K_{\mathrm{wrong}}(\varepsilon)$ share identical eigenvalue spectra $\{\varepsilon, \varepsilon, 2+\varepsilon, 2+\varepsilon\}$, identical Schur complements $S_U(\varepsilon) = \frac{\varepsilon(2+\varepsilon)}{1+\varepsilon} I_2$, and identical Kernel Coverage Gap $\mathrm{KCG}(\varepsilon) = \frac{\varepsilon(2+\varepsilon)}{(1+\varepsilon)^2}$---reaching \textbf{complete spectral coverage $\mathrm{KCG}(0) = 0$} at $\varepsilon = 0$---yet induce opposite exact transport operators and one-hot Generalization Transport Errors (\texttt{I-PL01}, \texttt{I-PL02}):
+\[
+T_{\mathrm{good}}(\varepsilon) = \frac{1}{1+\varepsilon} I_2, \quad \mathrm{GTE}_{\mathrm{oh}}\big(K_{\mathrm{good}}(\varepsilon)\big) = \left(\frac{\varepsilon}{1+\varepsilon}\right)^2 \xrightarrow{\varepsilon \to 0} 0 \;\; (\text{unseen accuracy } 100\% \text{ for all } \varepsilon \ge 0),
+\]
+\[
+T_{\mathrm{wrong}}(\varepsilon) = \frac{1}{1+\varepsilon} P, \quad \mathrm{GTE}_{\mathrm{oh}}\big(K_{\mathrm{wrong}}(\varepsilon)\big) = 1 + \frac{1}{(1+\varepsilon)^2} \xrightarrow{\varepsilon \to 0} 2 \;\; (\text{unseen accuracy } 0\% \text{ for all } \varepsilon \ge 0).
+\]
+\end{manualtheorem}
+
+Empirically, across 10,000 structured and random bijections (\texttt{NAC-02}), and concretely in Table I3, \texttt{Rep\_C\_aligned} achieves \emph{higher} initial \texttt{CKTA} (\texttt{0.5416}) and \emph{lower} \texttt{KCG} (\texttt{0.03364}) than both \texttt{Rep\_A\_onehot} (\texttt{CKTA = 0.5111}, \texttt{KCG = 0.03434}) and \texttt{Rep\_D\_carry\_free} (\texttt{CKTA = 0.5111}, \texttt{KCG = 0.03436}), yet collapses to \texttt{40.94\%} 32-seed Adam MLP unseen accuracy versus \texttt{97.81\%} and \texttt{95.63\%}. Dissecting the $10 \times 10$ inter-class transport matrix $\mathcal{M}_{ab}(0) := (T_0 Y_T^{\mathrm{oh}})_{x_a^*, b}$ on $C_7^{\boxtimes 2}$ (\texttt{i03\_mechanism.json}) shows why: on \texttt{Rep\_C\_aligned}, carry rollover creates catastrophic cross-class mis-transport $\max_{a \neq b} \mathcal{M}_{ab}(0) = \mathbf{0.7753}$ (e.g., corner-carry class $a = 1$ puts weight $0.5078$ on class $2$ and $0.5466$ on class $3$, with self-transport $-0.0854$), yielding \texttt{0.00\%} (\texttt{0/4}) initial NTK accuracy on carry balls \texttt{[1, 3, 5, 8]} versus \texttt{83.33\%} (\texttt{5/6}) on carry-free balls \texttt{[0, 2, 4, 6, 7, 9]}.
+
+\subsection{Fixed-Feature Repairability (\texttt{X01}) and Direct Falsification of Static TRI (\texttt{X04})}
+
+Can an initial mis-transport $E_0 = Y_U - T_0 Y_T \neq 0$ be overcome without changing the kernel, or can Rich-regime learnability be predicted from a static $t = 0$ RKHS repair-cost index?
+
+In our unified $4$-point linear toy model \texttt{X01} (\texttt{janus\_sprint\_03/results/x01\_x04\_repairability.json} and \texttt{sprint03\_wave1\_audit\_addendum.json}, \textbf{Theorems J1 and J5}), we couple an ill-conditioned training Gram block $K_{TT}(L) = \begin{psmallmatrix} 1/L & c \\ c & L \end{psmallmatrix} \succ 0$ ($L \in [1, 100], c = 0.3$) with explicit feature matrices $\Phi_T = [K_{TT}^{1/2}, \, 0_{2\times 2}] \in \mathbb{R}^{2 \times 4}$ and $\Phi_U = [W K_{TT}^{1/2}, \, \varepsilon I_2] \in \mathbb{R}^{2 \times 4}$ ($\|\Phi \Phi^\top - K_{\mathrm{full}}\|_F \le 5.68 \times 10^{-14}$), where $W = P$ induces wrong transport and $S_U = \varepsilon^2 I_2$:
+
+\begin{itemize}
+  \item \textbf{Theorem J1 (Preconditioning vs. Transport Invariance)}: Replacing anisotropic training gradient steps $D_{\mathrm{aniso}}(L) = \operatorname{diag}(L, 1/L)$ by balanced preconditioning $D_{\mathrm{bal}} = K_{TT}^{-1}$ eliminates non-normal training amplification ($G_H^+: 40.001 \to 0.200$ at $L = 100$) while leaving asymptotic unseen predictions $f_U(\infty) = K_{UT} K_{TT}^{-1} Y_T$ \textbf{strictly invariant} ($\|f_U^{\mathrm{aniso}}(\infty) - f_U^{\mathrm{bal}}(\infty)\|_F \le 2.22 \times 10^{-16}$). Optimization preconditioning on $T$ cannot alter lazy cross-block transport.
+  \item \textbf{Theorem J5 (Minimum RKHS Excess-Norm Repair Cost)}: Among all RKHS functions $f$ interpolating $f(T) = Y_T$ and $f(U) = Y_U$, exact repair is feasible if and only if $\operatorname{Range}(E_0^\top) \subseteq \operatorname{Range}(S_U)$---that is, $(I - S_U S_U^\dagger) E_0 = 0$---in which case the minimum excess RKHS norm $\|f\|_K^2 - \|f_{\min, T}\|_K^2$ equals $\mathcal{C}_{\mathrm{repair}}(K)^2 := \operatorname{Tr}(E_0^\top S_U^\dagger E_0)$ (verified against explicit feature-space excess weight norm $\|w^*\|_2^2 - \|w_{\min, T}\|_2^2$ to relative error $1.17 \times 10^{-9}$). In \texttt{X01} with $W = P$, at \textbf{$\varepsilon = 0$} ($S_U = 0$, $\operatorname{rank}(\Phi) = 2$), exact repair is \textbf{strictly infeasible} (\texttt{exact\_repair\_feasible = False}, \texttt{irreparable\_fraction = 1.0}, \texttt{exact\_feasible\_repair\_cost = +inf}, explicitly distinguished in our addendum from the projected subspace pseudoinverse quantity $\sqrt{\operatorname{Tr}(E_0^\top S_U^\dagger E_0)} = 0$ when $S_U^\dagger = 0$); for \textbf{$\varepsilon > 0$} ($\operatorname{rank}(\Phi) = 4$), exact repair is feasible with excess norm $\mathcal{C}_{\mathrm{repair}} = 2 / \varepsilon$ independent of $L$.
+\end{itemize}
+
+Motivated by Theorem J5, we formulated---and immediately subjected to falsification in \texttt{X04}---\textbf{Hypothesis \texttt{H-I2}}: \emph{that Rich-regime learnability across bijective encodings is predictable from static $t = 0$ RKHS repair difficulty, measured either by the Transport-Rigidity Index $\mathrm{TRI}_0 := \mathrm{GTE}(K_0) / \mathrm{KCG}(K_0)$ or by $\mathcal{C}_{\mathrm{repair}}(K_0) = \sqrt{\operatorname{Tr}(E_0^\top S_U(0)^\dagger E_0)}$.}
+
+\textbf{Direct Falsification of Static \texttt{H-I2} (\texttt{X04}, Table I3, \texttt{I-C05}, \texttt{I-F04})}: Evaluating the exact initial analytic NTK $K_0$ of our 3-layer ReLU MLP across all six representations on both $C_7^{\boxtimes 2}$ and $C_5^{\boxtimes 3}$ (and across four relative SVD cutoffs $10^{-6}, 10^{-8}, 10^{-10}, 10^{-12}$) \textbf{decisively falsifies \texttt{H-I2}}:
+
+\begin{enumerate}
+  \item Across all 12 \texttt{(channel, representation)} pairs---including uniform random permutations \texttt{Rep\_B\_perm}---the unseen Schur complement $S_U(0)$ has full rank \texttt{10 / 10}, benign condition number \textbf{$\kappa_2(S_U(0)) \in [1.17, 2.31]$} (\texttt{[1.45, 2.31]} on $C_7^{\boxtimes 2}$ and \texttt{[1.17, 1.98]} on $C_5^{\boxtimes 3}$), and near-zero Schur projection residual $\|(I - S_U S_U^\dagger) E_0\|_F / \|E_0\|_F \le \mathbf{1.25 \times 10^{-15}}$ (\texttt{exact\_repair\_feasible = True} everywhere).
+  \item Most decisively, on $C_7^{\boxtimes 2}$, \texttt{Rep\_D\_carry\_free} (which jumps from \texttt{20.00\%} initial NTK accuracy to \texttt{95.63\%} Full MLP accuracy) and \texttt{Rep\_C\_aligned} (which degrades from \texttt{50.00\%} initial NTK accuracy to \texttt{40.94\%} Full MLP accuracy) exhibit virtually indistinguishable static $t = 0$ rigidity: \textbf{$\mathrm{TRI}_{\mathrm{cent}}(0) = 26.16$ vs. $27.58$} (\texttt{26.25} on \texttt{Rep\_A\_onehot}) and \textbf{$\mathcal{C}_{\mathrm{repair}}(0) = 9.284$ vs. $9.723$} (\texttt{9.275} on \texttt{Rep\_A\_onehot}---less than a $4.8\%$ difference!).
+\end{enumerate}
+
+Why is \texttt{Rep\_A\_onehot} / \texttt{Rep\_D\_carry\_free} just as statically ``rigid'' at $t = 0$ as \texttt{Rep\_C\_aligned}? In a $2 \times 2$ Cartesian one-hot box $\{(0,0), (0,1), (1,0), (1,1)\}$, a rotationally invariant dot-product kernel $k_0(\phi(x), \phi(x')) = \psi(\langle \phi(x), \phi(x')\rangle)$ depends only on Hamming overlap. The three training corners $(0,0), (0,1), (1,0)$ give additive marginal evidence for $x_1 = 1$ and $x_2 = 1$, leaving $(1,1)$ at \texttt{20.00\%} initial accuracy (\texttt{mean\_margin = -0.0414}) until hidden ReLU units \emph{dynamically align} with the conjunctive feature $x_1 \wedge x_2$. Separation between \texttt{Rep\_D\_carry\_free} and \texttt{Rep\_C\_aligned} does not reside in static $t = 0$ RKHS norms; it emerges dynamically during feature learning.
+
+\section{Directional Repair Theory (Theorems I8, I9, and I10)}
+
+To analyze how dynamic kernel evolution $K_0 \to K_1$ (or $K_0 \to K_t$) alters unseen generalization, we derive an exact operator perturbation identity for $T_1 - T_0$, classify transport-neutral versus transport-active kernel deformations, and establish exact geometric conditions for transport error reduction.
+
+\subsection{General PSD Transport Perturbation Identity (Theorem I8 and Corollary I8.1)}
+
+Following audit rule \texttt{I-F04} / \texttt{I-F05}, we state the transport perturbation identity first in full positive-semidefinite generality---retaining the exact nullspace projection term required whenever training Gram matrices may be rank-deficient---and then specialize to the strictly positive-definite regime.
+
+\begin{manualtheorem}{I8}[General PSD Transport Perturbation Identity]
+Let $K_0 = \begin{psmallmatrix} A_0 & B_0 \\ C_0 & D_0 \end{psmallmatrix} \succeq 0$ and $K_1 = \begin{psmallmatrix} A_1 & B_1 \\ C_1 & D_1 \end{psmallmatrix} \succeq 0$ be symmetric positive-semidefinite block kernels on $(T, U)$ ($A_i \in \mathbb{R}^{N_T \times N_T}$ symmetric PSD, $B_i = C_i^\top \in \mathbb{R}^{N_T \times N_U}$), with Moore--Penrose transport operators $T_0 := C_0 A_0^\dagger$ and $T_1 := C_1 A_1^\dagger$. Define the block perturbations $\Delta A := A_1 - A_0$ and $\Delta C := C_1 - C_0$, the \textbf{active transport residual}
+\[
+R_{\mathrm{active}} := \Delta C - T_0 \Delta A \in \mathbb{R}^{N_U \times N_T},
+\]
+and the orthogonal projector $P_1 := A_1 A_1^\dagger = A_1^\dagger A_1$ onto $\operatorname{Range}(A_1)$. Then
+\[
+T_1 - T_0 = R_{\mathrm{active}} A_1^\dagger - T_0 \big(I_{N_T} - P_1\big).
+\]
+\end{manualtheorem}
+
+\noindent\textit{Proof.} Because $K_0 = \begin{psmallmatrix} A_0 & C_0^\top \\ C_0 & D_0 \end{psmallmatrix} \succeq 0$ is symmetric PSD, for any vector $v \in \operatorname{Ker}(A_0)$ ($A_0 v = 0$) and any $u \in \mathbb{R}^{N_U}, \tau \in \mathbb{R}$, nonnegativity of the quadratic form $\begin{pmatrix} \tau v^\top & u^\top \end{pmatrix} K_0 \begin{pmatrix} \tau v \\ u \end{pmatrix} = 2\tau (u^\top C_0 v) + u^\top D_0 u \ge 0$ for all $\tau \in \mathbb{R}$ forces $u^\top C_0 v = 0$ for all $u$, hence $C_0 v = 0$. Thus $\operatorname{Ker}(A_0) \subseteq \operatorname{Ker}(C_0)$, or equivalently $\operatorname{Range}(C_0^\top) \subseteq \operatorname{Range}(A_0^\top) = \operatorname{Range}(A_0)$. Since $A_0^\dagger A_0$ is the orthogonal projector onto $\operatorname{Range}(A_0^\top) = \operatorname{Ker}(A_0)^\perp$, we have $C_0 (I_{N_T} - A_0^\dagger A_0) = 0$, which gives the exact factorization
+
+\[
+C_0 = C_0 A_0^\dagger A_0 = T_0 A_0.
+\]
+
+Substituting $C_0 = T_0 A_0$ and $A_0 = A_1 - \Delta A$ into $C_1 = C_0 + \Delta C$ yields
+
+\[
+C_1 = T_0 A_0 + \Delta C = T_0 (A_1 - \Delta A) + \Delta C = T_0 A_1 + (\Delta C - T_0 \Delta A) = T_0 A_1 + R_{\mathrm{active}}.
+\]
+
+Right-multiplying by $A_1^\dagger$ and using $A_1 A_1^\dagger = P_1$ gives
+
+\[
+T_1 = C_1 A_1^\dagger = T_0 (A_1 A_1^\dagger) + R_{\mathrm{active}} A_1^\dagger = T_0 P_1 + R_{\mathrm{active}} A_1^\dagger.
+\]
+
+Subtracting $T_0$ from both sides yields $T_1 - T_0 = R_{\mathrm{active}} A_1^\dagger - T_0 (I_{N_T} - P_1)$. \hfill$\square$
+
+\begin{manualcorollary}{I8.1}[Positive-Definite Training Block Case]
+If $A_1 \succ 0$ is strictly positive definite (whether $A_0 \succeq 0$ is singular or $A_0 \succ 0$), then $A_1^\dagger = A_1^{-1}$ and $P_1 = A_1 A_1^{-1} = I_{N_T}$, so the nullspace projection term $-T_0(I_{N_T} - P_1)$ vanishes identically and
+\[
+T_1 - T_0 = R_{\mathrm{active}} A_1^{-1} = \big(\Delta C - T_0 \Delta A\big) A_1^{-1}.
+\]
+\end{manualcorollary}
+
+\textbf{Numerical Audit Note (\texttt{I-F05})}: Across every representation, seed, $\alpha$, and checkpoint in \texttt{NAC-03R}, the empirical scalar training Gram block $A_t = K_{TT}^{\mathrm{scalar}}(t)$ has full rank (\texttt{30/30} on $C_7^{\boxtimes 2}$ and \texttt{70/70} on $C_5^{\boxtimes 3}$), placing all empirical trajectories strictly inside Corollary I8.1. In \texttt{nac03r\_per\_seed\_trajectories.json}, the verification monitor \texttt{theorem\_I8\_operator\_residual} ($\|(T_t - T_0) - R_{\mathrm{active}}(t) A_t^\dagger\|_F$) was persisted via 8-decimal-place rounding (\texttt{round(val, 8)}, recording \texttt{0.0} throughout because raw IEEE-754 \texttt{float64} residuals are $\le 10^{-13}$); we treat it strictly as a runtime algebraic consistency check rather than an empirical statistic.
+
+\subsection{Taxonomy of Kernel Deformations: Scale, Neutral Shape, and Active Transport (Theorem I9)}
+
+During cross-entropy training of ReLU networks without weight decay, parameter norms grow rapidly once training accuracy reaches $100\%$, inflating raw Frobenius kernel drift $D_K(K_1, K_0) := \|K_1 - K_0\|_F / \|K_0\|_F$ by two orders of magnitude. To separate trivial rescaling from genuine geometric rotation, define the \textbf{kernel scale factor} $s_K$ and \textbf{normalized kernel shape distance} $D_{\mathrm{shape}}$ (requiring nonzero kernels $\|K_0\|_F > 0, \|K_1\|_F > 0$; \texttt{I-PL09}):
+
+\[
+s_K(K_1, K_0) := \frac{\|K_1\|_F}{\|K_0\|_F}, \qquad D_{\mathrm{shape}}(K_1, K_0) := \left\|\frac{K_1}{\|K_1\|_F} - \frac{K_0}{\|K_0\|_F}\right\|_F = \sqrt{2\big(1 - \cos(K_1, K_0)\big)}.
+\]
+
+Note that while $D_{\mathrm{shape}} \in [0, 2]$ on general nonzero matrices, for any two nonzero symmetric positive-semidefinite kernels $K_0, K_1 \succeq 0$ one has $\langle K_1, K_0\rangle_F = \operatorname{Tr}(K_1^{1/2} K_0 K_1^{1/2}) \ge 0$, so $\cos(K_1, K_0) \in [0, 1]$ and $D_{\mathrm{shape}}(K_1, K_0) \in [0, \sqrt{2}]$ (\texttt{I-GEM-PL01}). Theorem I8 immediately yields an exact three-tier classification showing why neither $D_K \gg 1$ nor $D_{\mathrm{shape}} \gg 0$ suffices for kernel-transport error reduction:
+
+\begin{manualtheorem}{I9}[Transport-Neutral and Task-Neutral Deformations]
+Let $K_0, K_1 \succeq 0$ satisfy the hypotheses of Theorem I8 with $A_0, A_1 \succ 0$ and training labels $Y_T \in \mathbb{R}^{N_T \times K}$. Kernel deformations $K_0 \to K_1$ partition into three classes:
+\begin{enumerate}
+  \item \textbf{Type 0 (Pure Scalar Rescaling: Scale Inflation, Contraction, or Identity)}: \emph{If $K_1 = s K_0$ for any $s > 0$ (encompassing scale inflation $s > 1$, scale contraction $0 < s < 1$, and identity $s = 1$), then $D_K = |s - 1|$ can be arbitrarily large for $s \gg 1$ (and satisfies $D_K \in (0, 1)$ under contraction $0 < s < 1$, or $D_K = 0$ at $s = 1$) while $D_{\mathrm{shape}}(K_1, K_0) = 0$. Moreover, $\Delta A = (s-1) A_0$ and $\Delta C = (s-1) C_0 = (s-1) T_0 A_0$, so $R_{\mathrm{active}} = \Delta C - T_0 \Delta A \equiv 0$ and $T_1 \equiv T_0$ (zero change in unseen transport).}
+  \item \textbf{Type 1 (Shape-Changing yet Transport-Neutral or Task-Neutral Deformation)}:
+\begin{itemize}
+  \item \emph{(Type 1a: Operator-Level Transport-Neutral)} $D_{\mathrm{shape}}(K_1, K_0) > 0$, yet $\Delta C = T_0 \Delta A$ (for instance, any perturbation restricted to the unseen self-block $\Delta D \neq 0$ with $\Delta A = 0, \Delta C = 0$, or any synchronized training/cross-block rescaling $A_1 = A_0 M, C_1 = C_0 M$ for invertible $M$ preserving PSD structure), which yields $R_{\mathrm{active}} = 0$ and $T_1 - T_0 = 0$.
+  \item \emph{(Type 1b: Task-Neutral)} $T_1 \neq T_0$ ($R_{\mathrm{active}} \neq 0$), yet $A_1^{-1} Y_T \in \operatorname{Ker}(R_{\mathrm{active}})$, so the induced unseen prediction shift $\Delta Z := (T_1 - T_0) Y_T = R_{\mathrm{active}} A_1^{-1} Y_T = 0$ vanishes on the task labels $Y_T$.
+\end{itemize}
+  \item \textbf{Type 2 (Transport-Active Deformation)}: \emph{$\Delta Z = (T_1 - T_0) Y_T = R_{\mathrm{active}} A_1^{-1} Y_T \neq 0$ (which necessarily requires $D_{\mathrm{shape}}(K_1, K_0) > 0$ and $R_{\mathrm{active}} \neq 0$). Relative to initial unseen error $E_0 = Y_U - T_0 Y_T$, Type 2 deformations subdivide into \textbf{Type 2+ (Error-Reducing Repair, $\|E_1\|_F < \|E_0\|_F$)} and \textbf{Type 2- (Mis-Directed / Overshooting Drift, $\|E_1\|_F \ge \|E_0\|_F$)}.}
+\end{enumerate}
+\end{manualtheorem}
+
+\begin{proof}[Proof]
+In (1), $T_0 A_0 = C_0$ gives $R_{\mathrm{active}} = (s-1)C_0 - T_0(s-1)A_0 = 0$, so $T_1 - T_0 = 0$ by Corollary I8.1, and $K_1/\|K_1\|_F = K_0/\|K_0\|_F$ gives $D_{\mathrm{shape}} = 0$. In (2a), Corollary I8.1 gives $T_1 - T_0 = R_{\mathrm{active}} A_1^{-1} = 0 \iff R_{\mathrm{active}} = 0 \iff \Delta C = T_0 \Delta A$. In (2b), $\Delta Z = (T_1 - T_0) Y_T = R_{\mathrm{active}} A_1^{-1} Y_T = 0 \iff A_1^{-1} Y_T \in \operatorname{Ker}(R_{\mathrm{active}})$. In (3), contraposition of (1) and (2a) implies $D_{\mathrm{shape}} > 0$ and $R_{\mathrm{active}} \neq 0$ whenever $\Delta Z \neq 0$.
+\end{proof}
+
+\subsection{Directional Error-Reduction and Margin-Crossing Criteria (Theorem I10)}
+
+When a kernel deformation is Type 2 ($\Delta Z \neq 0$), whether it reduces or increases the kernel-transport prediction residual $\|Y_U - T_1 Y_T\|_F$ satisfies an exact Frobenius inner-product criterion with $E_0$:
+
+\begin{manualtheorem}{I10}[Directional Error-Reduction and Margin-Crossing Criteria]
+Let $E_0 := Y_U - T_0 Y_T$, $E_1 := Y_U - T_1 Y_T$, and $\Delta Z := Z_1 - Z_0 = (T_1 - T_0) Y_T \in \mathbb{R}^{N_U \times K}$. Then:
+\begin{enumerate}
+  \item (Exact Quadratic Error-Drop Decomposition)
+\end{enumerate}
+\[
+\|E_0\|_F^2 - \|E_1\|_F^2 = 2 \langle E_0, \, \Delta Z\rangle_F - \|\Delta Z\|_F^2.
+\]
+\begin{enumerate}
+  \item \emph{(Cosine Threshold for Strict Error Reduction)} \emph{Assuming $E_0 \neq 0$ and $\Delta Z \neq 0$, define the \textbf{transport repair cosine}}
+\end{enumerate}
+\[
+\cos_{\mathrm{repair}} := \frac{\langle E_0, \, \Delta Z\rangle_F}{\|E_0\|_F \, \|\Delta Z\|_F} \in [-1, 1].
+\]
+Then $\|E_1\|_F < \|E_0\|_F$ holds if and only if
+\[
+\cos_{\mathrm{repair}} > \frac{\|\Delta Z\|_F}{2 \|E_0\|_F} > 0.
+\]
+\begin{enumerate}
+  \item \emph{(Pointwise Pairwise Margin-Crossing Criterion under Strict Unique-Argmax)} \emph{For an unseen test point $x \in U$ with true class $a = y^*(x)$ and any competitor class $b \neq a$, let $m_{xab}^{(0)} := Z_{0, xa} - Z_{0, xb}$ denote the initial pairwise prediction margin. Then $Z_{1, xa} > Z_{1, xb}$ holds if and only if}
+\end{enumerate}
+\[
+m_{xab}^{(0)} + \Delta Z_{xa} - \Delta Z_{xb} > 0,
+\]
+and $x$ is classified correctly under the \textbf{strict unique-argmax rule} ($Z_{1, xa} > \max_{b \neq a} Z_{1, xb}$, scoring ties as incorrect; \texttt{I-PL10}) if and only if $\min_{b \neq a} \big(m_{xab}^{(0)} + \Delta Z_{xa} - \Delta Z_{xb}\big) > 0$.
+\end{manualtheorem}
+
+\begin{proof}[Proof]
+Since $E_1 = Y_U - (Z_0 + \Delta Z) = E_0 - \Delta Z$, expanding the squared Frobenius norm yields $\|E_1\|_F^2 = \|E_0 - \Delta Z\|_F^2 = \|E_0\|_F^2 - 2\langle E_0, \Delta Z\rangle_F + \|\Delta Z\|_F^2$, rearranging immediately to (1). For (2), $\|E_1\|_F < \|E_0\|_F \iff \|E_0\|_F^2 - \|E_1\|_F^2 > 0 \iff 2 \|E_0\|_F \|\Delta Z\|_F \cos_{\mathrm{repair}} > \|\Delta Z\|_F^2$; dividing by $2 \|E_0\|_F \|\Delta Z\|_F > 0$ gives $\cos_{\mathrm{repair}} > \|\Delta Z\|_F / (2 \|E_0\|_F)$. For (3), $Z_{1, xa} - Z_{1, xb} = (Z_{0, xa} + \Delta Z_{xa}) - (Z_{0, xb} + \Delta Z_{xb}) = m_{xab}^{(0)} + \Delta Z_{xa} - \Delta Z_{xb} > 0$ for every $b \neq a$ is the definition of unique argmax correctness.
+\end{proof}
+
+\section{Matched Lazy--Rich Dynamics (Theorem I11 \& \texttt{NAC-03R} Setup)}
+
+\subsection{Paired Same-Initialization Architecture and Chizat--Bach Scaling}
+
+In preliminary dynamic-NTK logging (\texttt{I03-R1}, documented in Appendix A), tracking the \emph{ensemble-averaged} scalar kernel $\bar{K}(t) = \frac{1}{8}\sum_{s=0}^7 K^{(s)}(t)$ under unscaled Adam revealed massive scalar inflation ($s_K \approx 67.9\text{--}91.0\times$ accounting for $>99.98\%$ of raw Frobenius drift $D_K$), but lacked a paired same-initialization linearized baseline and damped per-seed directional rotations through ensemble averaging.
+
+To isolate genuine nonlinear feature learning from lazy kernel descent with zero initialization-variance confounding, \texttt{NAC-03R} (\texttt{janus\_sprint\_03/exp\_nac03r\_matched\_lazy\_rich.py}, \texttt{results/nac03r\_matched\_lazy\_rich.json}) instantiates a 3-layer ReLU MLP $f_\theta: \mathbb{R}^{D_{\mathrm{in}}} \to \mathbb{R}^K$ of hidden width $H = 128$,
+
+\[
+f_\theta(x) = W_3 \, \phi_{\mathrm{ReLU}}\big(W_2 \, \phi_{\mathrm{ReLU}}(W_1 x + b_1) + b_2\big) + b_3, \qquad \theta = (W_1, b_1, W_2, b_2, W_3, b_3) \in \mathbb{R}^P,
+\]
+
+across $8$ deterministic initialization seeds ($s \in \{0, \dots, 7\}$, master seed \texttt{20261210}). For each seed $\theta_0$ and each Chizat--Bach scale parameter $\alpha \in \{0.1, 0.3, 1.0, 3.0, 10.0, 30.0\}$ \citep{chizat2019lazy}, we construct two \textbf{paired models sharing the exact same initial weights $\theta_0$ and exact same nonzero initial outputs $f_{\theta_0}(x)$}:
+
+\begin{enumerate}
+  \item \textbf{Full Nonlinear Model (\texttt{Full})}:
+\end{enumerate}
+
+\[
+F_{\alpha, \theta}(x) := f_{\theta_0}(x) + \alpha \big(f_\theta(x) - f_{\theta_0}(x)\big) \in \mathbb{R}^K.
+\]
+
+\begin{enumerate}
+  \item \textbf{Full-Output Frozen Initial Linearization (\texttt{Lin})}:
+\end{enumerate}
+
+\[
+F_{\alpha, \tilde{\theta}}^{\mathrm{lin}}(x) := f_{\theta_0}(x) + \alpha J_{\theta_0}(x)\big(\tilde{\theta} - \theta_0\big) \in \mathbb{R}^K, \qquad J_{\theta_0}(x) := \frac{\partial f_\theta(x)}{\partial \theta}\Big|_{\theta = \theta_0} \in \mathbb{R}^{K \times P}.
+\]
+
+Both models minimize the identical mean multi-class cross-entropy loss on the training set $T$, $\mathcal{L}_T(F) := \frac{1}{N_T} \sum_{x \in T} \ell_{\mathrm{CE}}\big(F(x), y^*(x)\big)$, using \textbf{deterministic full-batch gradient descent} from $\theta^{(0)} = \tilde{\theta}^{(0)} = \theta_0$ for $T_{\mathrm{steps}} = 1,000$ steps with scale-matched step size
+
+\[
+\eta_\alpha := \frac{\eta_0}{\alpha^2}, \qquad \eta_0 = 0.05.
+\]
+
+For each seed $s$ and scale $\alpha$, the \textbf{paired Rich Advantage Gap} on the unseen holdout set $U$ at step $T_{\mathrm{steps}} = 1,000$ is defined as
+
+\[
+\mathrm{RAG}_\alpha^{(s)} := \mathrm{Acc}_U\big(F_{\alpha, \theta^{(1000)}}^{(s)}\big) - \mathrm{Acc}_U\big(F_{\alpha, \tilde{\theta}^{(1000)}}^{\mathrm{lin}, (s)}\big).
+\]
+
+\subsection{Scale-Matched Linearization Invariance Control Lemma (Theorem I11)}
+
+Following the lazy-training rescaling framework of \citet{chizat2019lazy}, an essential experimental-control property of our paired setup (\texttt{I-F03}, \texttt{I-F12}, \texttt{I-PL11}) is that the nonzero-initialization discrete-time \texttt{Lin} baseline does not merely ``approximate'' a lazy limit as $\alpha \to \infty$---its discrete-time output trajectory is \emph{identically independent of $\alpha$} for all $\alpha > 0$. We record this discrete-time verification explicitly as an experimental-control lemma:
+
+\begin{manualtheorem}{I11}[Scale-Matched Linearization Invariance --- Discrete-Time Experimental-Control Lemma, following Chizat et al., 2019]
+Let $\mathcal{L}_T: \mathbb{R}^{N_T K} \to \mathbb{R}$ be any differentiable training objective depending on the stacked training logits $F_T = (F(x))_{x \in T} \in \mathbb{R}^{N_T K}$, with logit gradient $g_T(F_T) := \nabla_{F_T} \mathcal{L}_T(F_T) \in \mathbb{R}^{N_T K}$. Let $\mathbb{K}_{0, X, T} := J_{\theta_0}(X) J_{\theta_0}(T)^\top \in \mathbb{R}^{|X| K \times N_T K}$ denote the uncontracted full-output initial Neural Tangent Kernel between any point set $X$ and $T$. For any $\alpha > 0$, let $\{\tilde{\theta}_\alpha^{(k)}\}_{k \ge 0}$ be the full-batch gradient-descent iterates on $\tilde{\theta} \mapsto \mathcal{L}_T(F_{\alpha, \tilde{\theta}}^{\mathrm{lin}}(T))$ initialized at $\tilde{\theta}_\alpha^{(0)} = \theta_0$ with learning rate $\eta_\alpha = \eta_0 / \alpha^2$, and set $F_k^{(\alpha)}(X) := F_{\alpha, \tilde{\theta}_\alpha^{(k)}}^{\mathrm{lin}}(X)$. Then for every step $k \ge 0$ and every input set $X$ (in particular $X = T$ and $X = U$),
+\[
+F_{k+1}^{(\alpha)}(X) = F_k^{(\alpha)}(X) - \eta_0 \, \mathbb{K}_{0, X, T} \, g_T\!\big(F_k^{(\alpha)}(T)\big), \qquad F_0^{(\alpha)}(X) = f_{\theta_0}(X),
+\]
+which is \textbf{strictly independent of $\alpha > 0$}. Consequently, for all $\alpha, \alpha' > 0$ and all $k \ge 0$, $F_k^{(\alpha)}(X) \equiv F_k^{(\alpha')}(X)$, $\mathcal{L}_T(F_k^{(\alpha)}(T)) \equiv \mathcal{L}_T(F_k^{(\alpha')}(T))$, and $\mathrm{Acc}_U(F_k^{(\alpha)}(U)) \equiv \mathrm{Acc}_U(F_k^{(\alpha')}(U))$.
+\end{manualtheorem}
+
+\noindent\textit{Proof.} Define the rescaled parameter displacement $\delta_\alpha^{(k)} := \alpha \big(\tilde{\theta}_\alpha^{(k)} - \theta_0\big) \in \mathbb{R}^P$, so that $F_k^{(\alpha)}(X) = f_{\theta_0}(X) + J_{\theta_0}(X) \delta_\alpha^{(k)}$ for every set $X$, with initial condition $\delta_\alpha^{(0)} = 0$ and $F_0^{(\alpha)}(X) = f_{\theta_0}(X)$ independent of $\alpha$. By the chain rule applied to $F_{\alpha, \tilde{\theta}}^{\mathrm{lin}}(T) = f_{\theta_0}(T) + \alpha J_{\theta_0}(T)(\tilde{\theta} - \theta_0)$, the parameter gradient is
+
+\[
+\nabla_{\tilde{\theta}} \mathcal{L}_T\big(F_{\alpha, \tilde{\theta}}^{\mathrm{lin}}(T)\big) = \alpha J_{\theta_0}(T)^\top g_T\big(F_{\alpha, \tilde{\theta}}^{\mathrm{lin}}(T)\big).
+\]
+
+One step of full-batch gradient descent with step size $\eta_\alpha = \eta_0 / \alpha^2$ gives
+
+\[
+\tilde{\theta}_\alpha^{(k+1)} - \tilde{\theta}_\alpha^{(k)} = -\eta_\alpha \nabla_{\tilde{\theta}} \mathcal{L}_T\big(F_k^{(\alpha)}(T)\big) = -\frac{\eta_0}{\alpha^2} \cdot \alpha J_{\theta_0}(T)^\top g_T\big(F_k^{(\alpha)}(T)\big) = -\frac{\eta_0}{\alpha} J_{\theta_0}(T)^\top g_T\big(F_k^{(\alpha)}(T)\big).
+\]
+
+Multiplying both sides by $\alpha$ cancels $\alpha$ identically:
+
+\[
+\delta_\alpha^{(k+1)} = \delta_\alpha^{(k)} - \eta_0 J_{\theta_0}(T)^\top g_T\big(F_k^{(\alpha)}(T)\big).
+\]
+
+Left-multiplying by $J_{\theta_0}(X)$ and adding $f_{\theta_0}(X)$ yields
+
+\[
+F_{k+1}^{(\alpha)}(X) = f_{\theta_0}(X) + J_{\theta_0}(X) \delta_\alpha^{(k+1)} = F_k^{(\alpha)}(X) - \eta_0 J_{\theta_0}(X) J_{\theta_0}(T)^\top g_T\big(F_k^{(\alpha)}(T)\big) = F_k^{(\alpha)}(X) - \eta_0 \, \mathbb{K}_{0, X, T} \, g_T\big(F_k^{(\alpha)}(T)\big).
+\]
+
+By induction on $k \ge 0$, since $F_0^{(\alpha)}$ and the recurrence map contain no $\alpha$ dependence, $F_k^{(\alpha)}(X)$ is identical for all $\alpha > 0$. \hfill$\square$
+
+\subsection{Startup Self-Audit and Two-Level Separation of Dynamics vs. Diagnostics}
+
+Before running the \texttt{NAC-03R} sweep, four deterministic engine invariants were verified at machine precision (\texttt{nac03r\_matched\_lazy\_rich.json} \texttt{self\_audit\_checks}, Appendix B): (i) initial \texttt{Full} vs. \texttt{Lin} output discrepancy \texttt{t0\_output\_max\_diff = 0.0}, (ii) initial parameter-gradient discrepancy \texttt{t0\_param\_grad\_l2\_diff = 9.56e-16}, (iii) explicit $NK \times NK$ full-output NTK $\mathbb{K}_0$ vs. autograd relative error \texttt{1.39e-16}, and (iv) 5-step discrete trajectory equivalence between parameter-space \texttt{Lin} GD and direct function-space update $F_{k+1} = F_k - \eta_0 \mathbb{K}_{0,:,T} g_T(F_k)$ to relative error \texttt{1.32e-16}. Furthermore, across all $8$ seeds and all $6$ scales $\alpha \in \{0.1, 0.3, 1.0, 3.0, 10.0, 30.0\}$ on both $C_7^{\boxtimes 2}$ and $C_5^{\boxtimes 3}$, empirical per-seed \texttt{Lin} accuracies and training losses match with \textbf{\texttt{max\_diff = 0.0}} (\texttt{41.25\% / 35.00\% / 45.00\%} on $C_7^{\boxtimes 2}$ and \texttt{86.25\% / 55.00\% / 80.00\%} on $C_5^{\boxtimes 3}$).
+
+Following audit rule \texttt{I-F06}, we enforce a strict \textbf{two-level distinction} throughout Section 6 so that diagnostic proxies are never confused with the actual trained model:
+
+\begin{itemize}
+  \item \textbf{Level 1 --- Actual Multi-Output Training Dynamics (\texttt{Full} vs. \texttt{Lin})}: Both \texttt{Full} and \texttt{Lin} evolve in $\mathbb{R}^{NK}$ under multi-class cross-entropy gradients, where \texttt{Lin} uses the uncontracted full-output Jacobian $J_{\theta_0} \in \mathbb{R}^{NK \times P}$ ($\mathbb{K}_0 \in \mathbb{R}^{NK \times NK}$). All training losses, unseen classification accuracies, paired \texttt{RAG} statistics (\textbf{Figures I3--I4}, \textbf{Tables I1--I2}), full-output NTK shape changes $D_{\mathrm{shape}}(\mathbb{K}_T, \mathbb{K}_0)$ (\textbf{Figure I5(b)}), and true-vs-competitor logit margin changes $\Delta m_x(T)$ (\textbf{Figure I6}) are \textbf{exact Level-1 quantities}.
+  \item \textbf{Level 2 --- Checkpoint Scalar-NTK Geometric Diagnostics}: At saved checkpoints $t \in \{0, 1, 2, 4, \dots, 1000\}$, we also form the trace-contracted \textbf{scalar empirical NTK} $K_t^{\mathrm{scalar}}[i, j] := \sum_{c=0}^{K-1} \langle \nabla_\theta f_c(x_i; \theta^{(t)}), \nabla_\theta f_c(x_j; \theta^{(t)})\rangle \in \mathbb{R}^{N \times N}$ and evaluate its instantaneous ridgeless MSE transport operator $T_t = K_{UT}^{\mathrm{scalar}}(t) K_{TT}^{\mathrm{scalar}}(t)^{-1}$ on centered targets $Y^{\mathrm{cent}}$ to measure scalar $D_{\mathrm{shape}}(K_T^{\mathrm{scalar}}, K_0^{\mathrm{scalar}})$ (\textbf{Figure I5(a)}), $\cos_{\mathrm{repair}}$, and the Theorem I10 quadratic error-drop budget (\textbf{Figure I7}). Level 2 serves strictly as a tractable $N \times N$ \textbf{post-hoc geometric diagnostic} associated with representation similarity rotation---\emph{not} as the dynamical generator or causal law of the finite-step Level-1 multi-output cross-entropy logits (\texttt{I-F06}, \texttt{I-PL05}).
+\end{itemize}
+
+\section{Selective Repair and Localized Entrapment (\texttt{NAC-03R} Results)}
+
+\subsection{Matched Lazy--Rich Regime-Transition Curves and Finite-Budget Linearization Scope}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figI3_matched_lazy_rich_phase_diagram.pdf}
+\caption{(I3) Matched Same-Initialization Lazy-Rich Regime-Transition Curves Across Alpha Continuum}
+\label{fig:I3}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{(I1) Matched 8-seed unseen accuracy and final training cross-entropy loss across the Chizat--Bach scale continuum $\alpha \in [0.1, 30.0]$ under 1,000-step full-batch GD ($\eta_\alpha = 0.05/\alpha^2$; full table with standard deviations in \texttt{tables/tableI1\_alpha\_continuum\_accuracy\_loss.json}, \texttt{.tex}).}
+\label{tab:I1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clccccccc}
+\toprule
+Channel & Representation & $\alpha = 0.1$ Full Acc (Loss) & $\alpha = 0.3$ Full Acc (Loss) & $\alpha = 1.0$ Full Acc (Loss) & $\alpha = 3.0$ Full Acc (Loss) & $\alpha = 10.0$ Full Acc (Loss) & $\alpha = 30.0$ Full Acc (Loss) & $\alpha$-Invariant \texttt{Lin} Acc (1,000-Step Loss) \\
+\midrule
+$C_7^{\boxtimes 2}$ & \texttt{Rep\_A\_onehot} & \texttt{91.25\%} (\texttt{0.000237}) & \textbf{\texttt{98.75\%}} (\texttt{0.001373}) & \texttt{93.75\%} (\texttt{0.010242}) & \texttt{70.00\%} (\texttt{0.056999}) & \texttt{50.00\%} (\texttt{0.134878}) & \texttt{45.00\%} (\texttt{0.144734}) & \texttt{41.25\%} (\texttt{0.140914}) \\
+$C_7^{\boxtimes 2}$ & \texttt{Rep\_C\_aligned} & \textbf{\texttt{53.75\%}} (\texttt{0.000205}) & \texttt{36.25\%} (\texttt{0.001232}) & \texttt{33.75\%} (\texttt{0.009691}) & \texttt{35.00\%} (\texttt{0.055733}) & \texttt{35.00\%} (\texttt{0.126403}) & \texttt{36.25\%} (\texttt{0.137475}) & \texttt{35.00\%} (\texttt{0.134679}) \\
+$C_7^{\boxtimes 2}$ & \texttt{Rep\_D\_carry\_free} & \textbf{\texttt{95.00\%}} (\texttt{0.000234}) & \texttt{93.75\%} (\texttt{0.001362}) & \texttt{88.75\%} (\texttt{0.010294}) & \texttt{70.00\%} (\texttt{0.059875}) & \texttt{47.50\%} (\texttt{0.139165}) & \texttt{46.25\%} (\texttt{0.150540}) & \texttt{45.00\%} (\texttt{0.147391}) \\
+$C_5^{\boxtimes 3}$ & \texttt{Rep\_A\_onehot} & \textbf{\texttt{100.00\%}} (\texttt{0.000228}) & \textbf{\texttt{100.00\%}} (\texttt{0.001442}) & \textbf{\texttt{100.00\%}} (\texttt{0.011207}) & \textbf{\texttt{100.00\%}} (\texttt{0.066112}) & \texttt{88.75\%} (\texttt{0.167941}) & \texttt{86.25\%} (\texttt{0.187401}) & \texttt{86.25\%} (\texttt{0.186329}) \\
+$C_5^{\boxtimes 3}$ & \texttt{Rep\_C\_aligned} & \textbf{\texttt{62.50\%}} (\texttt{0.000327}) & \texttt{56.25\%} (\texttt{0.002286}) & \texttt{51.25\%} (\texttt{0.020737}) & \texttt{55.00\%} (\texttt{0.107118}) & \texttt{56.25\%} (\texttt{0.215906}) & \texttt{52.50\%} (\texttt{0.231695}) & \texttt{55.00\%} (\texttt{0.226677}) \\
+$C_5^{\boxtimes 3}$ & \texttt{Rep\_D\_carry\_free} & \textbf{\texttt{100.00\%}} (\texttt{0.000255}) & \textbf{\texttt{100.00\%}} (\texttt{0.001585}) & \textbf{\texttt{100.00\%}} (\texttt{0.012046}) & \textbf{\texttt{100.00\%}} (\texttt{0.069577}) & \texttt{87.50\%} (\texttt{0.170754}) & \texttt{78.75\%} (\texttt{0.192179}) & \texttt{80.00\%} (\texttt{0.192264}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Figure I3} (\texttt{figures/figI3\_matched\_lazy\_rich\_phase\_diagram.pdf}) and \textbf{Table I1} reveal the Lazy--Rich accessibility transition across all three representations:
+
+\begin{enumerate}
+  \item \textbf{Convergence to Frozen Linearization at Large $\alpha$}: At $\alpha = 30.0$, \texttt{Full} tracks \texttt{Lin} closely in both training loss (\texttt{0.1447} vs. \texttt{0.1409} on $C_7^{\boxtimes 2}$ \texttt{Rep\_A}) and unseen accuracy (\texttt{45.00\%} vs. \texttt{41.25\%} on \texttt{Rep\_A}, \texttt{36.25\%} vs. \texttt{35.00\%} on \texttt{Rep\_C}, \texttt{46.25\%} vs. \texttt{45.00\%} on \texttt{Rep\_D}), confirming smooth convergence to the lazy linearized baseline. Following audit rule \texttt{I-F02} / \texttt{I-F03}, we emphasize that \texttt{Lin}'s unseen accuracies (\texttt{41.25\% / 35.00\% / 45.00\%} on $C_7^{\boxtimes 2}$, where training accuracy is already \texttt{100.0\%} at cross-entropy loss \texttt{0.135--0.147}) are strictly \textbf{finite-budget 1,000-step full-batch GD measurements} ($\eta_0 = 0.05$, nonzero $f_{\theta_0}$), distinct from the infinite-width $t \to \infty$ analytic ridgeless MSE kernel limit in Table I3 (\texttt{20.0\% / 50.0\% / 20.0\%}). Within the same 1,000-step budget, Rich feature learning ($\alpha \le 1.0$) drives training cross-entropy loss two-to-three orders of magnitude lower (\texttt{0.00021--0.00024} at $\alpha = 0.1$) across \emph{all} representations---including \texttt{Rep\_C\_aligned}.
+  \item \textbf{Pronounced Empirical Lazy--Rich Transition on Carry-Free Fiber Encodings}: On $C_7^{\boxtimes 2}$, decreasing $\alpha$ from \texttt{30.0} to \texttt{0.3--0.1} lifts \texttt{Rep\_A\_onehot} from \texttt{45.00\%} to \textbf{\texttt{98.75\%}} ($\alpha = 0.3$, \texttt{RAG = +57.50 pt}) / \textbf{\texttt{91.25\%}} ($\alpha = 0.1$, \texttt{RAG = +50.00 pt}) and lifts \texttt{Rep\_D\_carry\_free} monotonically from \texttt{46.25\%} to \textbf{\texttt{95.00\%}} ($\alpha = 0.1$, \texttt{RAG = +50.00 pt}). On $C_5^{\boxtimes 3}$ (where 7 of 8 cube corners are observed in $T$, giving a higher lazy baseline \texttt{86.25\%} and \texttt{80.00\%}), both \texttt{Rep\_A\_onehot} and \texttt{Rep\_D\_carry\_free} reach \textbf{\texttt{100.00\%} (\texttt{0.00\%} SD across all 8 seeds)} for every $\alpha \in \{0.1, 0.3, 1.0, 3.0\}$. (We refer to this finite-width crossover across $\alpha \in [0.1, 30.0]$ strictly as an \emph{empirical lazy--rich regime transition}, reserving thermodynamic phase-transition terminology outside our finite-size scope; \texttt{I-PL13}.)
+\end{enumerate}
+
+\subsection{Paired Seed-Level Rich Advantage at $\alpha = 0.1$: Refuting Complete Unlearnability of \texttt{Rep\_C}}
+
+A central finding of the \texttt{NAC-03R} paired audit (\texttt{I-F01}, \texttt{I-F11}, \texttt{I-C08}) emerges when inspecting \texttt{Rep\_C\_aligned} at deep Rich scale $\alpha = 0.1$. For $\alpha \in [0.3, 30.0]$ on $C_7^{\boxtimes 2}$, \texttt{Rep\_C\_aligned} hovers flatly around its \texttt{35.00\%} linear baseline (\texttt{33.75\%--36.25\%}). At $\alpha = 0.1$, however, \texttt{Rep\_C\_aligned} rises to \textbf{\texttt{53.75\%}}. Is this $+18.75\text{ pt}$ jump random seed noise, or genuine Rich feature repair?
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figI4_alpha0p1_paired_rag_distribution.pdf}
+\caption{(I4) Paired Per-Seed Rich Advantage Gap RAG at Alpha = 0.1 with 95\% Student-t CIs}
+\label{fig:I4}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{(I2) Seed-paired Rich Advantage Gap $\mathrm{RAG}_{0.1} = \mathrm{Acc}_{\mathrm{full}} - \mathrm{Acc}_{\mathrm{lin}}$ at $\alpha = 0.1$ across all 8 paired initializations, with unbiased sample SD ($\mathrm{ddof}=1$) and two-sided 95\% Student-$t$ confidence intervals ($\mathrm{df}=7, t_{0.975,7} = 2.3646$; \texttt{tables/tableI2\_alpha0p1\_paired\_seed\_stats.json}, \texttt{.tex}).}
+\label{tab:I2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clccccccl}
+\toprule
+Channel & Representation & \texttt{Full} Unseen Mean ($\alpha = 0.1$) & \texttt{Lin} Unseen Mean ($\alpha = 0.1$) & Paired $\mathrm{RAG}_{0.1}$ Mean & Sample SD ($\mathrm{ddof}=1$) & Two-Sided 95\% Student-$t$ CI ($\mathrm{df}=7$) & Strictly Positive Seeds (\texttt{> 0}) & Individual Paired Seed $\mathrm{RAG}_{0.1}$ Values ($s = 0\dots 7$) \\
+\midrule
+$C_7^{\boxtimes 2}$ & \texttt{Rep\_A\_onehot} & \texttt{91.25\%} & \texttt{41.25\%} & \textbf{\texttt{+50.00 pt}} & \texttt{16.04 pt} & \texttt{[+36.59 pt, +63.41 pt]} & \textbf{\texttt{8 / 8}} & \texttt{+70, +30, +60, +50, +30, +70, +50, +40 pt} \\
+$C_7^{\boxtimes 2}$ & \texttt{Rep\_C\_aligned} & \textbf{\texttt{53.75\%}} & \texttt{35.00\%} & \textbf{\texttt{+18.75 pt}} & \texttt{8.35 pt} & \textbf{\texttt{[+11.77 pt, +25.73 pt]}} & \textbf{\texttt{8 / 8}} & \textbf{\texttt{+20, +10, +20, +20, +30, +10, +30, +10 pt}} \\
+$C_7^{\boxtimes 2}$ & \texttt{Rep\_D\_carry\_free} & \texttt{95.00\%} & \texttt{45.00\%} & \textbf{\texttt{+50.00 pt}} & \texttt{11.95 pt} & \texttt{[+40.01 pt, +59.99 pt]} & \textbf{\texttt{8 / 8}} & \texttt{+40, +70, +50, +40, +40, +60, +60, +40 pt} \\
+$C_5^{\boxtimes 3}$ & \texttt{Rep\_A\_onehot} & \texttt{100.00\%} & \texttt{86.25\%} & \textbf{\texttt{+13.75 pt}} & \texttt{14.08 pt} & \texttt{[+1.98 pt, +25.52 pt]} & \texttt{5 / 8} (\texttt{8/8 >= 0}) & \texttt{+20, +10, 0, 0, +20, +40, +20, 0 pt} \\
+$C_5^{\boxtimes 3}$ & \texttt{Rep\_C\_aligned} & \texttt{62.50\%} & \texttt{55.00\%} & \textbf{\texttt{+7.50 pt}} & \texttt{8.86 pt} & \texttt{[+0.09 pt, +14.91 pt]} & \texttt{4 / 8} (\texttt{8/8 >= 0}) & \texttt{+20, 0, +20, 0, 0, 0, +10, +10 pt} \\
+$C_5^{\boxtimes 3}$ & \texttt{Rep\_D\_carry\_free} & \texttt{100.00\%} & \texttt{80.00\%} & \textbf{\texttt{+20.00 pt}} & \texttt{16.04 pt} & \texttt{[+6.59 pt, +33.41 pt]} & \texttt{7 / 8} (\texttt{8/8 >= 0}) & \texttt{+50, 0, +20, +10, +30, +10, +10, +30 pt} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Figure I4} (\texttt{figures/figI4\_alpha0p1\_paired\_rag\_distribution.pdf}) and \textbf{Table I2} provide an unambiguous answer:
+
+\begin{itemize}
+  \item On $C_7^{\boxtimes 2}$ at $\alpha = 0.1$, \texttt{Rep\_C\_aligned} achieves $\mathrm{RAG}_{0.1} = \mathbf{+18.75\text{ pt}}$ with \textbf{every single one of the \texttt{8 / 8} paired initialization seeds strictly positive} (\texttt{+10 pt} to \texttt{+30 pt}), yielding an exact two-sided binomial sign-test $p$-value of \textbf{$p = 2 / 2^8 = 1 / 128 = 0.0078125$} and a two-sided 95\% Student-$t$ confidence interval of \textbf{\texttt{[+11.77 pt, +25.73 pt]}} (and on $C_5^{\boxtimes 3}$, \texttt{+7.50 pt} with \texttt{4/8} strictly positive and \texttt{0/8} negative, 95\% $t$-CI \texttt{[+0.09 pt, +14.91 pt]}).
+  \item This finding \textbf{refutes any binary claim that \texttt{Rep\_C\_aligned} is incapable of Rich feature learning}. Even under carry-fractured 1D packing, deep Rich training ($\alpha = 0.1$) consistently repairs roughly $1.88$ additional held-out test corners over its paired frozen linearization, yet saturates at a \texttt{53.75\%} ceiling---more than $41\text{ percentage points}$ below \texttt{Rep\_D\_carry\_free} (\texttt{95.00\%}). Sections 6.3 and 6.4 explain both halves of this behavior.
+\end{itemize}
+
+\subsection{Magnitude vs. Direction of Kernel Deformation: Falsification of \texttt{H-I3}}
+
+Why does \texttt{Rep\_C\_aligned} stall at \texttt{53.75\%} (\texttt{62.50\%} on $C_5^{\boxtimes 3}$) while \texttt{Rep\_D\_carry\_free} reaches \texttt{95.00\%} (\texttt{100.00\%} on $C_5^{\boxtimes 3}$)? A natural conjecture (\textbf{Hypothesis \texttt{H-I3}}) is that \texttt{Rep\_C\_aligned}'s fractured input coordinates impede hidden-layer weight rotation, causing smaller kernel shape change $D_{\mathrm{shape}}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figI5_dshape_scalar_vs_full_ntk.pdf}
+\caption{(I5) Normalized Kernel Shape Change D\_shape in Scalar Empirical NTK and Full-Output NTK}
+\label{fig:I5}
+\end{figure}
+
+\textbf{Figure I5} (\texttt{figures/figI5\_dshape\_scalar\_vs\_full\_ntk.pdf}, \texttt{tables/figI5\_data.json}) tests \texttt{H-I3} in both the Level-2 trace-contracted scalar empirical NTK (Panel a) and the exact Level-1 uncontracted $NK \times NK$ full-output NTK $\mathbb{K}_t$ (Panel b), and \textbf{falsifies \texttt{H-I3} completely (\texttt{I-C09}, \texttt{I-F08})}:
+
+\begin{itemize}
+  \item At $\alpha = 0.1$, \textbf{\texttt{Rep\_C\_aligned} undergoes the LARGEST normalized kernel shape change $D_{\mathrm{shape}}$ of all three representations on both channels and in both NTK definitions}:
+\begin{itemize}
+  \item \emph{Scalar Empirical NTK $D_{\mathrm{shape}}(K_{1000}^{\mathrm{scalar}}, K_0^{\mathrm{scalar}})$}: on $C_7^{\boxtimes 2}$, \textbf{\texttt{0.2325}} (\texttt{Rep\_C\_aligned}) vs. \texttt{0.2058} (\texttt{Rep\_A\_onehot}) and \texttt{0.2044} (\texttt{Rep\_D\_carry\_free}); on $C_5^{\boxtimes 3}$, \textbf{\texttt{0.2843}} (\texttt{Rep\_C\_aligned}) vs. \texttt{0.2425} (\texttt{Rep\_A\_onehot}) and \texttt{0.2294} (\texttt{Rep\_D\_carry\_free}).
+  \item \emph{Full-Output Tensor NTK $D_{\mathrm{shape}}(\mathbb{K}_{1000}, \mathbb{K}_0)$}: on $C_7^{\boxtimes 2}$, \textbf{\texttt{0.5082}} (\texttt{Rep\_C\_aligned}) vs. \texttt{0.4845} (\texttt{Rep\_A\_onehot}) and \texttt{0.4841} (\texttt{Rep\_D\_carry\_free}); on $C_5^{\boxtimes 3}$, \textbf{\texttt{0.6069}} (\texttt{Rep\_C\_aligned}) vs. \texttt{0.5538} (\texttt{Rep\_A\_onehot}) and \texttt{0.5043} (\texttt{Rep\_D\_carry\_free}).
+\end{itemize}
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figI7_scalar_ntk_cos_repair_and_i10_decomp.pdf}
+\caption{(I7) Level-2 Scalar Empirical NTK Repair Cosine and Theorem I10 Quadratic Error-Drop Budget}
+\label{fig:I7}
+\end{figure}
+
+Consistent with Theorems I9 and I10, the clear diagnostic contrast between these regimes lies in \textbf{directional alignment rather than deformation magnitude}. Evaluating the Level-2 scalar-NTK transport probe in \textbf{Figure I7} (\texttt{figures/figI7\_scalar\_ntk\_cos\_repair\_and\_i10\_decomp.pdf}, \texttt{tables/figI7\_data.json}; explicitly scoped to $K_t^{\mathrm{scalar}}$ on centered targets as a Level-2 geometric diagnostic associated with---rather than causally generating---the Level-1 cross-entropy accuracies per \texttt{I-F06}, \texttt{I-PL05}):
+
+\begin{itemize}
+  \item On $C_7^{\boxtimes 2}$ at $\alpha = 0.1$, \texttt{Rep\_A\_onehot} and \texttt{Rep\_D\_carry\_free} rotate their scalar-NTK transport predictions $\Delta Z$ in strong alignment with the initial transport error $E_0$, achieving \textbf{\texttt{cos\_repair = 0.6007}} and \textbf{\texttt{0.6404}} (and on $C_5^{\boxtimes 3}$, \textbf{\texttt{0.9309}} and \textbf{\texttt{0.7489}}). Under Theorem I10's exact identity $\|E_0\|_F^2 - \|E_T\|_F^2 = 2\langle E_0, \Delta Z\rangle_F - \|\Delta Z\|_F^2$ (\texttt{identity\_residual = 0.0}), their alignment gains ($4.173$ and $4.344$) heavily outweigh their quadratic norm penalties ($1.507$ and $1.380$), producing large net transport error drops of \textbf{\texttt{2.666}} and \textbf{\texttt{2.965}}.
+  \item By contrast, despite undergoing \emph{larger} $D_{\mathrm{shape}}$, \texttt{Rep\_C\_aligned} achieves less than half the directional repair cosine on $C_7^{\boxtimes 2}$: \textbf{\texttt{cos\_repair = 0.2955}} (\texttt{0.4416} on $C_5^{\boxtimes 3}$). Its alignment gain ($1.944$) is nearly canceled by its quadratic norm penalty ($\|\Delta Z\|_F^2 = 1.239$), leaving a net error drop of only \textbf{\texttt{0.705}} (and even slightly \emph{negative} net error drops \texttt{-0.078} and \texttt{-0.015} at $\alpha \in \{10.0, 30.0\}$ where $\cos_{\mathrm{repair}} \in \{0.016, 0.022\} < \|\Delta Z\|_F/(2\|E_0\|_F)$, realizing \textbf{Type 2-} transport drift).
+\end{itemize}
+
+\subsection{Carry-Localized Margin Entrapment and Logit-Scale Confounding Controls}
+
+To see concretely \emph{where} in input space \texttt{Rep\_C\_aligned} succeeds and where it becomes entrapped during actual Level-1 cross-entropy training, let $m_x(t) := F_{t, y^*(x)}(x) - \max_{b \neq y^*(x)} F_{t, b}(x)$ denote the exact multi-class logit margin of unseen test point $x \in U$ at step $t$, and define the \textbf{mean margin change from initialization} (\texttt{I-F07}):
+
+\[
+\Delta m_x(T) := m_x(T) - m_x(0), \qquad T = 1,000.
+\]
+
+We stress that $\Delta m_x(T)$ measures the \emph{net margin shift induced by 1,000 steps of training relative to $t = 0$} (not the raw final margin $m_x(T)$, although at $\alpha = 0.1$ initial margins $m_x(0) \approx -0.28$ are small compared to $m_x(T)$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/figI6_c7_carry_vs_nocarry_delta_margin.pdf}
+\caption{(I6) Carry-Free vs. Carry-Collision Mean Margin Change Delta m\_x Across Alpha on C7^2}
+\label{fig:I6}
+\end{figure}
+
+Partitioning the $10$ unseen test corners of $C_7^{\boxtimes 2}$ into the \textbf{6 carry-free classes (\texttt{[0, 2, 4, 6, 7, 9]})} and the \textbf{4 ball-carry classes (\texttt{[1, 3, 5, 8]}, containing corner-carry \texttt{[1, 8]})}, \textbf{Figure I6} (\texttt{figures/figI6\_c7\_carry\_vs\_nocarry\_delta\_margin.pdf}, \texttt{tables/figI6\_data.json}) exposes the exact mechanism of \textbf{Selective Repair and Localized Entrapment}:
+
+\begin{enumerate}
+  \item \textbf{Selective Repair on Carry-Free Balls (\texttt{+1.12})}: On \texttt{Rep\_C\_aligned}'s 6 carry-free balls---where base-$7$ packing preserves local $1 \times 4$ within-row coordinate sharing---decreasing $\alpha$ from \texttt{30.0} to \texttt{0.1} \emph{increases} $\Delta m_x$ positively from \texttt{+0.643} ($\alpha = 30.0$) to \textbf{\texttt{+1.117}} ($\alpha = 0.1$), outperforming paired \texttt{Lin} (\texttt{+0.665} by \texttt{+0.452}) and lifting classification accuracy on this carry-free subset to drive the \texttt{+18.75 pt} overall \texttt{RAG} gain (\texttt{5.375 / 10} average correct test corners out of $6$ carry-free balls!).
+  \item \textbf{Localized Entrapment on Carry-Collision Balls (\texttt{-2.14 $\to$ -8.79})}: Simultaneously, on \texttt{Rep\_C\_aligned}'s 4 ball-carry classes \texttt{[1, 3, 5, 8]}, decreasing $\alpha$ from \texttt{30.0} to \texttt{0.1} drives the mean margin change $\Delta m_x$ monotonically \emph{downward} from \textbf{\texttt{-2.141}} ($\alpha = 30.0$) to \texttt{-2.229} ($\alpha = 10.0$), \texttt{-3.055} ($\alpha = 3.0$), \texttt{-4.779} ($\alpha = 1.0$), \texttt{-7.038} ($\alpha = 0.3$), and \textbf{\texttt{-8.790}} ($\alpha = 0.1$)---reaching \textbf{\texttt{-17.018}} on the two corner-carry test points \texttt{[1, 8]} (and \textbf{\texttt{-14.892}} on the two corner-carry test points \texttt{[1, 6]} of $C_5^{\boxtimes 3}$)! Because corner-carry points share their base-$n$ digits exclusively with \emph{neighboring} classes' training points, Rich feature amplification strengthens the wrong classes' conjunctive detectors on those digits.
+  \item \textbf{Paired \texttt{Full - Lin} Contrast and Logit-Scale Confounding Caveat (\texttt{I-F08}, \texttt{I-F09})}: Care must be taken when comparing raw margin magnitudes $|\Delta m_x|$ \emph{across} different values of $\alpha$: as $\alpha$ decreases from \texttt{30.0} to \texttt{0.1} under cross-entropy loss without weight decay, network weight and kernel norms expand sharply (scalar $s_K$ growing from \texttt{1.014--1.026} at $\alpha = 30.0$ to \texttt{488.2--587.8} at $\alpha = 0.1$ on $C_7^{\boxtimes 2}$), mechanically magnifying output logit scales $|F_T|$. Raw magnitude growth from \texttt{-2.14} to \texttt{-8.79} across $\alpha$ therefore partially reflects overall Rich logit-scale expansion rather than pure decision-boundary movement alone. Two scale-controlled comparisons eliminate this confounding:
+\begin{itemize}
+  \item \emph{Within-Network Opposite-Sign Divergence at Fixed $\alpha = 0.1$}: Inside the \emph{exact same} $\alpha = 0.1$ network (at identical weight scale), \texttt{Rep\_C\_aligned} drives carry-free classes \textbf{positively (\texttt{+1.117})} and ball-carry classes \textbf{strongly negatively (\texttt{-8.790})}, whereas \texttt{Rep\_D\_carry\_free} (\texttt{+4.622} on \texttt{[0,2,4,6,7,9]} and \textbf{\texttt{+3.123}} on \texttt{[1,3,5,8]}) and \texttt{Rep\_A\_onehot} (\texttt{+3.730} and \textbf{\texttt{+3.919}}) drive \emph{both} subsets strongly positively!
+  \item \emph{Same-$\alpha$ Paired \texttt{Full - Lin} Differential}: Comparing \texttt{Full} against its scale-matched \texttt{Lin} baseline at $\alpha = 0.1$ on the ball-carry subset \texttt{[1, 3, 5, 8]}, \texttt{Rep\_C\_aligned} shifts by \textbf{\texttt{Full - Lin = -8.790 - (-2.153) = -6.637 \textbackslash{}approx -6.64}}, whereas \texttt{Rep\_D\_carry\_free} shifts by \textbf{\texttt{Full - Lin = +3.123 - (+0.297) = +2.826 \textbackslash{}approx +2.83}} (a $+9.46$ logit-margin swing attributable purely to carry-free Cartesian fiber preservation).
+\end{itemize}
+\end{enumerate}
+
+\section{Information-Theoretic Accessibility Limits}
+
+Sections 2--6 compared \emph{structured} bijections (\texttt{Rep\_A}, \texttt{Rep\_C}, \texttt{Rep\_D}) that preserve at least partial coordinate regularities. What happens at the opposite extreme when an observer receives a zero-error channel through an arbitrary \emph{channel-blind} bijection $\Pi \sim \mathrm{Unif}(S_{|\mathcal{X}|})$ (\texttt{Rep\_B\_perm})? Two analytical results place our empirical findings within a broader theory of \textbf{Neural Accessible Capacity} (\texttt{NAC-01 / NAC-02}, \texttt{janus\_sprint\_02/results/nac02\_suite.json}).
+
+\subsection{Random Bijection Holdout Chance Theorem (Theorem I2)}
+
+In early single-bijection runs (\texttt{Sprint 01}), particular random permutations scored slightly below $1/K = 10\%$ (e.g., \texttt{4.06\%} on one fixed draw $\pi_B$ in Table I3), raising the question of whether neural learners exhibit systematic \emph{anti-generalization} on random bijections. In the spirit of classical off-training-set no-free-lunch results \citep{wolpert1996lack}, permutation averaging over the symmetric group establishes that \textbf{expected average unseen accuracy across the balanced holdout set $U$} equals exact uniform chance $1/K$ for \emph{any} training-only learner---without requiring class-equivariance or uniform tie-breaking assumptions (\texttt{I-PL03}, \texttt{I-PL06}):
+
+\begin{manualtheorem}{I2}[Random Bijection Expected Holdout-Accuracy Chance Theorem]
+\emph{Let $\mathcal{X}$ be a finite state space containing $K$ equal-sized disjoint channel balls $B(c_0), \dots, B(c_{K-1})$ ($|B(c_a)| = b$), split into disjoint training set $T$ ($b - 1$ points/class) and class-balanced unseen holdout set $U = \{x_0^*, \dots, x_{K-1}^*\}$ ($1$ point/class with $y^*(x_a^*) = a$, $T \cap U = \emptyset$). Let $\Pi \sim \mathrm{Unif}(S_{|\mathcal{X}|})$ be drawn uniformly from all state bijections independently of the learner, and let $\mathcal{A}$ be any randomized or deterministic learning algorithm that takes only the labeled encoded training dataset $\mathcal{D}_T(\Pi) := \{(\phi(\Pi(z)), y^*(z))\}_{z \in T}$---with \textbf{no access} to the hidden bijection $\Pi$ outside $T$ and \textbf{no access} to unseen holdout labels on $U$---and outputs a predicted class rule $\widehat{f}_{\mathcal{D}_T}: \phi(\mathcal{X}) \to \{0, \dots, K-1\}$ (with arbitrary deterministic or randomized tie-breaking). Define the holdout accuracy on $U$ by $\mathrm{Acc}_U(\Pi, \mathcal{A}) := \frac{1}{K}\sum_{a=0}^{K-1} \mathbf{1}\big\{\widehat{f}_{\mathcal{D}_T}(\phi(\Pi(x_a^*))) = a\big\}$. Then}
+\[
+\mathbb{E}_{\Pi, \mathcal{A}}\big[\mathrm{Acc}_U(\Pi, \mathcal{A})\big] = \frac{1}{K}.
+\]
+\emph{(If, in addition, $\mathcal{A}$ is label-permutation equivariant across the $K$ classes, then the pointwise marginal probability also satisfies $\mathbb{P}_{\Pi, \mathcal{A}}(\widehat{f}_{\mathcal{D}_T}(\phi(\Pi(x_a^*))) = a) = 1/K$ for each individual $a \in \{0, \dots, K-1\}$.)}
+\end{manualtheorem}
+
+\noindent\textit{Proof.} Condition on the restriction of $\Pi$ to the training set, $\Pi|_T: T \hookrightarrow \mathcal{X}$, on the unordered image set of the holdout points $S_U := \Pi(U) \subset \mathcal{X} \setminus \Pi(T)$ ($|S_U| = K$), and on $\mathcal{A}$'s internal randomness. Because $\mathcal{A}$ receives only $\mathcal{D}_T(\Pi)$ (which is completely fixed by $\Pi|_T$) and has no access to $\Pi|_U$ or holdout labels, the trained classifier $\widehat{f}_{\mathcal{D}_T}: \phi(\mathcal{X}) \to \{0, \dots, K-1\}$ is conditionally deterministic given $(\Pi|_T, \mathcal{A})$. Meanwhile, conditional on $(\Pi|_T, S_U, \mathcal{A})$, the bijection $\Pi|_U: U \to S_U$ is distributed \textbf{uniformly over all $K!$ bijections} between $U = \{x_0^*, \dots, x_{K-1}^*\}$ and $S_U$. Therefore, for every fixed encoded test location $s \in S_U$, its random preimage $\Pi^{-1}(s)$ is uniformly distributed over $\{x_0^*, \dots, x_{K-1}^*\}$, meaning $\mathbb{P}_{\Pi|_U}\big(y^*(\Pi^{-1}(s)) = c \;\big|\; \Pi|_T, S_U, \mathcal{A}\big) = \frac{1}{K}$ for \emph{every} fixed class index $c \in \{0, \dots, K-1\}$---in particular for $c = \widehat{f}_{\mathcal{D}_T}(\phi(s))$, regardless of whether $\widehat{f}_{\mathcal{D}_T}$ has asymmetric class biases or arbitrary tie-breaking! Reindexing the holdout sum over $s = \Pi(x_a^*) \in S_U$ and taking conditional expectation gives
+
+\[
+\mathbb{E}_{\Pi|_U}\big[\mathrm{Acc}_U(\Pi, \mathcal{A}) \;\big|\; \Pi|_T, S_U, \mathcal{A}\big] = \frac{1}{K} \sum_{s \in S_U} \mathbb{P}_{\Pi|_U}\!\Big(y^*(\Pi^{-1}(s)) = \widehat{f}_{\mathcal{D}_T}(\phi(s)) \;\Big|\; \Pi|_T, S_U, \mathcal{A}\Big) = \frac{1}{K} \sum_{s \in S_U} \frac{1}{K} = \frac{1}{K}.
+\]
+
+Taking the outer expectation over $(\Pi|_T, S_U, \mathcal{A})$ yields $\mathbb{E}_{\Pi, \mathcal{A}}[\mathrm{Acc}_U(\Pi, \mathcal{A})] = 1/K$. \hfill$\square$
+
+In \texttt{NAC-02} (\texttt{I02-D}), a three-axis variance-decomposition audit across $32\text{ random bijections} \times 8\text{ holdout corner splits} \times 4\text{ MLP initializations} = \mathbf{1,024}$ runs on $C_5^{\boxtimes 3}$ confirmed Theorem I2 directly: the grand mean unseen accuracy across all $1,024$ runs is \textbf{\texttt{10.28\%}} (\texttt{0.102832}), with two-sided 95\% representation-seed Student-$t$ CI \textbf{\texttt{[9.10\%, 11.47\%]}} tightly bracketing $1/K = 10.00\%$ (\texttt{46.88\%} of individual fixed bijections falling below $10\%$ and \texttt{53.12\%} above due to finite-$K$ combinatorial fluctuations around $1/K$).
+
+\subsection{Ensemble-Level Random-Representation Information Collapse (Theorem I5)}
+
+To connect unseen classification back to fixed-codebook achievable message entropy (\texttt{I-PL04}, \texttt{I-PL12}, \texttt{I-PL14}), care must be taken to \textbf{strictly separate fixed-bijection mutual information from ensemble-averaged mutual information}---because \textbf{low (or even $0\%$) classification accuracy does NOT imply low mutual information on a fixed bijection}! Indeed, if on a fixed deterministic bijection $\pi$ a decoder outputs a systematic cyclic label shift $\widehat{Y}_U = (Y_U + 1) \bmod K_d$, its classification accuracy is identically $0\%$, yet its fixed-bijection mutual information is maximal: $I(Y_U; \widehat{Y}_U \mid \Pi = \pi) = \log_2 K_d$. What vanishes under a channel-blind random bijection $\Pi \sim \mathrm{Unif}(S_{n^d})$ is the \textbf{ensemble-level mutual information} $I(Y_U; \widehat{Y}_U \mid \mathcal{D}_T)$ once the hidden test bijection $\Pi|_U$ is marginalized out conditional on the observed training set $\mathcal{D}_T$:
+
+\begin{manualtheorem}{I5}[Ensemble-Level Random-Representation Information Collapse]
+\emph{Consider a $d$-fold zero-error channel $C_n^{\boxtimes d}$ equipped with a fixed independent-set codebook of size $K_d \ge 2$ ($K_d$ disjoint noise balls, fixed-codebook achievable message entropy $\log_2 K_d$ and block rate $R_{\mathrm{code}} = \frac{1}{d}\log_2 K_d > 0$), with $1$ held-out test point per class in $U$ and uniformly chosen test class $Y_U \sim \mathrm{Unif}(\{0, \dots, K_d-1\})$ (meaning $X_U = x_{Y_U}^* \in U$). For every fixed bijection $\pi \in S_{n^d}$, the raw encoded observation preserves the full codebook entropy $I(Y_U; \phi_A(\pi(X_U)) \mid \Pi = \pi) = \log_2 K_d = d R_{\mathrm{code}}$ (and even a $0\%$-accuracy systematic permutation of labels on fixed $\pi$ can retain $I(Y_U; \widehat{Y}_U \mid \Pi = \pi) = \log_2 K_d$). By contrast, when $\Pi \sim \mathrm{Unif}(S_{n^d})$ is unknown to a learner $\mathcal{A}_B$ trained solely on $\mathcal{D}_T(\Pi)$ ($T \cap U = \emptyset$, with no access to $\Pi|_U$ or unseen labels on $U$), for a random test query $X_U = x_{Y_U}^*$ with prediction $\widehat{Y}_U := \widehat{f}_{\mathcal{D}_T}(\phi_A(\Pi(X_U)))$, the conditional distribution of $Y_U$ given $(\widehat{Y}_U, \mathcal{D}_T(\Pi), \Pi(U))$ after marginalizing over the unknown holdout bijection $\Pi|_U$ is strictly uniform, $P(Y_U = a \mid \widehat{Y}_U = c, \mathcal{D}_T, \Pi(U)) = 1/K_d$, yielding exact \textbf{ensemble-level mutual-information collapse}:}
+\[
+I\big(Y_U; \, \widehat{Y}_U \;\big|\; \mathcal{D}_T(\Pi)\big) = 0, \qquad I\big(Y_U; \, \widehat{Y}_U\big) = 0.
+\]
+\end{manualtheorem}
+
+\begin{proof}[Proof]
+Conditional on $(\Pi|_T, S_U = \Pi(U), \mathcal{A}_B)$, the trained classifier $\widehat{f}_{\mathcal{D}_T}$ and the multiset of predicted labels $\{\widehat{f}_{\mathcal{D}_T}(\phi_A(s)) : s \in S_U\}$ are completely fixed. Assume $Y_U \sim \mathrm{Unif}(\{0, \dots, K_d-1\})$ is drawn independently of $(\Pi, \mathcal{A}_B)$, so that $\mathbb{P}(Y_U = a \mid \Pi|_T, S_U, \mathcal{A}_B) = 1/K_d$ for every $a \in \{0, \dots, K_d-1\}$. Then the encoded test point $S := \Pi(x_{Y_U}^*)$ is marginally uniform on $S_U$; moreover, conditional on $S = s \in S_U$ (which already determines $\widehat{Y}_U = \widehat{f}_{\mathcal{D}_T}(\phi_A(s))$), the uniform distribution of $\Pi|_U$ over all $K_d!$ bijections $U \to S_U$ implies $\mathbb{P}(Y_U = a \mid S = s, \Pi|_T, S_U, \mathcal{A}_B) = 1/K_d$ for every $a \in \{0, \dots, K_d-1\}$. Summing over $\{s \in S_U : \widehat{f}_{\mathcal{D}_T}(\phi_A(s)) = c\}$ gives $\mathbb{P}(Y_U = a \mid \widehat{Y}_U = c, \mathcal{D}_T(\Pi), S_U) = 1/K_d$ for every $(\mathcal{D}_T(\Pi), S_U)$ with $\mathbb{P}(\widehat{Y}_U = c \mid \mathcal{D}_T(\Pi), S_U) > 0$. Marginalizing over $(S_U, \mathcal{D}_T(\Pi))$ via the law of total probability---using the fact that the uniform posterior constant $1/K_d$ does not depend on $(\mathcal{D}_T(\Pi), S_U)$---yields $\mathbb{P}(Y_U = a \mid \widehat{Y}_U = c, \mathcal{D}_T(\Pi)) = 1/K_d = \mathbb{P}(Y_U = a \mid \mathcal{D}_T(\Pi))$ and $\mathbb{P}(Y_U = a \mid \widehat{Y}_U = c) = 1/K_d = \mathbb{P}(Y_U = a)$, proving both $I(Y_U; \widehat{Y}_U \mid \mathcal{D}_T(\Pi)) = 0$ and unconditional $I(Y_U; \widehat{Y}_U) = 0$.
+\end{proof}
+
+Theorems I2 and I5 frame the hierarchy observed across our benchmark suite on $C_7^{\boxtimes 2}$ (fixed-codebook achievable message entropy $\log_2 10 \approx 3.32\text{ bits}$ per $d = 2$ channel uses):
+
+\begin{itemize}
+  \item \textbf{Channel-blind bijections (\texttt{Rep\_B\_perm})} preserve $3.32\text{ bits}$ information-theoretically on each fixed bijection yet collapse at the ensemble level to $1/K = 10\%$ expected holdout accuracy and zero ensemble accessible mutual information $I(Y_U; \widehat{Y}_U \mid \mathcal{D}_T) = 0$ in \emph{both} Lazy and Rich regimes because $T$ and $U$ share no learner-recoverable topological adjacency.
+  \item \textbf{Carry-fractured structure-aware bijections (\texttt{Rep\_C\_aligned})} preserve partial base-$n$ row fibers, attaining \texttt{35.00\%} under 1,000-step \texttt{Lin} and climbing via Rich Selective Repair to \texttt{53.75\%} ($\alpha = 0.1$), before colliding against carry-rollover entrapment (\texttt{-8.79} margin shift).
+  \item \textbf{Cartesian fiber-preserving bijections (\texttt{Rep\_A\_onehot}, \texttt{Rep\_D\_carry\_free})} appear almost equally poor under 1,000-step \texttt{Lin} (\texttt{41.25\%} and \texttt{45.00\%}; \texttt{20.00\%} infinite-time analytic NTK) yet reach \texttt{95.00\%--98.75\%} decoding in the Rich regime, accompanied by strongly aligned Level-2 Type 2+ scalar-NTK transport diagnostics ($\cos_{\mathrm{repair}} \in [0.60, 0.64]$).
+\end{itemize}
+
+\section{Discussion, Limitations, and Reproducibility}
+
+\subsection{Synthesis: Magnitude vs. Direction in Feature-Learning Repair}
+
+Our theoretical and experimental results replace two common heuristics with exact structural principles:
+
+\begin{enumerate}
+  \item \textbf{Static Alignment and Static RKHS Rigidity Cannot Predict Rich Repair}: Global \texttt{CKTA} ranks \texttt{Rep\_C\_aligned} (\texttt{0.5416}) \emph{above} \texttt{Rep\_A\_onehot} and \texttt{Rep\_D\_carry\_free} (\texttt{0.5111}), while static $t = 0$ RKHS repair norms $\mathcal{C}_{\mathrm{repair}}(0)$ (\texttt{9.723} vs. \texttt{9.284}) and Schur condition numbers $\kappa_2(S_U(0))$ (\texttt{2.17} vs. \texttt{2.04}) are virtually identical (\texttt{X04} falsification of \texttt{H-I2}). Out-of-support accessibility is not encoded in static $t = 0$ kernel norms.
+  \item \textbf{Kernel Rotation Magnitude Does Not Equal Generalization Repair}: Nor does representation failure stem from frozen features (\texttt{H-I3} falsified). At $\alpha = 0.1$, \texttt{Rep\_C\_aligned} exhibits the \emph{largest} normalized kernel shape rotation $D_{\mathrm{shape}}$ of all tested encodings (\texttt{0.2325} scalar / \texttt{0.5082} full-output on $C_7^{\boxtimes 2}$; \texttt{0.2843 / 0.6069} on $C_5^{\boxtimes 3}$)---explicitly refuting any universal ``kernel-movement threshold'' (such as an ensemble \texttt{13\%} $D_{\mathrm{shape}}$ cutoff; see Section 8.2 and Appendix A). Instead, across our tested encodings, Level-1 generalization repair (\texttt{Figures I3--I6}) co-occurs with input coordinate fibers that avoid carry-collision margin entrapment (\texttt{+3.12} to \texttt{+4.62} across all subsets on \texttt{Rep\_D\_carry\_free}, versus Selective Repair \texttt{+1.12} and Localized Entrapment \texttt{-8.79} on \texttt{Rep\_C\_aligned}) and is diagnostically consistent with higher Level-2 scalar-NTK transport alignment $\cos_{\mathrm{repair}}$ (\texttt{Theorem I10}, \texttt{Figure I7}).
+\end{enumerate}
+
+\subsection{Scope Boundaries and Limitations}
+
+In strict adherence to our revised Claim Ledger (\texttt{paper\_janus\_i/claim\_ledger\_I\_v2.md}, \texttt{I-F01}--\texttt{I-F12} and \texttt{I-PL01}--\texttt{I-PL14}), we bound our conclusions with seven explicit limitations:
+
+\begin{enumerate}
+  \item \textbf{Finite 1,000-Step Gradient-Descent Budget (\texttt{I-F02}, \texttt{I-F03})}: All \texttt{NAC-03R} comparisons between \texttt{Full} and \texttt{Lin} are evaluated at a fixed budget of $T_{\mathrm{steps}} = 1,000$ full-batch GD steps with $\eta_\alpha = 0.05 / \alpha^2$ from nonzero $f_{\theta_0}$. At $T_{\mathrm{steps}} = 1,000$, \texttt{Lin} already achieves $100\%$ training accuracy on $C_7^{\boxtimes 2}$ at cross-entropy loss $\approx 0.135\text{--}0.147$, whereas \texttt{Full} at $\alpha = 0.1$ reaches loss $\approx 0.0002$. Ultra-long-horizon \texttt{Lin} behavior ($T_{\mathrm{steps}} \to \infty$, approaching the SVM/ridgeless kernel limit) is distinct and separately benchmarked via exact analytic NTK regression in Table I3.
+  \item \textbf{Fixed Codebooks and Deterministic Corner Holdout}: Experiments on $C_7^{\boxtimes 2}$ and $C_5^{\boxtimes 3}$ use fixed independent-set codebooks ($K = 10$) and hold out the all-ones corner $e^* = \mathbf{1}_d$ per ball (with multi-corner split variance audited separately in \texttt{NAC-02} \texttt{I02-D}). Moreover, on $C_5^{\boxtimes 3}$, because $2^3 = 8 > 5$, \texttt{Rep\_C\_aligned} possesses \textbf{zero carry-free balls (\texttt{repC\_no\_carry\_classes = []})}, so internal carry-vs-non-carry control comparisons apply strictly to $C_7^{\boxtimes 2}$ (\texttt{I-F09}, \texttt{I-F10}).
+  \item \textbf{Eight Paired Initialization Seeds (\texttt{I-F12})}: \texttt{NAC-03R} uses $8$ paired initialization seeds per condition; all inferential claims on \texttt{RAG} use exact two-sided Student-$t$ confidence intervals with $\mathrm{df} = 7$ (Table I2, Figure I4) and exact sign tests (\texttt{8/8} positive $\implies p = 0.0078125$ on $C_7^{\boxtimes 2}$), supplemented by 32-seed Adam runs in \texttt{I03-3} (Table I3).
+  \item \textbf{Logit-Scale Confounding Across $\alpha$ (\texttt{I-F08}, \texttt{I-F09})}: Unnormalized cross-entropy training at small $\alpha$ expands weight and logit scales substantially ($s_K \sim 500\times$ at $\alpha = 0.1$). Therefore, absolute magnitudes of $\Delta m_x(T) = m_x(T) - m_x(0)$ across different $\alpha$ incorporate overall logit growth; mechanistic conclusions rely strictly on \emph{within-$\alpha$ opposite-sign contrasts} (\texttt{+1.12} carry-free vs. \texttt{-8.79} ball-carry inside the same $\alpha = 0.1$ \texttt{Rep\_C} model) and \emph{paired same-$\alpha$ \texttt{Full - Lin} differences} (\texttt{-6.64} on \texttt{Rep\_C} vs. \texttt{+2.83} on \texttt{Rep\_D}).
+  \item \textbf{Non-Causal Diagnostic Separation of Level-2 Scalar-NTK Probes from Level-1 Multi-Output Cross-Entropy Training (\texttt{I-F06}, \texttt{I-PL05})}: Theorems I8--I10 are exact algebraic identities for ridgeless kernel-regression transport on any scalar or block kernel sequence, and are evaluated empirically on the trace-contracted \textbf{scalar empirical NTK $K_t^{\mathrm{scalar}} \in \mathbb{R}^{N \times N}$} (centered targets). Because actual Level-1 training of a $K$-class network minimizes multi-output softmax cross-entropy over finite discrete steps---where logit evolution depends on time-varying softmax residuals along the entire trajectory $t \in [0, T]$ and on the uncontracted $NK \times NK$ tensor NTK $\mathbb{K}_t$ rather than endpoint scalar ridgeless MSE regression $K_{UT}^{\mathrm{scalar}}(T) K_{TT}^{\mathrm{scalar}}(T)^{-1} Y_T$---Level-2 quantities ($R_{\mathrm{active}}, \Delta Z, \cos_{\mathrm{repair}}$) are strictly \textbf{correlational geometric diagnostics} of representation rotation, and we make no claim that $K_T^{\mathrm{scalar}}$ causally determines finite-step cross-entropy logits.
+  \item \textbf{Rejection of Any Universal \texttt{13\%} Kernel-Shape Threshold}: Early ensemble-mean NTK measurements (\texttt{I03-R1}, Appendix A) yielded $D_{\mathrm{shape}}(\bar{K}) \approx 13.3\%\text{--}14.7\%$ across representations. Per-seed evaluation in \texttt{NAC-03R} proves that \texttt{13--15\%} was an ensemble-averaging value at $\alpha = 1$ Adam, \emph{not} a universal regime-transition threshold, and that individual Rich runs achieve \texttt{20--28\%} scalar $D_{\mathrm{shape}}$ (\texttt{48--61\%} full-output $D_{\mathrm{shape}}$) even when entrapped (\texttt{Rep\_C\_aligned}).
+  \item \textbf{Structure-Aware Design vs. Unsupervised Representation Discovery (\texttt{I-F10}, \texttt{I-F11}, \texttt{I-C13}, \texttt{I-C14})}: \texttt{Rep\_D\_carry\_free} is a holdout-blind yet channel-informed construction demonstrating causal sufficiency of carry-free Cartesian fibers, and all neural experiments use 3-layer width-128 ReLU MLPs without weight decay. Discovering carry-free bijections unsupervisedly from channel-blind observations without confusion-graph priors, and extending quantitative $\alpha$-scaling laws to deep residual or attention architectures, remain open problems.
+\end{enumerate}
+
+\subsection{Reproducibility and Archival Integrity}
+
+All source scripts, self-audit logs, raw per-seed JSON trajectories, and deterministic plotting/table pipelines are publicly archived in \texttt{https://github.com/genta2223/project-janus}:
+
+\begin{itemize}
+  \item \textbf{Frozen Commits and Checksums}: Sprint 03 experimental outputs are locked at commit \texttt{06583e44c7f2ee7bd10d32c3f6e35334feca2754} (\texttt{06583e4}), verified across all 51 experimental scripts and JSON artifacts via \texttt{CHECKSUMS.sha256} (\texttt{PASS = 51 / FAIL = 0}). The initial Claim Ledger (\texttt{paper\_janus\_i/claim\_ledger\_I.md}) and automated figure/table generator (\texttt{paper\_janus\_i/scripts/generate\_figures\_I.py}) are preserved at commit \texttt{b59ed58c7fbfeee844fbd2598c5143ea4513a9e2} (\texttt{b59ed58}), supplemented by the Pre-LaTeX Cross-Audit delta ledger (\texttt{paper\_janus\_i/claim\_ledger\_I\_v2.md}) and Theorem I1/I3 forensic verification record (\texttt{paper\_janus\_i/audit\_addendum\_I1\_I3.json}).
+  \item \textbf{Zero-Assert \& Zero-Hardcoding Guarantees}: All experimental and figure-generation scripts contain zero Python \texttt{assert} statements (\texttt{ast.Assert == 0}), enforcing \texttt{require()} checks invariant under \texttt{python -O}, and generate all figures (\texttt{Figures I3--I7} in \texttt{.pdf}, \texttt{.svg}, and \texttt{300 dpi} \texttt{.png}) and tables (\texttt{Tables I1--I3} in \texttt{.csv}, \texttt{.json}, and \texttt{.tex}) directly from the saved JSON logs.
+\end{itemize}
+
+\appendix
+
+\section{\texttt{I03-R1} Technical-Inspection Addendum: Scale Inflation vs. Shape Rotation in Ensemble-Averaged NTKs}
+
+In Wave 1 (\texttt{janus\_sprint\_03/exp\_i03\_r1\_dynamic\_ntk.py}, \texttt{results/i03\_r1\_dynamic\_ntk.json}), we tracked the 8-seed ensemble-mean trace-contracted scalar empirical NTK $\bar{K}(t) = \frac{1}{8}\sum_{s=0}^7 K^{(s)}(t)$ over 1,000 steps of Adam ($\mathrm{lr} = 10^{-3}$) and observed huge raw relative Frobenius drift $D_K(\bar{K}_{1000}, \bar{K}_0) = \|\bar{K}_{1000} - \bar{K}_0\|_F / \|\bar{K}_0\|_F \in [66.91, 90.02]$, alongside dramatic shrinkage of unnormalized RKHS repair cost $\mathcal{C}_{\mathrm{repair}}(\bar{K}_t)$. Our Wave 1 technical-inspection addendum (\texttt{exp\_sprint03\_wave1\_audit\_addendum.py}, \texttt{results/sprint03\_wave1\_audit\_addendum.json}) audited this measurement rigorously:
+
+\begin{enumerate}
+  \item \textbf{Exact Trigonometric Reconstruction of Scale $s_K$ vs. Shape $D_{\mathrm{shape}}$}: Because both $D_K(t) = \|\bar{K}_t - \bar{K}_0\|_F / \|\bar{K}_0\|_F$ and cosine distance $d_{\cos}(t) = 1 - \cos(\bar{K}_t, \bar{K}_0)$ were persisted on the exact same matrix pair $(\bar{K}_t, \bar{K}_0)$, the law of cosines $D_K^2 = s_K^2 - 2 s_K (1 - d_{\cos}) + 1$ uniquely determines $s_K(t) = \|\bar{K}_t\|_F / \|\bar{K}_0\|_F$ for all $D_K \ge 1$ (all $t \ge 4$), alongside $D_{\mathrm{shape}}(t) = \sqrt{2 d_{\cos}(t)}$ and optimal-rescaled relative residual $\min_{c \in \mathbb{R}} \|\bar{K}_t - c \bar{K}_0\|_F / \|\bar{K}_t\|_F = \sin\theta(t)$:
+\begin{itemize}
+  \item On $C_7^{\boxtimes 2}$ at $t = 1,000$: \texttt{Rep\_A\_onehot} has $D_K = 68.752$, \textbf{\texttt{s\_K = 69.742x}}, \textbf{\texttt{D\_shape = 0.1368}} (\texttt{13.68\%}), pure-scale fraction of drift \textbf{\texttt{99.986\%}}; \texttt{Rep\_C\_aligned} has $D_K = 66.905$, \textbf{\texttt{s\_K = 67.896x}}, \textbf{\texttt{D\_shape = 0.1326}} (\texttt{13.26\%}), pure-scale fraction \textbf{\texttt{99.987\%}}; \texttt{Rep\_D\_carry\_free} has $D_K = 71.986$, \textbf{\texttt{s\_K = 72.977x}}, \textbf{\texttt{D\_shape = 0.1327}} (\texttt{13.27\%}), pure-scale fraction \textbf{\texttt{99.988\%}}.
+  \item On $C_5^{\boxtimes 3}$ at $t = 1,000$: \texttt{Rep\_A\_onehot} has $D_K = 87.286$, \textbf{\texttt{s\_K = 88.275x}}, \textbf{\texttt{D\_shape = 0.1469}} (\texttt{14.69\%}); \texttt{Rep\_C\_aligned} has $D_K = 73.286$, \textbf{\texttt{s\_K = 74.275x}}, \textbf{\texttt{D\_shape = 0.1443}} (\texttt{14.43\%}); \texttt{Rep\_D\_carry\_free} has $D_K = 90.018$, \textbf{\texttt{s\_K = 91.008x}}, \textbf{\texttt{D\_shape = 0.1348}} (\texttt{13.48\%}).
+\end{itemize}
+  \item \textbf{Why \texttt{I03-R1} Motivated the Per-Seed Matched \texttt{NAC-03R} Redesign}: First, scaling $K_0 \mapsto s_K K_0$ mechanically divides $\mathcal{C}_{\mathrm{repair}} = \sqrt{\operatorname{Tr}(E_0^\top S_U^{-1} E_0)}$ by $\sqrt{s_K} \approx 8.3\text{--}9.5\times$ even under pure Type-0 scale inflation where $T_t \equiv T_0$ (Theorem I9), invalidating unnormalized $\mathcal{C}_{\mathrm{repair}}(K_t)$ as a dynamic repair metric. Second, averaging $K^{(s)}(t)$ across $8$ independent seeds cancels seed-specific feature-rotation directions (compressing per-seed $D_{\mathrm{shape}} \approx 0.14\text{--}0.28$ down to ensemble $\approx 0.133\text{--}0.147$) and obscures the exact per-seed directional cosine $\cos_{\mathrm{repair}}^{(s)}$. Third, Adam's adaptive coordinate preconditioning breaks the Chizat--Bach scale-invariance theorem (Theorem I11). Transitioning to per-seed full-batch GD with paired full-output linearizations in \texttt{NAC-03R} resolved all three limitations cleanly.
+\end{enumerate}
+
+\section{Summary of Deterministic Engine Self-Audits (\texttt{NAC-03R}, \texttt{I03-R1}, and \texttt{X01 / X04})}
+
+For audit traceability, Table B1 consolidates all deterministic startup and addendum self-verification checks across the Track I Sprint 03 codebase:
+
+\begin{table}[htbp]
+\centering
+\small
+\label{tab:auto_4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllcc}
+\toprule
+Experiment / Module & Audited Mathematical Invariant & Reference Oracle & Measured Discrepancy & Status \\
+\midrule
+\texttt{NAC-03R} (\texttt{nac03r\_matched\_lazy\_rich.json}) & Paired \texttt{Full} vs. \texttt{Lin} initial logits $F_\alpha(\theta_0) - F_\alpha^{\mathrm{lin}}(\theta_0)$ & Exact equality at $\theta = \theta_0$ & \texttt{0.0} & \texttt{PASS} \\
+\texttt{NAC-03R} (\texttt{nac03r\_matched\_lazy\_rich.json}) & Paired \texttt{Full} vs. \texttt{Lin} initial parameter gradient $\nabla_\theta \mathcal{L}_T$ & Independent autograd backprop & \texttt{9.56e-16} ($\ell_2$) & \texttt{PASS} \\
+\texttt{NAC-03R} (\texttt{nac03r\_matched\_lazy\_rich.json}) & Uncontracted $NK \times NK$ full-output NTK $\mathbb{K}_{\theta_0}$ & Explicit per-head \texttt{torch.autograd.grad} & \texttt{1.39e-16} (rel. Fro.) & \texttt{PASS} \\
+\texttt{NAC-03R} (\texttt{nac03r\_matched\_lazy\_rich.json}) & 5-step parameter-space \texttt{Lin} GD vs. function-space $\mathbb{K}_{0,:,T}$ update & Exact Theorem I11 recurrence & \texttt{1.32e-16} (rel. $\ell_2$) & \texttt{PASS} \\
+\texttt{NAC-03R} (\texttt{nac03r\_per\_seed\_trajectories.json}) & Per-seed \texttt{Lin} invariance across $\alpha \in \{0.1, 0.3, 1, 3, 10, 30\}$ & Theorem I11 across 8 seeds $\times$ 2 channels & \texttt{0.0} (exact) & \texttt{PASS} \\
+\texttt{NAC-03R} (\texttt{figI7\_data.json}) & Theorem I10 quadratic error-drop identity $\|E_0\|_F^2 - \|E_T\|_F^2$ & $2\langle E_0, \Delta Z\rangle_F - \|\Delta Z\|_F^2$ & \texttt{0.0} (8-dec rounded; $<10^{-15}$ raw) & \texttt{PASS} \\
+\texttt{I03-R1} (\texttt{sprint03\_wave1\_audit\_addendum.json}) & Batched trace-contracted scalar empirical NTK (\texttt{float64}, $N=3, D=6, H=10, K=4$) & Full 6-tensor \texttt{torch.autograd.grad} (\texttt{224} params) & \texttt{1.05e-16} (rel. Fro.) & \texttt{PASS} \\
+\texttt{X01} (\texttt{sprint03\_wave1\_audit\_addendum.json}) & Explicit feature realization $\Phi \Phi^\top$ vs. 4-block Gram matrix $K_{\mathrm{full}}$ & Direct block construction across $(L, \varepsilon)$ & \texttt{5.68e-14} (Fro.) & \texttt{PASS} \\
+\texttt{X01} (\texttt{sprint03\_wave1\_audit\_addendum.json}) & Feature-space min excess weight norm $\sqrt{\|w^*\|_2^2 - \|w_{\min,T}\|_2^2}$ & Schur formula $\mathcal{C}_{\mathrm{repair}} = \sqrt{\operatorname{Tr}(E_0^\top S_U^\dagger E_0)} = 2/\varepsilon$ & \texttt{1.17e-9} (rel. err at IEEE-754 Schur limit) & \texttt{PASS} \\
+\texttt{X04} (\texttt{sprint03\_wave1\_audit\_addendum.json}) & Initial-NTK Schur feasibility $\|(I - S_U S_U^\dagger) E_0\|_F / \|E_0\|_F$ & 12 \texttt{(channel, rep)} pairs $\times$ 4 SVD cutoffs ($10^{-6}\dots 10^{-12}$) & $\le 1.25 \times 10^{-15}$ & \texttt{PASS} \\
+\texttt{I1 / I3} (\texttt{audit\_addendum\_I1\_I3.json}) & Closed-form vs. independent \texttt{float64} \& 6-decimal saved JSON verification of Theorems I1 \& I3 & \texttt{exp\_nac02\_suite.py} (\texttt{nac02\_suite.json}, \texttt{round(., 6)}) \& \texttt{exp\_i03\_mechanism.py} (\texttt{i03\_mechanism.json}) & \texttt{1.11e-16} (\texttt{float64}); \texttt{0.0} (6-dec JSON) & \texttt{PASS} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Explicit Matrix Constructions and Closed-Form Proofs for Theorems I1 and I3 (\texttt{I-PL01}, \texttt{I-PL02}, \texttt{I-PL08})}
+
+To ensure complete self-contained mathematical auditability---verifying that our exact closed-form expressions agree with independent IEEE-754 \texttt{float64} matrix evaluations to $1.11 \times 10^{-16}$ (\texttt{paper\_janus\_i/audit\_addendum\_I1\_I3.json}) while reproducing the 6-decimal-rounded values persisted in \texttt{janus\_sprint\_02/results/nac02\_suite.json} (\texttt{round(val, 6)}) and \texttt{janus\_sprint\_02\_5/results/i03\_mechanism.json}---we record the complete matrix entries and closed-form calculations for \textbf{Theorem I1} and \textbf{Theorem I3}.
+
+\subsection{Proof and Closed-Form Alignments of Theorem I1 ($8 \times 8$ Strict Positive-Definite Construction)}
+
+Let $N = 8$ points be indexed $\{0, 1, 2, 3, 4, 5, 6, 7\}$ with binary class vector $y = (0, 0, 0, 0, 1, 1, 1, 1)^\top$, one-hot target matrix $Y^{\mathrm{oh}} \in \{0, 1\}^{8 \times 2}$ ($Y_{i, y_i}^{\mathrm{oh}} = 1$), and \textbf{balanced split $T = \{0, 1, 4, 5\}$ ($N_T = 4$, two per class) and $U = \{2, 3, 6, 7\}$ ($N_U = 4$, two per class)}. Let $M_2 := \begin{psmallmatrix} 1 & 0.9 \\ 0.9 & 1 \end{psmallmatrix}$ (eigenvalues $1 \pm 0.9 \in \{0.1, 1.9\}$), and define the two $8 \times 8$ symmetric block matrices in native index order $(0, \dots, 7)$:
+
+\[
+K_{\mathrm{iso}} := \begin{pmatrix} M_2 & 0 & 0 & 0 \\ 0 & M_2 & 0 & 0 \\ 0 & 0 & M_2 & 0 \\ 0 & 0 & 0 & M_2 \end{pmatrix}, \qquad K_{\mathrm{trans}} := \begin{pmatrix} I_2 & 0.9 I_2 & 0 & 0 \\ 0.9 I_2 & I_2 & 0 & 0 \\ 0 & 0 & I_2 & 0.9 I_2 \\ 0 & 0 & 0.9 I_2 & I_2 \end{pmatrix}.
+\]
+
+\begin{enumerate}
+  \item \textbf{Intra-Class Permutation Conjugacy and Identical Spectrum}: Let $\Pi_{\mathrm{intra}} \in \{0, 1\}^{8 \times 8}$ be the permutation matrix of $\sigma = (0, 2, 1, 3, 4, 6, 5, 7)$, which swaps $(1 \leftrightarrow 2)$ within class $0$ and $(5 \leftrightarrow 6)$ within class $1$. Direct multiplication verifies $K_{\mathrm{trans}} = \Pi_{\mathrm{intra}}^\top K_{\mathrm{iso}} \Pi_{\mathrm{intra}}$, so both matrices are strictly positive definite with identical spectrum $\{0.1^{(4)}, 1.9^{(4)}\}$ and Frobenius norm $\|K_{\mathrm{iso}}\|_F = \|K_{\mathrm{trans}}\|_F = \sqrt{8(1^2) + 8(0.9^2)} = \sqrt{14.48} = \sqrt{362 / 25}$.
+  \item \textbf{Closed-Form Equality of \texttt{KTA} and \texttt{CKTA}}: Because $\sigma$ permutes indices \emph{only within identical-label subsets}, $\Pi_{\mathrm{intra}} y = y$, $\Pi_{\mathrm{intra}} Y^{\mathrm{oh}} = Y^{\mathrm{oh}}$, and $\Pi_{\mathrm{intra}} \mathbf{1}_8 = \mathbf{1}_8$ ($\Pi_{\mathrm{intra}}^\top H_8 \Pi_{\mathrm{intra}} = H_8$ where $H_8 = I_8 - \frac{1}{8}\mathbf{1}_8 \mathbf{1}_8^\top$). Orthogonal invariance of the Frobenius inner product therefore implies $\mathrm{KTA}(K_{\mathrm{trans}}, Y) \equiv \mathrm{KTA}(K_{\mathrm{iso}}, Y)$ and $\mathrm{CKTA}(K_{\mathrm{trans}}, Y) \equiv \mathrm{CKTA}(K_{\mathrm{iso}}, Y)$ under \emph{every} target Gram convention. Explicitly:
+\begin{itemize}
+  \item \emph{Signed target Gram $G_Y^{\pm} = (2y-1)(2y-1)^\top \in \{\pm 1\}^{8 \times 8}$}: $\|G_Y^{\pm}\|_F = 8$, and every nonzero entry of $K_{\mathrm{iso}}$ lies inside the diagonal $4 \times 4$ same-class blocks where $G_Y^{\pm} = +1$, so $\langle K_{\mathrm{iso}}, G_Y^{\pm}\rangle_F = 8(1) + 8(0.9) = 15.2 = \frac{76}{5}$, yielding
+\end{itemize}
+\end{enumerate}
+
+\[
+\mathrm{KTA}_{\mathrm{signed}} = \frac{76 / 5}{8 \sqrt{362 / 25}} = \frac{19}{2\sqrt{362}} \approx 0.4993089147 \quad (\text{saved 6-dec JSON: } 0.499309).
+\]
+
+\begin{itemize}
+  \item \emph{$\{0,1\}$ equivalence Gram $G_Y^{01} = Y^{\mathrm{oh}} (Y^{\mathrm{oh}})^\top = \operatorname{blkdiag}(J_4, J_4)$}: $\|G_Y^{01}\|_F = \sqrt{32} = 4\sqrt{2}$ and $\langle K_{\mathrm{iso}}, G_Y^{01}\rangle_F = 15.2$, yielding $\mathrm{KTA}_{01} = \frac{19}{2\sqrt{181}} \approx 0.7061294389$ (saved 6-dec JSON: $0.706129$).
+  \item \emph{Centered alignment \texttt{CKTA}}: Since $K_{\mathrm{iso}} \mathbf{1}_8 = 1.9 \, \mathbf{1}_8$ (constant row sums $1.9$), $H_8 K_{\mathrm{iso}} H_8 = K_{\mathrm{iso}} - \frac{1.9}{8} J_8$, with $\|H_8 K_{\mathrm{iso}} H_8\|_F^2 = \|K_{\mathrm{iso}}\|_F^2 - \frac{1.9^2}{8}(64) / 8 = 14.48 - 3.61 = 10.87 = \frac{1087}{100}$. Meanwhile $H_8 G_Y^{\pm} H_8 = G_Y^{\pm}$ ($\|G_Y^{\pm}\|_F = 8$) and $\langle H_8 K_{\mathrm{iso}} H_8, G_Y^{\pm}\rangle_F = 15.2$ (equivalently for $G_Y^{01}$, $H_8 G_Y^{01} H_8 = \frac{1}{2} G_Y^{\pm}$), yielding identically
+\end{itemize}
+
+\[
+\mathrm{CKTA} = \frac{76 / 5}{8 \sqrt{1087 / 100}} = \frac{19}{\sqrt{1087}} \approx 0.5762870081 \quad (\text{saved 6-dec JSON: } 0.576287).
+\]
+
+\begin{enumerate}
+  \item \textbf{Opposite Cross-Block Transport on $(T, U)$}: Reordering rows and columns into $(T, U) = (\{0, 1, 4, 5\}, \{2, 3, 6, 7\})$:
+\begin{itemize}
+  \item For $K_{\mathrm{iso}}$, $\{0, 1\}$ decouples completely from $\{2, 3\}$ and $\{4, 5\}$ decouples from $\{6, 7\}$, so $K_{TT}^{\mathrm{iso}} = K_{UU}^{\mathrm{iso}} = \operatorname{blkdiag}(M_2, M_2) \succ 0$ while \textbf{$K_{UT}^{\mathrm{iso}} = 0_{4 \times 4}$}! Hence $T_0^{\mathrm{iso}} = 0$, $S_U^{\mathrm{iso}} = K_{UU}^{\mathrm{iso}}$ ($\mathrm{KCG} = 1.00$), $\widehat{Y}_U^{\mathrm{iso}} = T_0^{\mathrm{iso}} Y_T^{\mathrm{oh}} = 0_{4 \times 2}$ ($\mathrm{GTE}_{\mathrm{norm}} = \mathrm{GTE}_{\mathrm{oh}} = 1.00$). Analytically, under the \textbf{strict unique-argmax rule} ($\widehat{Y}_{U, xa} > \max_{b \neq a} \widehat{Y}_{U, xb}$, which scores any multi-class tie as incorrect), the exact tied prediction $(0, 0)$ yields $0 / 4 = 0\%$ accuracy; note for code-level precision that \texttt{exp\_nac02\_suite.py} (lines 296--300) implements \texttt{np.argmax(Y\_U\_hat, axis=1)} combined with explicit \textbf{zero-vector rejection} (\texttt{valid\_pred = np.linalg.norm(Y\_U\_hat, axis=1) > 1e-11}), which rejects $(0, 0)$ and agrees identically (\texttt{0\%}) with strict unique-argmax on this tied zero prediction (whereas general nonzero ties $(c, c)$ with $c \neq 0$ would require explicit pairwise margin comparison rather than row-norm filtering alone, and uniform random tie-breaking yields $50\%$ expected accuracy).
+  \item For $K_{\mathrm{trans}}$, within each class block $\{0, 1\}$ and $\{2, 3\}$ have self-Gram $I_2$ and cross-Gram $0.9 I_2$, so $K_{TT}^{\mathrm{trans}} = K_{UU}^{\mathrm{trans}} = I_4$ and \textbf{$K_{UT}^{\mathrm{trans}} = 0.9 I_4$}. Hence $T_0^{\mathrm{trans}} = 0.9 I_4$, $S_U^{\mathrm{trans}} = (1 - 0.9^2) I_4 = 0.19 I_4$ ($\mathrm{KCG} = 0.19$), and $\widehat{Y}_U^{\mathrm{trans}} = 0.9 Y_U^{\mathrm{oh}}$, achieving $\mathrm{GTE}_{\mathrm{norm}} = \mathrm{GTE}_{\mathrm{oh}} = (1 - 0.9)^2 = 0.01$ and strict unique-argmax accuracy $4 / 4 = 100\%$ (margin $+0.9$ on every test point). $\square$
+\end{itemize}
+\end{enumerate}
+
+\subsection{Exact $\varepsilon$-Dependent Formulas for Theorem I3 ($4 \times 4$ Complete-Coverage Counterexample)}
+
+For $\varepsilon \ge 0$, $Y_T = Y_U = I_2$ ($\|Y_U\|_F^2 = 2, N_U = 2$), and $P = \begin{psmallmatrix} 0 & 1 \\ 1 & 0 \end{psmallmatrix}$ ($P^\top = P, P^2 = I_2$):
+
+\begin{itemize}
+  \item For $\varepsilon > 0$, $A(\varepsilon) = (1+\varepsilon) I_2 \succ 0$ has $A(\varepsilon)^{-1} = \frac{1}{1+\varepsilon} I_2$; at $\varepsilon = 0$, $A(0) = I_2$ also has $A(0)^{-1} = I_2$. Thus for \textbf{all $\varepsilon \ge 0$}:
+\end{itemize}
+
+\[
+T_{\mathrm{good}}(\varepsilon) = I_2 \cdot \frac{1}{1+\varepsilon} I_2 = \frac{1}{1+\varepsilon} I_2, \qquad T_{\mathrm{wrong}}(\varepsilon) = P \cdot \frac{1}{1+\varepsilon} I_2 = \frac{1}{1+\varepsilon} P,
+\]
+
+\[
+S_U^{\mathrm{good}}(\varepsilon) = (1+\varepsilon) I_2 - \frac{1}{1+\varepsilon} I_2^2 = \frac{\varepsilon(2+\varepsilon)}{1+\varepsilon} I_2 = (1+\varepsilon) I_2 - \frac{1}{1+\varepsilon} P^2 = S_U^{\mathrm{wrong}}(\varepsilon),
+\]
+
+yielding identical $\mathrm{KCG}(\varepsilon) = \frac{\operatorname{Tr}(S_U(\varepsilon))}{\operatorname{Tr}((1+\varepsilon)I_2)} = \frac{\varepsilon(2+\varepsilon)}{(1+\varepsilon)^2}$ ($\mathrm{KCG}(0) = 0$).
+
+\begin{itemize}
+  \item Evaluating $\mathrm{GTE}_{\mathrm{oh}}(K) = \frac{1}{N_U}\|Y_U - T(\varepsilon) Y_T\|_F^2 = \frac{1}{2}\|I_2 - T(\varepsilon)\|_F^2$ (note that $\|Y_U\|_F^2 = 2 = N_U$, so per-point $\mathrm{GTE}_{\mathrm{oh}}$ and normalized $\|E_0\|_F^2 / \|Y_U\|_F^2$ coincide identically here):
+\end{itemize}
+
+\[
+\mathrm{GTE}_{\mathrm{oh}}\big(K_{\mathrm{good}}(\varepsilon)\big) = \frac{1}{2}\left\|\left(1 - \frac{1}{1+\varepsilon}\right) I_2\right\|_F^2 = \left(\frac{\varepsilon}{1+\varepsilon}\right)^2, \qquad \mathrm{GTE}_{\mathrm{oh}}\big(K_{\mathrm{wrong}}(\varepsilon)\big) = \frac{1}{2}\left\|I_2 - \frac{1}{1+\varepsilon} P\right\|_F^2 = 1 + \frac{1}{(1+\varepsilon)^2},
+\]
+
+reducing at $\varepsilon = 0$ to \texttt{0.0} (\texttt{100\%} accuracy, margin $+1/(1+\varepsilon) > 0$ for all $\varepsilon \ge 0$) versus \texttt{2.0} (\texttt{0\%} accuracy, margin $-1/(1+\varepsilon) < 0$ for all $\varepsilon \ge 0$). \hfill$\square$
+
+\bibliographystyle{plainnat}
+\bibliography{references_I}
+
+\end{document}
