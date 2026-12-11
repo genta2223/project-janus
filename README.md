@@ -52,6 +52,7 @@ All experimental scripts enforce zero `assert` statements (`require()` runtime c
   - `paper_janus_g/figures/` — `Figures G2–G8` exported simultaneously in `.pdf`, `.svg`, and `300 dpi` `.png`.
   - `paper_janus_g/tables/` — Backing plot datasets (`figG2_data`–`figG8_data` in `.csv` + `.json`) and manuscript tables `Tables G1–G4` (`.csv` + `.json` + `.tex`).
 - **Paper JANUS-I (`paper_janus_i/`)**:
+  - `paper_janus_i/manuscript_JANUS_I.md` — Complete Pre-LaTeX Audit English manuscript draft (*Directional Geometry of Feature Learning in Zero-Error Communication Channels: Generalization Transport, Selective Repair, and Lazy–Rich Accessibility Gaps*).
   - `paper_janus_i/claim_ledger_I.md` — Frozen Claim Ledger (`I-C01`–`I-C14`, audit corrections `I-F01`–`I-F12`, `Theorem I11`, two-stage `Theorem I8` + `Corollary I8.1`, and falsified hypotheses `H-I2` / `H-I3`).
   - `paper_janus_i/scripts/generate_figures_I.py` — Deterministic figure & table generator reading directly from saved Sprint 01–03 JSONs (zero hardcoded experimental numbers, zero `assert` statements).
   - `paper_janus_i/figures/` — `Figures I3–I7` exported simultaneously in `.pdf`, `.svg`, and `300 dpi` `.png`.
