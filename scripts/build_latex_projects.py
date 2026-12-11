@@ -350,6 +350,7 @@ CITE_REPLACEMENTS_I: List[Tuple[str, str]] = [
     ("; Cristianini et al., 2001; Cortes et al., 2012)", r"; \citealp{cristianini2001kernel,cortes2012algorithms})"),
     ("Chizat, Oyallon, and Bach (2019)", r"\citet{chizat2019lazy}"),
     ("following Chizat et al., 2019)", r"following \citealp{chizat2019lazy})"),
+    ("following Chizat et al., 2019", r"following \citet{chizat2019lazy}"),
     ("following Chizat et al. (2019)", r"following \citet{chizat2019lazy}"),
     ("Following Chizat et al. (2019)", r"Following \citet{chizat2019lazy}"),
     ("(Chizat et al., 2019)", r"\citep{chizat2019lazy}"),
@@ -470,8 +471,9 @@ def convert_inline_markdown(text: str, cite_map: List[Tuple[str, str]], strip_ou
         s,
     )
 
-    # 3. Escape special LaTeX characters in plain prose (%, &, #, _)
+    # 3. Escape special LaTeX characters in plain prose (%, &, #, _, ^, ~)
     s = s.replace("%", r"\%").replace("&", r"\&").replace("#", r"\#").replace("_", r"\_")
+    s = s.replace("^", r"\textasciicircum{}").replace("~", r"\textasciitilde{}")
 
     # 4. Unicode normalization in prose
     for u_src, u_dst in UNICODE_TEXT_MAP.items():
@@ -520,7 +522,7 @@ def render_blockquote_theorem(bq_lines: List[str], cite_map: List[Tuple[str, str
     out_lines: List[str] = []
     if title_opt:
         title_tex = convert_inline_markdown(title_opt, cite_map)
-        out_lines.append(rf"\begin{{{env}}}{{{num_label}}}[{title_tex}]")
+        out_lines.append(rf"\begin{{{env}}}{{{num_label}}}[{{{title_tex}}}]")
     else:
         out_lines.append(rf"\begin{{{env}}}{{{num_label}}}")
 
@@ -746,7 +748,7 @@ def render_paragraph_or_proof(para_text: str, cite_map: List[Tuple[str, str]], s
     if m_rem:
         rem_num, rem_title, rem_body = m_rem.group(1), m_rem.group(2), m_rem.group(3)
         return (
-            rf"\begin{{manualremark}}{{{rem_num}}}[{convert_inline_markdown(rem_title, cite_map)}]"
+            rf"\begin{{manualremark}}{{{rem_num}}}[{{{convert_inline_markdown(rem_title, cite_map)}}}]"
             + "\n"
             + convert_inline_markdown(rem_body, cite_map)
             + "\n"
@@ -790,7 +792,14 @@ def render_blocks(
                 if r"\square" in math_inner:
                     math_inner = re.sub(r"\\qquad\s*\\square", "", math_inner).replace(r"\square", "").strip()
                     has_sq = True
-                out.append(r"\[" + "\n" + sanitize_math(math_inner) + ("\n" + r"\tag*{$\square$}" if has_sq else "") + "\n" + r"\]")
+                out.append(
+                    r"\["
+                    + "\n"
+                    + sanitize_math(math_inner)
+                    + (r" \qquad \square" if has_sq else "")
+                    + "\n"
+                    + r"\]"
+                )
                 i += 1
                 continue
             else:

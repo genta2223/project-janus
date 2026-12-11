@@ -183,11 +183,11 @@ Assuming nonzero denominators ($\|K\|_F > 0, \|Y Y^\top\|_F > 0$ for \texttt{KTA
 
 Global Kernel-Target Alignment $\mathrm{KTA}(K, Y) = \frac{\langle K, G_Y\rangle_F}{\|K\|_F \|G_Y\|_F}$ (evaluated with signed target Gram $G_Y^{\pm} = (2y - 1)(2y - 1)^\top$ or $\{0,1\}$ class-equivalence Gram $G_Y^{01} = Y^{\mathrm{oh}} (Y^{\mathrm{oh}})^\top$, alongside centered $\mathrm{CKTA}(K, Y) = \frac{\langle H K H, H G_Y H\rangle_F}{\|H K H\|_F \|H G_Y H\|_F}$; \citealp{cristianini2001kernel,cortes2012algorithms}) aggregates all four blocks $(K_{TT}, K_{TU}, K_{UT}, K_{UU})$ into a single inner product, while \texttt{KCG} inspects whether unseen features lie \emph{inside} the training span without checking \emph{which training labels} they attach to. Two complementary analytical counterexamples---whose closed-form expressions match independent IEEE-754 \texttt{float64} matrix evaluations to $1.11 \times 10^{-16}$ (\texttt{paper\_janus\_i/audit\_addendum\_I1\_I3.json}) and reproduce the 6-decimal-rounded values persisted in \texttt{janus\_sprint\_02/results/nac02\_suite.json} and \texttt{janus\_sprint\_02\_5/results/i03\_mechanism.json} (with complete explicit matrix proofs in \textbf{Appendix C})---isolate these two failure modes separately (\texttt{I-PL01}, \texttt{I-PL02}, \texttt{I-PL08}):
 
-\begin{manualtheorem}{I1}[Isospectral Positive-Definite Kernels with Identical KTA and CKTA, Opposite Transport]
+\begin{manualtheorem}{I1}[{Isospectral Positive-Definite Kernels with Identical KTA and CKTA, Opposite Transport}]
 Let $N = 8$ points carry balanced binary labels $y = (0, 0, 0, 0, 1, 1, 1, 1)^\top$ ($K = 2$) under the balanced train/unseen split $T = \{0, 1, 4, 5\}$ ($N_T = 4$) and $U = \{2, 3, 6, 7\}$ ($N_U = 4$). Define the $4 \times 4$ intra-class blocks $B_{\mathrm{iso}} := \operatorname{blkdiag}\!\left(\begin{psmallmatrix} 1 & 0.9 \\ 0.9 & 1 \end{psmallmatrix}, \begin{psmallmatrix} 1 & 0.9 \\ 0.9 & 1 \end{psmallmatrix}\right)$ and $B_{\mathrm{trans}} := \begin{psmallmatrix} I_2 & 0.9 I_2 \\ 0.9 I_2 & I_2 \end{psmallmatrix}$, and set $K_{\mathrm{iso}} := \operatorname{blkdiag}(B_{\mathrm{iso}}, B_{\mathrm{iso}}) \succ 0$ and $K_{\mathrm{trans}} := \operatorname{blkdiag}(B_{\mathrm{trans}}, B_{\mathrm{trans}}) = \Pi_{\mathrm{intra}}^\top K_{\mathrm{iso}} \Pi_{\mathrm{intra}} \succ 0$, where $\Pi_{\mathrm{intra}}$ swaps indices $(1 \leftrightarrow 2)$ and $(5 \leftrightarrow 6)$ strictly within identical-label blocks ($\Pi_{\mathrm{intra}} Y = Y$). Then $K_{\mathrm{trans}}$ and $K_{\mathrm{iso}}$ share the exact same eigenvalue spectrum $\{0.1^{(4)}, 1.9^{(4)}\}$, the exact same global alignments $\mathrm{KTA}_{\mathrm{signed}} = \frac{19}{2\sqrt{362}} \approx 0.499309$, $\mathrm{KTA}_{01} = \frac{19}{2\sqrt{181}} \approx 0.706129$, and $\mathrm{CKTA} = \frac{19}{\sqrt{1087}} \approx 0.576287$, yet induce opposite cross-block transport on $(T, U)$: $K_{\mathrm{trans}}$ yields $T_0^{\mathrm{trans}} = 0.9 I_4$, $\mathrm{KCG} = 0.19$, $\mathrm{GTE}_{\mathrm{norm}} = 0.01$ ($\mathrm{GTE}_{\mathrm{oh}} = 0.01$), and unseen accuracy $100\%$, whereas $K_{\mathrm{iso}}$ has $K_{UT} = 0$, $T_0^{\mathrm{iso}} = 0$, $\mathrm{KCG} = 1.00$, $\mathrm{GTE}_{\mathrm{norm}} = 1.00$ ($\mathrm{GTE}_{\mathrm{oh}} = 1.00$), and unseen accuracy $0\%$ under the strict unique-argmax classification rule (which scores exact zero-margin ties $\widehat{Y}_U(x) = (0, 0)$ as unrecovered / incorrect; under uniform random tie-breaking, expected accuracy is $1/K = 50\%$, still separated by $50\text{ percentage points}$ from $K_{\mathrm{trans}}$).
 \end{manualtheorem}
 
-\begin{manualtheorem}{I3}[Isospectral PSD Kernels with Identical KCG---Including Complete Coverage $\mathrm{KCG} = 0$---Yet Opposite Transport]
+\begin{manualtheorem}{I3}[{Isospectral PSD Kernels with Identical KCG---Including Complete Coverage $\mathrm{KCG} = 0$---Yet Opposite Transport}]
 For every $\varepsilon \ge 0$, let $N_T = 2, N_U = 2, K = 2$ with fixed one-hot labels $Y_T = Y_U = I_2$, and define the $4 \times 4$ symmetric PSD block kernels
 \[
 K_{\mathrm{good}}(\varepsilon) := \begin{pmatrix} (1+\varepsilon) I_2 & I_2 \\ I_2 & (1+\varepsilon) I_2 \end{pmatrix} \succeq 0, \qquad K_{\mathrm{wrong}}(\varepsilon) := \begin{pmatrix} (1+\varepsilon) I_2 & P \\ P & (1+\varepsilon) I_2 \end{pmatrix} \succeq 0, \qquad P := \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
@@ -233,7 +233,7 @@ To analyze how dynamic kernel evolution $K_0 \to K_1$ (or $K_0 \to K_t$) alters 
 
 Following audit rule \texttt{I-F04} / \texttt{I-F05}, we state the transport perturbation identity first in full positive-semidefinite generality---retaining the exact nullspace projection term required whenever training Gram matrices may be rank-deficient---and then specialize to the strictly positive-definite regime.
 
-\begin{manualtheorem}{I8}[General PSD Transport Perturbation Identity]
+\begin{manualtheorem}{I8}[{General PSD Transport Perturbation Identity}]
 Let $K_0 = \begin{psmallmatrix} A_0 & B_0 \\ C_0 & D_0 \end{psmallmatrix} \succeq 0$ and $K_1 = \begin{psmallmatrix} A_1 & B_1 \\ C_1 & D_1 \end{psmallmatrix} \succeq 0$ be symmetric positive-semidefinite block kernels on $(T, U)$ ($A_i \in \mathbb{R}^{N_T \times N_T}$ symmetric PSD, $B_i = C_i^\top \in \mathbb{R}^{N_T \times N_U}$), with Moore--Penrose transport operators $T_0 := C_0 A_0^\dagger$ and $T_1 := C_1 A_1^\dagger$. Define the block perturbations $\Delta A := A_1 - A_0$ and $\Delta C := C_1 - C_0$, the \textbf{active transport residual}
 \[
 R_{\mathrm{active}} := \Delta C - T_0 \Delta A \in \mathbb{R}^{N_U \times N_T},
@@ -264,7 +264,7 @@ T_1 = C_1 A_1^\dagger = T_0 (A_1 A_1^\dagger) + R_{\mathrm{active}} A_1^\dagger 
 
 Subtracting $T_0$ from both sides yields $T_1 - T_0 = R_{\mathrm{active}} A_1^\dagger - T_0 (I_{N_T} - P_1)$. \hfill$\square$
 
-\begin{manualcorollary}{I8.1}[Positive-Definite Training Block Case]
+\begin{manualcorollary}{I8.1}[{Positive-Definite Training Block Case}]
 If $A_1 \succ 0$ is strictly positive definite (whether $A_0 \succeq 0$ is singular or $A_0 \succ 0$), then $A_1^\dagger = A_1^{-1}$ and $P_1 = A_1 A_1^{-1} = I_{N_T}$, so the nullspace projection term $-T_0(I_{N_T} - P_1)$ vanishes identically and
 \[
 T_1 - T_0 = R_{\mathrm{active}} A_1^{-1} = \big(\Delta C - T_0 \Delta A\big) A_1^{-1}.
@@ -283,7 +283,7 @@ s_K(K_1, K_0) := \frac{\|K_1\|_F}{\|K_0\|_F}, \qquad D_{\mathrm{shape}}(K_1, K_0
 
 Note that while $D_{\mathrm{shape}} \in [0, 2]$ on general nonzero matrices, for any two nonzero symmetric positive-semidefinite kernels $K_0, K_1 \succeq 0$ one has $\langle K_1, K_0\rangle_F = \operatorname{Tr}(K_1^{1/2} K_0 K_1^{1/2}) \ge 0$, so $\cos(K_1, K_0) \in [0, 1]$ and $D_{\mathrm{shape}}(K_1, K_0) \in [0, \sqrt{2}]$ (\texttt{I-GEM-PL01}). Theorem I8 immediately yields an exact three-tier classification showing why neither $D_K \gg 1$ nor $D_{\mathrm{shape}} \gg 0$ suffices for kernel-transport error reduction:
 
-\begin{manualtheorem}{I9}[Transport-Neutral and Task-Neutral Deformations]
+\begin{manualtheorem}{I9}[{Transport-Neutral and Task-Neutral Deformations}]
 Let $K_0, K_1 \succeq 0$ satisfy the hypotheses of Theorem I8 with $A_0, A_1 \succ 0$ and training labels $Y_T \in \mathbb{R}^{N_T \times K}$. Kernel deformations $K_0 \to K_1$ partition into three classes:
 \begin{enumerate}
   \item \textbf{Type 0 (Pure Scalar Rescaling: Scale Inflation, Contraction, or Identity)}: \emph{If $K_1 = s K_0$ for any $s > 0$ (encompassing scale inflation $s > 1$, scale contraction $0 < s < 1$, and identity $s = 1$), then $D_K = |s - 1|$ can be arbitrarily large for $s \gg 1$ (and satisfies $D_K \in (0, 1)$ under contraction $0 < s < 1$, or $D_K = 0$ at $s = 1$) while $D_{\mathrm{shape}}(K_1, K_0) = 0$. Moreover, $\Delta A = (s-1) A_0$ and $\Delta C = (s-1) C_0 = (s-1) T_0 A_0$, so $R_{\mathrm{active}} = \Delta C - T_0 \Delta A \equiv 0$ and $T_1 \equiv T_0$ (zero change in unseen transport).}
@@ -304,7 +304,7 @@ In (1), $T_0 A_0 = C_0$ gives $R_{\mathrm{active}} = (s-1)C_0 - T_0(s-1)A_0 = 0$
 
 When a kernel deformation is Type 2 ($\Delta Z \neq 0$), whether it reduces or increases the kernel-transport prediction residual $\|Y_U - T_1 Y_T\|_F$ satisfies an exact Frobenius inner-product criterion with $E_0$:
 
-\begin{manualtheorem}{I10}[Directional Error-Reduction and Margin-Crossing Criteria]
+\begin{manualtheorem}{I10}[{Directional Error-Reduction and Margin-Crossing Criteria}]
 Let $E_0 := Y_U - T_0 Y_T$, $E_1 := Y_U - T_1 Y_T$, and $\Delta Z := Z_1 - Z_0 = (T_1 - T_0) Y_T \in \mathbb{R}^{N_U \times K}$. Then:
 \begin{enumerate}
   \item (Exact Quadratic Error-Drop Decomposition)
@@ -381,7 +381,7 @@ For each seed $s$ and scale $\alpha$, the \textbf{paired Rich Advantage Gap} on 
 
 Following the lazy-training rescaling framework of \citet{chizat2019lazy}, an essential experimental-control property of our paired setup (\texttt{I-F03}, \texttt{I-F12}, \texttt{I-PL11}) is that the nonzero-initialization discrete-time \texttt{Lin} baseline does not merely ``approximate'' a lazy limit as $\alpha \to \infty$---its discrete-time output trajectory is \emph{identically independent of $\alpha$} for all $\alpha > 0$. We record this discrete-time verification explicitly as an experimental-control lemma:
 
-\begin{manualtheorem}{I11}[Scale-Matched Linearization Invariance --- Discrete-Time Experimental-Control Lemma, following Chizat et al., 2019]
+\begin{manualtheorem}{I11}[{Scale-Matched Linearization Invariance --- Discrete-Time Experimental-Control Lemma, following \citet{chizat2019lazy}}]
 Let $\mathcal{L}_T: \mathbb{R}^{N_T K} \to \mathbb{R}$ be any differentiable training objective depending on the stacked training logits $F_T = (F(x))_{x \in T} \in \mathbb{R}^{N_T K}$, with logit gradient $g_T(F_T) := \nabla_{F_T} \mathcal{L}_T(F_T) \in \mathbb{R}^{N_T K}$. Let $\mathbb{K}_{0, X, T} := J_{\theta_0}(X) J_{\theta_0}(T)^\top \in \mathbb{R}^{|X| K \times N_T K}$ denote the uncontracted full-output initial Neural Tangent Kernel between any point set $X$ and $T$. For any $\alpha > 0$, let $\{\tilde{\theta}_\alpha^{(k)}\}_{k \ge 0}$ be the full-batch gradient-descent iterates on $\tilde{\theta} \mapsto \mathcal{L}_T(F_{\alpha, \tilde{\theta}}^{\mathrm{lin}}(T))$ initialized at $\tilde{\theta}_\alpha^{(0)} = \theta_0$ with learning rate $\eta_\alpha = \eta_0 / \alpha^2$, and set $F_k^{(\alpha)}(X) := F_{\alpha, \tilde{\theta}_\alpha^{(k)}}^{\mathrm{lin}}(X)$. Then for every step $k \ge 0$ and every input set $X$ (in particular $X = T$ and $X = U$),
 \[
 F_{k+1}^{(\alpha)}(X) = F_k^{(\alpha)}(X) - \eta_0 \, \mathbb{K}_{0, X, T} \, g_T\!\big(F_k^{(\alpha)}(T)\big), \qquad F_0^{(\alpha)}(X) = f_{\theta_0}(X),
@@ -552,7 +552,7 @@ We stress that $\Delta m_x(T)$ measures the \emph{net margin shift induced by 1,
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.96\textwidth]{../figures/figI6_c7_carry_vs_nocarry_delta_margin.pdf}
-\caption{(I6) Carry-Free vs. Carry-Collision Mean Margin Change Delta m\_x Across Alpha on C7^2}
+\caption{(I6) Carry-Free vs. Carry-Collision Mean Margin Change Delta m\_x Across Alpha on C7\textasciicircum{}2}
 \label{fig:I6}
 \end{figure}
 
@@ -576,7 +576,7 @@ Sections 2--6 compared \emph{structured} bijections (\texttt{Rep\_A}, \texttt{Re
 
 In early single-bijection runs (\texttt{Sprint 01}), particular random permutations scored slightly below $1/K = 10\%$ (e.g., \texttt{4.06\%} on one fixed draw $\pi_B$ in Table I3), raising the question of whether neural learners exhibit systematic \emph{anti-generalization} on random bijections. In the spirit of classical off-training-set no-free-lunch results \citep{wolpert1996lack}, permutation averaging over the symmetric group establishes that \textbf{expected average unseen accuracy across the balanced holdout set $U$} equals exact uniform chance $1/K$ for \emph{any} training-only learner---without requiring class-equivariance or uniform tie-breaking assumptions (\texttt{I-PL03}, \texttt{I-PL06}):
 
-\begin{manualtheorem}{I2}[Random Bijection Expected Holdout-Accuracy Chance Theorem]
+\begin{manualtheorem}{I2}[{Random Bijection Expected Holdout-Accuracy Chance Theorem}]
 \emph{Let $\mathcal{X}$ be a finite state space containing $K$ equal-sized disjoint channel balls $B(c_0), \dots, B(c_{K-1})$ ($|B(c_a)| = b$), split into disjoint training set $T$ ($b - 1$ points/class) and class-balanced unseen holdout set $U = \{x_0^*, \dots, x_{K-1}^*\}$ ($1$ point/class with $y^*(x_a^*) = a$, $T \cap U = \emptyset$). Let $\Pi \sim \mathrm{Unif}(S_{|\mathcal{X}|})$ be drawn uniformly from all state bijections independently of the learner, and let $\mathcal{A}$ be any randomized or deterministic learning algorithm that takes only the labeled encoded training dataset $\mathcal{D}_T(\Pi) := \{(\phi(\Pi(z)), y^*(z))\}_{z \in T}$---with \textbf{no access} to the hidden bijection $\Pi$ outside $T$ and \textbf{no access} to unseen holdout labels on $U$---and outputs a predicted class rule $\widehat{f}_{\mathcal{D}_T}: \phi(\mathcal{X}) \to \{0, \dots, K-1\}$ (with arbitrary deterministic or randomized tie-breaking). Define the holdout accuracy on $U$ by $\mathrm{Acc}_U(\Pi, \mathcal{A}) := \frac{1}{K}\sum_{a=0}^{K-1} \mathbf{1}\big\{\widehat{f}_{\mathcal{D}_T}(\phi(\Pi(x_a^*))) = a\big\}$. Then}
 \[
 \mathbb{E}_{\Pi, \mathcal{A}}\big[\mathrm{Acc}_U(\Pi, \mathcal{A})\big] = \frac{1}{K}.
@@ -598,7 +598,7 @@ In \texttt{NAC-02} (\texttt{I02-D}), a three-axis variance-decomposition audit a
 
 To connect unseen classification back to fixed-codebook achievable message entropy (\texttt{I-PL04}, \texttt{I-PL12}, \texttt{I-PL14}), care must be taken to \textbf{strictly separate fixed-bijection mutual information from ensemble-averaged mutual information}---because \textbf{low (or even $0\%$) classification accuracy does NOT imply low mutual information on a fixed bijection}! Indeed, if on a fixed deterministic bijection $\pi$ a decoder outputs a systematic cyclic label shift $\widehat{Y}_U = (Y_U + 1) \bmod K_d$, its classification accuracy is identically $0\%$, yet its fixed-bijection mutual information is maximal: $I(Y_U; \widehat{Y}_U \mid \Pi = \pi) = \log_2 K_d$. What vanishes under a channel-blind random bijection $\Pi \sim \mathrm{Unif}(S_{n^d})$ is the \textbf{ensemble-level mutual information} $I(Y_U; \widehat{Y}_U \mid \mathcal{D}_T)$ once the hidden test bijection $\Pi|_U$ is marginalized out conditional on the observed training set $\mathcal{D}_T$:
 
-\begin{manualtheorem}{I5}[Ensemble-Level Random-Representation Information Collapse]
+\begin{manualtheorem}{I5}[{Ensemble-Level Random-Representation Information Collapse}]
 \emph{Consider a $d$-fold zero-error channel $C_n^{\boxtimes d}$ equipped with a fixed independent-set codebook of size $K_d \ge 2$ ($K_d$ disjoint noise balls, fixed-codebook achievable message entropy $\log_2 K_d$ and block rate $R_{\mathrm{code}} = \frac{1}{d}\log_2 K_d > 0$), with $1$ held-out test point per class in $U$ and uniformly chosen test class $Y_U \sim \mathrm{Unif}(\{0, \dots, K_d-1\})$ (meaning $X_U = x_{Y_U}^* \in U$). For every fixed bijection $\pi \in S_{n^d}$, the raw encoded observation preserves the full codebook entropy $I(Y_U; \phi_A(\pi(X_U)) \mid \Pi = \pi) = \log_2 K_d = d R_{\mathrm{code}}$ (and even a $0\%$-accuracy systematic permutation of labels on fixed $\pi$ can retain $I(Y_U; \widehat{Y}_U \mid \Pi = \pi) = \log_2 K_d$). By contrast, when $\Pi \sim \mathrm{Unif}(S_{n^d})$ is unknown to a learner $\mathcal{A}_B$ trained solely on $\mathcal{D}_T(\Pi)$ ($T \cap U = \emptyset$, with no access to $\Pi|_U$ or unseen labels on $U$), for a random test query $X_U = x_{Y_U}^*$ with prediction $\widehat{Y}_U := \widehat{f}_{\mathcal{D}_T}(\phi_A(\Pi(X_U)))$, the conditional distribution of $Y_U$ given $(\widehat{Y}_U, \mathcal{D}_T(\Pi), \Pi(U))$ after marginalizing over the unknown holdout bijection $\Pi|_U$ is strictly uniform, $P(Y_U = a \mid \widehat{Y}_U = c, \mathcal{D}_T, \Pi(U)) = 1/K_d$, yielding exact \textbf{ensemble-level mutual-information collapse}:}
 \[
 I\big(Y_U; \, \widehat{Y}_U \;\big|\; \mathcal{D}_T(\Pi)\big) = 0, \qquad I\big(Y_U; \, \widehat{Y}_U\big) = 0.

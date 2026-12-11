@@ -235,7 +235,7 @@ Before introducing symmetry constraints, we establish how non-normal transient a
 
 Can a strictly contractive multi-agent QRE with uniform interior strategies and constant spectral radius exhibit arbitrarily large transient amplification? We answer affirmatively via an explicit directed-chain construction.
 
-\begin{manualtheorem}{G1}[Directed-Chain Realizability]
+\begin{manualtheorem}{G1}[{Directed-Chain Realizability}]
 \emph{Fix player count $n \ge 2$, damping $\alpha \in (0, 1)$, inverse temperature $\beta > 0$, and arbitrary shear gain $L > 0$. There exists an $n$-player discounted Directed-Chain Quitting Game with interior QRE $p^* = (\frac{1}{2}, \dots, \frac{1}{2})^\top \in (0,1)^n$ at which the damped Logit-BR Jacobian ($q = 1$) takes the exact Jordan-shear form}
 \[
 J = r I_n + L N_n, \qquad r = 1 - \alpha \in (0, 1),
@@ -257,7 +257,7 @@ In \texttt{GAME-02} (\texttt{janus\_sprint\_02/results/game02\_core.json}), auto
 
 In generic unstructured games without hand-crafted unidirectional payoff graphs, payoff couplings $B_{\mathrm{tan}}$ are bidirectional ($B_{AZ} \neq 0$ and $B_{ZA} \neq 0$). Why, then, do non-normal transient anomalies concentrate overwhelmingly on \texttt{semi\_boundary} equilibria? Fix step size $\alpha \in (0, 1)$ and inverse temperature $\beta > 0$, and partition the tangent coordinates into an \emph{active interior block} $A$ with fixed $S_A \succ 0$ and a \emph{saturated boundary block} $Z$ with $S_Z(\varepsilon) = \varepsilon \bar{S}_Z$ ($\bar{S}_Z \succ 0$ fixed, so $\|S_Z(\varepsilon)\|_2 = O(\varepsilon)$) as $\varepsilon \downarrow 0$.
 
-\begin{manualtheorem}{G2}[Saturation Block-Shear Limit]
+\begin{manualtheorem}{G2}[{Saturation Block-Shear Limit}]
 Fix $\alpha \in (0, 1)$, $\beta > 0$, $q \ge 1$, $S_A \succ 0$, and $\bar{S}_Z \succ 0$. Under the active--saturated partition $(A, Z)$ with $S_{\mathrm{tan}}(\varepsilon) = \operatorname{blkdiag}(S_A, \varepsilon \bar{S}_Z)$ and fixed (or uniformly bounded, $\|B_{\mathrm{tan}}\|_2 = O(1)$) coupling $B_{\mathrm{tan}} = \begin{psmallmatrix} B_{AA} & B_{AZ} \\ B_{ZA} & B_{ZZ} \end{psmallmatrix}$, the sensitivity-power Jacobian $J_q(\varepsilon)$ satisfies
 \[
 J_q(\varepsilon) = \begin{pmatrix} I_A - \alpha S_A^{q-1} + \alpha\beta S_A^q B_{AA} & \alpha\beta S_A^q B_{AZ} \\ \alpha\beta \varepsilon^q \bar{S}_Z^q B_{ZA} & I_Z - \alpha \varepsilon^{q-1} \bar{S}_Z^{q-1} + \alpha\beta \varepsilon^q \bar{S}_Z^q B_{ZZ} \end{pmatrix} \xrightarrow{\varepsilon \downarrow 0} \begin{pmatrix} J_{q, AA}(0) & \alpha\beta S_A^q B_{AZ} \\ 0 & (1 - \alpha \mathbf{1}_{\{q=1\}}) I_Z \end{pmatrix}
@@ -271,7 +271,7 @@ Multiply the block-diagonal powers $S_{\mathrm{tan}}(\varepsilon)^{q-1} = \opera
 
 Whenever $G_{\max}(J) \gg 1$, standard Euclidean descent arguments fail; by classical operator-norm equivalence \citep[cf.][]{trefethen2005spectra}, any quadratic Lyapunov certificate must absorb a commensurate condition-number distortion, which we record as an interpretive lemma:
 
-\begin{manualproposition}{G3}[Interpretive Lemma --- Lyapunov Metric Conditioning Lower Bound]
+\begin{manualproposition}{G3}[{Interpretive Lemma --- Lyapunov Metric Conditioning Lower Bound}]
 Let $J \in \mathbb{R}^{d \times d}$ satisfy $\rho(J) < 1$, and suppose $G \succ 0$ is any symmetric positive definite matrix certifying non-expansiveness in the $G$-norm---that is, $(J^k)^\top G J^k \preceq G$ for all integers $k \ge 0$ (which holds in particular whenever $J^\top G J - G \preceq -I$). Then the Euclidean condition number $\kappa_2(G) = \lambda_{\max}(G)/\lambda_{\min}(G)$ satisfies
 \[
 \kappa_2(G) \ge G_{\max}(J)^2 \ge 1.
@@ -354,7 +354,7 @@ is generically nonzero whenever $B_{12} \neq 0$---meaning \textbf{Euclidean Soft
 
 \subsection{Statement and Complete Proof of Theorem G8}
 
-\begin{manualtheorem}{G8}[Symmetry-Protected Metric Contractivity]
+\begin{manualtheorem}{G8}[{Symmetry-Protected Metric Contractivity}]
 Let $S \succ 0$, $\alpha, \beta > 0$, $q \ge 1$, and $J_q = I - \alpha S^{q-1} + \alpha\beta S^q B$ with whitened operator $H_q = S^{-q/2} J_q S^{q/2} = A_q + C_q$. Suppose one of the following three symmetry hypotheses on $B$ holds:
 \begin{itemize}
   \item \textbf{Case A (Symmetric Coupling, Arbitrary $q \ge 1$)}: $B = B^\top$ (realized in \texttt{common\_payoff} and exact \texttt{potential} games);
@@ -432,7 +432,7 @@ J_{q, AA}(0) := I_A - \alpha S_A^{q-1} + \alpha\beta S_A^q B_{AA},
 
 is uniformly spectrally stable (referred to below as \emph{uniformly contractive} in the asymptotic spectral-margin sense, meaning $\mu_A := 1 - \rho(J_{q, AA}(0)) > 0$, rather than one-step Euclidean norm contraction $\|J_{q, AA}(0)\|_2 < 1$), and that for $q = 1$ we have $\alpha \in (0, 1)$.
 
-\begin{manualtheorem}{G9}[Saturation-Induced Neutral Modes for $q > 1$ vs. Uniform Gap for $q = 1$]
+\begin{manualtheorem}{G9}[{Saturation-Induced Neutral Modes for $q > 1$ vs. Uniform Gap for $q = 1$}]
 Under the above active--saturated setting:
 \begin{enumerate}
   \item If $q = 1$, then $\lim_{\varepsilon \downarrow 0} \rho(J_1(\varepsilon)) = \max\big(\rho(J_{1, AA}(0)), \, 1 - \alpha\big) \le 1 - \min(\mu_A, \alpha) < 1$. Hence the spectral gap $1 - \rho(J_1(\varepsilon))$ remains uniformly bounded away from zero as $\varepsilon \downarrow 0$ (critical slowing exponent $b = 0$).
@@ -450,7 +450,7 @@ whose spectrum (counted with algebraic multiplicity) is the multiset union $\ope
 
 To determine the \emph{exact rate and leading prefactor} at which the $d_Z$ near-neutral eigenvalues approach $1$ for any real $q > 1$, direct perturbation of $J_q(\varepsilon)$ is inconvenient because its upper-right block $\alpha\beta S_A^q B_{AZ}$ is $O(1)$ (and $\Theta(1)$ whenever $B_{AZ} \neq 0$). The key analytical step is to pass to the inverse-free whitened relaxation operator $\widetilde{L}_q(\varepsilon)$, which \emph{symmetrically balances} the off-diagonal coupling to $O(\varepsilon^{q/2})$ on both sides.
 
-\begin{manualtheorem}{G10}[Saturation-Induced Critical Slowing Law]
+\begin{manualtheorem}{G10}[{Saturation-Induced Critical Slowing Law}]
 Under the hypotheses of Theorem G9 (with fixed $\alpha \in (0, 1)$, fixed $\beta > 0$, fixed $S_A, S_Z \succ 0$, and fixed bounded $B$), suppose $q > 1$ is any real exponent (and take $0 < \varepsilon \ll 1$ small enough that $\varepsilon \lambda_{\max}(S_Z) < \lambda_{\min}(S_A)$, so $\lambda_{\min}(S_\varepsilon) = \varepsilon \lambda_{\min}(S_Z)$). Then as $\varepsilon \downarrow 0$, the spectral gap satisfies the exact asymptotic expansion
 \[
 1 - \rho\big(J_q(\varepsilon)\big) = \alpha \lambda_{\min}(S_Z)^{q-1} \varepsilon^{q-1} + O(\varepsilon^q),
@@ -524,11 +524,10 @@ For small $\varepsilon > 0$, all $d_Z$ values $|\nu_j(\varepsilon)| = 1 - O(\var
 which rearranges to $1 - \rho(J_q(\varepsilon)) = \alpha \lambda_{\min}(S_Z)^{q-1} \varepsilon^{q-1} + O(\varepsilon^q)$. Finally, since $\lambda_{\min}(S_\varepsilon) = \varepsilon \lambda_{\min}(S_Z)$ for all $\varepsilon < \lambda_{\min}(S_A)/\lambda_{\max}(S_Z)$, dividing by $\lambda_{\min}(S_\varepsilon)^{q-1} = \varepsilon^{q-1}\lambda_{\min}(S_Z)^{q-1}$ gives
 
 \[
-\frac{1 - \rho(J_q(\varepsilon))}{\lambda_{\min}(S_\varepsilon)^{q-1}} = \alpha + O(\varepsilon) \xrightarrow{\varepsilon \downarrow 0} \alpha.
-\tag*{$\square$}
+\frac{1 - \rho(J_q(\varepsilon))}{\lambda_{\min}(S_\varepsilon)^{q-1}} = \alpha + O(\varepsilon) \xrightarrow{\varepsilon \downarrow 0} \alpha. \qquad \square
 \]
 
-\begin{manualremark}{5.1}[Generalization to Smooth $O(\varepsilon)$ Equilibrium Drift Under Bounded $\beta B$]
+\begin{manualremark}{5.1}[{Generalization to Smooth $O(\varepsilon)$ Equilibrium Drift Under Bounded $\beta B$}]
 At \textbf{fixed} inverse temperature $\beta > 0$ (or along any curve where $\sup_{\varepsilon \in (0, \varepsilon_0]} \|\beta(\varepsilon) B(\varepsilon)\|_2 \le M < \infty$ remains uniformly bounded---excluding unbounded $\beta \to \infty$ limits where $\beta B$ diverges), suppose the limiting active subsystem remains uniformly spectrally stable ($\rho(J_{q, AA}(0)) \le 1 - \mu_A < 1$, which implies $0 \notin \operatorname{spec}(\widetilde{L}_{AA}(0))$ and hence uniform active-block resolvent boundedness $\|(\widetilde{L}_{AA}(\varepsilon) - \mu I_A)^{-1}\|_2 \le C_A < \infty$ for all sufficiently small $\varepsilon \in (0, \varepsilon_1]$ and $|\mu| \le \delta_0$). Under these hypotheses, varying unilateral payoff offsets causes the active sensitivity block, normalized saturated block, and multilinear payoff Jacobian along a smooth QRE curve $p^*(\varepsilon)$ to drift as $S_A(\varepsilon) = S_A(0) + O(\varepsilon)$, $\varepsilon^{-1} S_Z(\varepsilon) = S_Z(0) + O(\varepsilon)$ (since $\Sigma_{i;a,a} = \varepsilon(1-\varepsilon) = \varepsilon - \varepsilon^2$), and $B(\varepsilon) = B(0) + O(\varepsilon)$. Because $(S_Z(0) + O(\varepsilon))^{q-1} = S_Z(0)^{q-1} + O(\varepsilon)$ adds another uniformly bounded $O(\varepsilon)$ term inside $S_Z(0)^{q-1} + \varepsilon \widetilde{E}_Z(\varepsilon, \widehat{\mu})$, \emph{both} the $O(\varepsilon^q)$ remainder in $1 - \rho(J_q(\varepsilon)) = \alpha \lambda_{\min}(S_Z(0))^{q-1}\varepsilon^{q-1} + O(\varepsilon^q)$ and the normalized limit $\lim_{\varepsilon \downarrow 0}(1-\rho)/\lambda_{\min}(S_\varepsilon)^{q-1} = \alpha$ remain completely unchanged (see Appendix B.2).
 \end{manualremark}
 
@@ -776,7 +775,7 @@ Dynamics & Stability \& Horizon Criterion & Original Solver Rule & Min-Residual 
 
 Notice in Table G4 that even an adversarial branch selector attempting to \emph{minimize} the LBR anomaly rate across all 372 observed roots cannot reach zero: $R_{\min}^{\mathrm{LBR}} = \mathbf{1/11 > 0}$ (and $R_{\min}^{\mathrm{NPG}} = \mathbf{1/39 > 0}$), and $S \ge 5$ is strictly unavoidable ($S = 0$ is unreachable). Why can neither $A = 0$ nor $S = 0$ be achieved?
 
-\begin{manualproposition}{7.1}[Unavoidable Anomaly Under Observed-Root Selection]
+\begin{manualproposition}{7.1}[{Unavoidable Anomaly Under Observed-Root Selection}]
 Let $\{\mathcal{R}_g\}_{g=1}^M$ be the non-empty sets of observed QRE roots for $M$ games, and for each $g$ and $r \in \mathcal{R}_g$ let $(a_{g,r}, s_{g,r}) \in \{(0,0), (0,1), (1,1)\}$ denote the target-stable semi-boundary anomaly and cohort indicators. Define the set of \textbf{observed-root unavoidably anomalous games}
 \[
 \mathcal{U}_{\mathrm{anom}} := \big\{g \in \{1, \dots, M\} : (a_{g,r}, s_{g,r}) = (1, 1) \text{ for all } r \in \mathcal{R}_g\big\}.
